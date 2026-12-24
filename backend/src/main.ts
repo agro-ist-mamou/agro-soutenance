@@ -1,15 +1,17 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
+import { controleOrigine, ORIGINE_FRONT } from './common/csrf';
+import { validation } from './common/validation';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
-  app.enableCors({ origin: 'http://localhost:5173', credentials: true });
-  app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, transform: true }),
-  );
+  app.enableCors({ origin: ORIGINE_FRONT, credentials: true });
+  app.use(cookieParser());
+  app.use(controleOrigine); // après cookieParser, car il lit le cookie
+  app.useGlobalPipes(validation);
 
   await app.listen(process.env.PORT ?? 3000);
 }
