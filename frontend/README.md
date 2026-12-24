@@ -1,134 +1,144 @@
-# AGRO — Frontend
+# AGRO — Frontend autonome (`agro-frontend`)
 
-**Application de gestion et de services agricoles**
+Application web frontend autonome de la plateforme agricole **AGRO** (projet académique — Institut Supérieur de Technologie de Mamou, Guinée), développée en **JavaScript (`.js` / `.jsx`)** avec **React 19**, **Vite 8**, **React Router 8** et **Tailwind CSS v4**.
 
-AGRO est une plateforme numérique conçue dans le cadre d'un projet de soutenance de Licence en Génie Informatique à l'Institut Supérieur de Technologie (IST) de Mamou, en Guinée.
+Ce dossier est totalement indépendant du monorepo d'origine et prêt à être ouvert dans Visual Studio Code.
 
-Son objectif est de faciliter l'accès aux services agricoles, de favoriser les échanges entre les acteurs du secteur et de proposer des outils numériques adaptés aux besoins des agriculteurs.
+## Périmètre du Lot 1
 
-Ce dépôt contient la partie **Frontend** de l'application AGRO.
+- **Inscription** : `/` et `/register` (`POST /auth/register`)
+- **Connexion** : `/login` (`POST /auth/login`)
+- **Compte connecté** : `/compte` (`GET /auth/me` et `POST /auth/logout`)
+- **Routes inconnues** : `* → /` (redirection conservée à l'identique)
 
-## Technologies utilisées
+Les requêtes API utilisent systématiquement `credentials: 'include'` (cookie `HttpOnly` `agro_session`), sans `localStorage` ni `sessionStorage`. Aucun `trim()` n'est appliqué aux mots de passe.
 
-- **React** : bibliothèque JavaScript pour construire les interfaces utilisateur.
-- **JavaScript** : langage de développement frontend.
-- **HTML5 / CSS3** : structure et mise en forme des interfaces.
-- **Vite** : outil de développement et de compilation du projet.
+> **Notes de fidélité aux maquettes** : le sélecteur **Français** (verrouillé sur `fr`, sans appel API) et le lien **Mot de passe oublié ?** (message informatif local uniquement, sans appel API) sont conservés conformément aux maquettes validées.
 
-Le frontend communiquera avec le backend à travers une API REST développée avec NestJS.
+## Gestion des erreurs `401` / `403`
 
-## Fonctionnalités prévues
+Fondée exclusivement sur les messages contractuels actuels du Lot 1 (`src/services/api/apiClient.js`) :
 
-Le projet AGRO prévoit plusieurs fonctionnalités, notamment :
+- `401` : session expirée, absente ou invalide (efface la session en mémoire).
+- `403` `'Ce compte est suspendu'` (`suspended`) ou `'Ce compte est banni'` (`banned`) : efface la session et affiche le message contractuel.
+- `403` `'Origine non autorisée'` (`origin`) : **n'efface pas** l'utilisateur en mémoire et ne déclenche aucune déconnexion automatique.
+- Cas futurs (`403` permission insuffisante, `403` accès interdit à une ressource) : à raccorder lorsque le backend NestJS définira son contrat définitif.
 
-1. **Location d'engins agricoles** : consulter les équipements disponibles et effectuer des demandes de réservation.
-2. **Troc agricole** : proposer et rechercher des produits agricoles à échanger.
-3. **Conseils agricoles personnalisés** : accéder à des conseils adaptés aux besoins des agriculteurs.
+## État de compatibilité avec le backend NestJS
 
-D'autres fonctionnalités pourront être intégrées progressivement selon les priorités du projet.
+Le backend NestJS est attendu sur `http://localhost:3000/api` (préfixe global `/api`). Les endpoints `/api/auth/register`, `/api/auth/login`, `/api/auth/me` et `/api/auth/logout` doivent être implémentés côté backend pour valider une authentification réelle de bout en bout.
 
 ## Prérequis
 
-Avant de commencer, assurez-vous d'avoir installé :
-
-- [Node.js](https://nodejs.org/)
-- npm (installé avec Node.js)
-- Git
-- Un éditeur de code, par exemple Visual Studio Code.
+- **Node.js** : **22 LTS** recommandé (compatible **20.19+** / **22+**)
+- **npm** : **10+**
 
 ## Installation
 
-### 1. Cloner le dépôt principal
-
 ```bash
-git clone URL_DU_DEPOT
+cd agro-frontend
+npm ci
 ```
 
-Remplacez `URL_DU_DEPOT` par l'adresse réelle du dépôt GitHub.
+*(Pour mettre à jour les dépendances ultérieurement : `npm install`.)*
 
-### 2. Accéder au frontend
+## Configuration de l'environnement
 
 ```bash
-cd AGRO/frontend
+cp .env.example .env
 ```
 
-### 3. Installer les dépendances
+Sur Windows (PowerShell) :
 
-```bash
-npm install
+```powershell
+Copy-Item .env.example .env
 ```
 
-### 4. Démarrer le serveur de développement
+- **Recommandé en développement local** : laissez `VITE_API_URL=/api`. Le proxy configuré dans `vite.config.js` redirige `/api/*` vers `http://localhost:3000/api/*` (cookies `HttpOnly` `SameSite=Lax` sur la même origine `http://localhost:5173`).
+- **Option directe** : `VITE_API_URL=http://localhost:3000/api` si le backend autorise explicitement `http://localhost:5173` en CORS avec `credentials: true`.
+
+## Commandes
 
 ```bash
+# Serveur de développement (http://localhost:5173)
 npm run dev
-```
 
-Vite affichera une adresse locale dans le terminal. Ouvrez cette adresse dans votre navigateur pour consulter l'application.
+# Tests unitaires natifs (node:test)
+npm test
+
+# Vérification ESLint
+npm run lint
+
+# Build de production (génère dist/)
+npm run build
+
+# Prévisualisation du build de production
+npm run preview
+```
 
 ## Structure du projet
 
-La structure du frontend évoluera progressivement. Elle suivra notamment cette organisation :
-
 ```text
-frontend/
-│
+agro-frontend/
 ├── public/
-│
+│   └── favicon.svg
 ├── src/
+│   ├── app/
+│   │   ├── App.jsx
+│   │   ├── AppProviders.jsx
+│   │   └── router.jsx
 │   ├── assets/
+│   │   └── images/
+│   │       ├── farmer-reference-left.jpg
+│   │       ├── field-reference-bg.jpg
+│   │       └── logo-agro.png
 │   ├── components/
-│   ├── pages/
+│   │   ├── feedback/
+│   │   │   ├── ErrorBoundary.jsx
+│   │   │   └── GlobalErrorFallback.jsx
+│   │   └── forms/
+│   │       └── PhoneInput.jsx
+│   ├── config/
+│   │   └── env.js
+│   ├── contexts/
+│   │   ├── AuthContext.jsx
+│   │   └── authContextValue.js
+│   ├── features/
+│   │   └── auth/
+│   │       ├── api/
+│   │       │   └── authApi.js
+│   │       ├── hooks/
+│   │       │   └── useAuth.js
+│   │       ├── pages/
+│   │       │   ├── AccountPage.jsx
+│   │       │   ├── LoginPage.jsx
+│   │       │   └── RegisterPage.jsx
+│   │       ├── validations/
+│   │       │   ├── authValidation.js
+│   │       │   └── authValidation.test.js
+│   │       └── index.js
+│   ├── layouts/
+│   │   └── AuthLayout.jsx
+│   ├── routes/
+│   │   ├── ProtectedRoute.jsx
+│   │   └── PublicRoute.jsx
 │   ├── services/
-│   ├── App.jsx
+│   │   └── api/
+│   │       ├── apiClient.js
+│   │       ├── apiClient.test.js
+│   │       └── endpoints.js
+│   ├── styles/
+│   │   └── index.css
 │   └── main.jsx
-│
+├── .env.example
+├── .gitignore
+├── eslint.config.js
 ├── index.html
+├── jsconfig.json
 ├── package.json
+├── package-lock.json
 ├── vite.config.js
 └── README.md
 ```
 
-**Description des principaux dossiers :**
-
-- `assets/` : images, icônes et ressources graphiques.
-- `components/` : composants React réutilisables.
-- `pages/` : pages de l'application.
-- `services/` : fonctions permettant notamment de communiquer avec l'API backend.
-- `App.jsx` : composant principal de l'application.
-- `main.jsx` : point d'entrée de React.
-
-Cette structure est une organisation cible ; les dossiers seront créés au fur et à mesure des besoins.
-
-## Communication avec le backend
-
-Le frontend AGRO communiquera avec une API REST développée avec NestJS.
-
-Le backend sera responsable de la logique métier, de la validation des données, de l'authentification et des échanges avec la base de données PostgreSQL.
-
-Le frontend sera responsable de l'affichage des informations et des interactions avec les utilisateurs.
-
-## Collaboration et contribution
-
-AGRO est développé par une équipe de cinq étudiants.
-
-Pour contribuer au frontend :
-
-1. Récupérer la dernière version du dépôt.
-2. Créer une branche pour son travail.
-3. Effectuer les modifications nécessaires.
-4. Tester les changements.
-5. Enregistrer les modifications avec un commit.
-6. Envoyer sa branche sur GitHub.
-7. Proposer une Pull Request pour intégration.
-
-Les modifications doivent respecter les conventions de code et l'organisation définies par l'équipe.
-
-## Établissement
-
-**Institut Supérieur de Technologie de Mamou (IST)**  
-Licence en Génie Informatique  
-Année universitaire : 2026–2027
-
-**Projet : AGRO**  
-**Échéance de soutenance : Mai 2027**
+*Note : Tailwind CSS v4 est intégré via `@tailwindcss/vite` dans `vite.config.js` (un seul bloc `@theme` dans `src/styles/index.css`). L'alias `@/` pointe vers `src/` dans `vite.config.js` et `jsconfig.json`. Les modules des lots futurs (tableau de bord, location d'engins, troc, conseils IA, hors ligne, multilingue, RBAC) ne sont créés qu'à l'ouverture de leur lot.*
