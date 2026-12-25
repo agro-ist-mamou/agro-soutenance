@@ -1,14 +1,57 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
   moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum RoleCompte {
+  USER
+  ADMIN
+
+  @@map("role_compte")
+}
+
+enum StatutCompte {
+  ACTIF
+  SUSPENDU
+  BANNI
+
+  @@map("statut_compte")
+}
+
+model Langue {
+  idLangue     Int     @id @default(autoincrement()) @map("id_langue")
+  codeLangue   String  @unique @map("code_langue") @db.VarChar(10)
+  nomLangue    String  @map("nom_langue") @db.VarChar(100)
+  supportVocal Boolean @map("support_vocal")
+  actif        Boolean
+
+  utilisateurs Utilisateur[]
+
+  @@map("langue")
+}
+
+model Utilisateur {
+  idUtilisateur   Int          @id @default(autoincrement()) @map("id_utilisateur")
+  idLangue        Int          @map("id_langue")
+  nom             String       @db.VarChar(100)
+  prenom          String       @db.VarChar(100)
+  email           String?      @unique @db.VarChar(150)
+  telephone       String?      @unique @db.VarChar(20)
+  motDePasseHash  String       @map("mot_de_passe_hash") @db.VarChar(255)
+  localisation    String       @db.VarChar(200)
+  latitude        Decimal?     @db.Decimal(10, 7)
+  longitude       Decimal?     @db.Decimal(10, 7)
+  roleCompte      RoleCompte   @default(USER) @map("role_compte")
+  statutCompte    StatutCompte @default(ACTIF) @map("statut_compte")
+  dateInscription DateTime     @default(now()) @map("date_inscription") @db.Date
+  photoProfil     String?      @map("photo_profil") @db.VarChar(255)
+
+  langue Langue @relation(fields: [idLangue], references: [idLangue], onDelete: Restrict)
+
+  @@map("utilisateur")
 }
