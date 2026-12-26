@@ -144,3 +144,62 @@ export function resolveSupportedLanguage(codeLangue) {
   }
   return 'fr';
 }
+
+export function validateForgotPasswordForm(input) {
+  const fieldErrors = {};
+  const email = stripOuterSpaces(input.email ?? '').toLowerCase();
+
+  if (email.length === 0) {
+    fieldErrors.email = "L'adresse e-mail est obligatoire.";
+  } else if (email.length > 150 || !EMAIL_PATTERN.test(email)) {
+    fieldErrors.email =
+      'Veuillez saisir une adresse e-mail valide (150 caractères maximum).';
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  return {
+    payload: { email },
+    fieldErrors,
+  };
+}
+
+export function validateResetPasswordForm(input) {
+  const fieldErrors = {};
+  const token = stripOuterSpaces(input.token ?? '');
+  // Règle impérative : ne jamais appliquer trim() au mot de passe
+  const nouveauMotDePasse = input.nouveauMotDePasse ?? '';
+  const confirmationMotDePasse = input.confirmationMotDePasse ?? '';
+
+  if (token.length === 0) {
+    fieldErrors.token =
+      'Le code ou jeton de réinitialisation est obligatoire.';
+  } else if (token.length < 16 || token.length > 256) {
+    fieldErrors.token =
+      'Le format du jeton de réinitialisation semble invalide.';
+  }
+
+  if (nouveauMotDePasse.length < 8 || nouveauMotDePasse.length > 128) {
+    fieldErrors.nouveauMotDePasse =
+      'Le nouveau mot de passe doit contenir entre 8 et 128 caractères.';
+  }
+
+  if (confirmationMotDePasse.length === 0) {
+    fieldErrors.confirmationMotDePasse =
+      'Veuillez confirmer le nouveau mot de passe.';
+  } else if (confirmationMotDePasse !== nouveauMotDePasse) {
+    fieldErrors.confirmationMotDePasse =
+      'Les deux mots de passe ne correspondent pas.';
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  return {
+    payload: { token, nouveauMotDePasse },
+    fieldErrors,
+  };
+}

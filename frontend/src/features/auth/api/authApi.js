@@ -27,6 +27,29 @@ export const authApi = {
       method: 'POST',
     });
   },
+
+  // Routes documentées pour l'équipe backend (non présentes dans le backend local actuel)
+  requestPasswordReset(payload) {
+    return apiRequest(API_ENDPOINTS.AUTH.FORGOT_PASSWORD, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // Transmission volontaire du jeton dans le corps POST (jamais en paramètre GET d'URL)
+  verifyResetToken(payload) {
+    return apiRequest(API_ENDPOINTS.AUTH.VERIFY_RESET_TOKEN, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  confirmPasswordReset(payload) {
+    return apiRequest(API_ENDPOINTS.AUTH.RESET_PASSWORD, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
 };
 
 export const authService = authApi;

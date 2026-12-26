@@ -1,8 +1,8 @@
-import conseils from '@/assets/images/services/conseils.png';
-import engins from '@/assets/images/services/engins.png';
-import finances from '@/assets/images/services/finances.png';
-import intrants from '@/assets/images/services/intrants.png';
-import troc from '@/assets/images/services/troc.png';
+import serviceConseils from '@/assets/images/service-conseils.jpg';
+import serviceTracteur from '@/assets/images/service-tracteur.jpg';
+import serviceFinances from '@/assets/images/service-finances.jpg';
+import serviceIntrants from '@/assets/images/service-intrants.jpg';
+import serviceTroc from '@/assets/images/service-troc.jpg';
 
 // Tracés SVG pleins (viewBox 24x24) proches des icônes de la maquette
 export const ICONS = {
@@ -18,17 +18,17 @@ export const ICONS = {
 
 export const NAV_ITEMS = [
   { label: 'Accueil', icon: 'home', to: '/' },
-  { label: 'À propos', icon: 'info' },
+  { label: 'À propos', icon: 'info', to: '/#a-propos' },
   { label: 'Nos services', icon: 'grid', hasMenu: true },
-  { label: 'Communauté', icon: 'group' },
-  { label: 'Conseils agricoles', icon: 'leaf' },
-  { label: 'Contact', icon: 'phone' },
+  { label: 'Communauté', icon: 'group', to: '/#communaute' },
+  { label: 'Conseils agricoles', icon: 'leaf', to: '/#conseils' },
+  { label: 'Contact', icon: 'phone', to: '/#contact' },
 ];
 
 export const SERVICES = [
-  { title: "Location d'engins agricoles", image: engins, text: 'Trouver ou proposer des tracteurs et équipements agricoles.' },
-  { title: 'Troc agricole', image: troc, text: 'Échanger des produits et ressources agricoles.' },
-  { title: 'Intrants agricoles', image: intrants, text: 'Découvrir les semences, fertilisants et autres intrants.' },
-  { title: 'Conseils agricoles', image: conseils, text: 'Accéder aux informations et conseils techniques.' },
-  { title: 'Services financiers', image: finances, text: 'Découvrir les possibilités de financement agricole.' },
+  { title: "Location d'engins agricoles", image: serviceTracteur, to: '/#services', text: 'Trouver ou proposer des tracteurs et équipements agricoles.' },
+  { title: 'Troc agricole', image: serviceTroc, to: '/#services', text: 'Échanger des produits et ressources agricoles.' },
+  { title: 'Intrants agricoles', image: serviceIntrants, to: '/#services', text: 'Découvrir les semences, fertilisants et autres intrants.' },
+  { title: 'Conseils agricoles', image: serviceConseils, to: '/#services', text: 'Accéder aux informations et conseils techniques.' },
+  { title: 'Services financiers', image: serviceFinances, to: '/#services', text: 'Découvrir les possibilités de financement agricole.' },
 ];

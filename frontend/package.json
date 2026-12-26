@@ -1,16 +1,17 @@
 {
-  "name": "agro-frontend",
+  "name": "frontend",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/features/auth/validations/authValidation.test.js src/services/api/apiClient.test.js",
+    "test": "node --test src/features/auth/validations/authValidation.test.js src/features/auth/utils/rememberMeStorage.test.js src/services/api/apiClient.test.js src/components/navigation/navigationSchema.test.js src/components/navigation/navigationState.test.js src/features/profiles/utils/activeProfileStorage.test.js src/features/profiles/validations/profileValidation.test.js src/features/profiles/api/profilesApi.test.js src/features/profiles/utils/profileDiff.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
+    "country-flag-icons": "^1.6.20",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

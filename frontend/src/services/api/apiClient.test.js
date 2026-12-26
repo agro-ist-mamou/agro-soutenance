@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   ApiRequestError,
   detectForbiddenReason,
+  resolveApiErrorMessage,
   shouldClearSessionOnAuthError,
 } from './apiClient.js';
 
@@ -45,11 +46,19 @@ test('shouldClearSessionOnAuthError clears session on 401 and 403 suspended or b
   assert.equal(shouldClearSessionOnAuthError(bannedError), true);
 });
 
-test('shouldClearSessionOnAuthError preserves session on unknown 403, network errors, and 500 errors', () => {
+test('shouldClearSessionOnAuthError preserves session on unknown 403, 404, 409, network errors, and 500 errors', () => {
   const otherForbiddenError = new ApiRequestError({
     statusCode: 403,
     message: 'Accès refusé',
     forbiddenReason: detectForbiddenReason('Accès refusé'),
+  });
+  const notFoundError = new ApiRequestError({
+    statusCode: 404,
+    message: 'Profil introuvable',
+  });
+  const conflictError = new ApiRequestError({
+    statusCode: 409,
+    message: 'Vous avez déjà un profil de ce type.',
   });
   const networkError = new ApiRequestError({
     statusCode: 0,
@@ -62,7 +71,71 @@ test('shouldClearSessionOnAuthError preserves session on unknown 403, network er
   });
 
   assert.equal(shouldClearSessionOnAuthError(otherForbiddenError), false);
+  assert.equal(shouldClearSessionOnAuthError(notFoundError), false);
+  assert.equal(shouldClearSessionOnAuthError(conflictError), false);
   assert.equal(shouldClearSessionOnAuthError(networkError), false);
   assert.equal(shouldClearSessionOnAuthError(serverError), false);
   assert.equal(shouldClearSessionOnAuthError(new Error('inconnue')), false);
+});
+
+test('resolveApiErrorMessage preserves backend 404 messages and scopes fallback messages by route', () => {
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 404,
+      bodyMessage: 'Profil introuvable',
+      path: '/profils/99',
+    }),
+    'Profil introuvable',
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 404,
+      bodyMessage: '',
+      path: '/profils/99',
+    }),
+    'Profil introuvable',
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 404,
+      bodyMessage: undefined,
+      path: '/auth/forgot-password',
+    }),
+    "Service d'authentification introuvable sur le serveur backend.",
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 404,
+      bodyMessage: undefined,
+      path: '/autre-ressource',
+    }),
+    'Ressource introuvable.',
+  );
+});
+
+test('resolveApiErrorMessage preserves 409 contractual message and keeps Lot 1 429/500 behavior', () => {
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 409,
+      bodyMessage: 'Vous avez déjà un profil de ce type.',
+      path: '/profils',
+    }),
+    'Vous avez déjà un profil de ce type.',
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 429,
+      bodyMessage: undefined,
+      path: '/auth/login',
+    }),
+    'Trop de tentatives, réessayez plus tard.',
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 500,
+      bodyMessage: 'Stack trace interne',
+      path: '/profils',
+    }),
+    'Erreur interne du serveur. Veuillez réessayer plus tard.',
+  );
 });
