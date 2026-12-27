@@ -4,8 +4,10 @@ import {
   buildPhoneWithDialCode,
   mapServerFieldErrors,
   resolveSupportedLanguage,
+  validateForgotPasswordForm,
   validateLoginForm,
   validateRegisterForm,
+  validateResetPasswordForm,
 } from './authValidation.js';
 
 test('register: trims outer spaces on text fields, lowercases email, and never trims password', () => {
@@ -117,4 +119,47 @@ test('mapServerFieldErrors keeps first error per field', () => {
     email: 'Premier message',
     motDePasse: 'Mot de passe invalide',
   });
+});
+
+test('forgotPassword: validates email and normalizes case and outer spaces', () => {
+  const valid = validateForgotPasswordForm({ email: '  Moussa@AGRO.gn  ' });
+  assert.equal(Object.keys(valid.fieldErrors).length, 0);
+  assert.deepEqual(valid.payload, { email: 'moussa@agro.gn' });
+
+  const invalid = validateForgotPasswordForm({ email: '+224622000000' });
+  assert.equal(invalid.payload, undefined);
+  assert.ok(invalid.fieldErrors.email);
+
+  const empty = validateForgotPasswordForm({ email: '   ' });
+  assert.equal(empty.payload, undefined);
+  assert.ok(empty.fieldErrors.email);
+});
+
+test('resetPassword: validates token length, password length without trim, and confirmation match', () => {
+  const valid = validateResetPasswordForm({
+    token: '  tok_1234567890abcdef  ',
+    nouveauMotDePasse: ' secret ',
+    confirmationMotDePasse: ' secret ',
+  });
+  assert.equal(Object.keys(valid.fieldErrors).length, 0);
+  assert.deepEqual(valid.payload, {
+    token: 'tok_1234567890abcdef',
+    nouveauMotDePasse: ' secret ',
+  });
+
+  const mismatch = validateResetPasswordForm({
+    token: 'tok_1234567890abcdef',
+    nouveauMotDePasse: 'motdepasse1',
+    confirmationMotDePasse: 'motdepasse2',
+  });
+  assert.equal(mismatch.payload, undefined);
+  assert.ok(mismatch.fieldErrors.confirmationMotDePasse);
+
+  const badToken = validateResetPasswordForm({
+    token: 'court',
+    nouveauMotDePasse: 'motdepasse1',
+    confirmationMotDePasse: 'motdepasse1',
+  });
+  assert.equal(badToken.payload, undefined);
+  assert.ok(badToken.fieldErrors.token);
 });

@@ -16,26 +16,34 @@ function Icon({ name, className = 'h-4 w-4 min-[1520px]:h-[19px] min-[1520px]:w-
   );
 }
 
-function ServiceList({ id, className }) {
+function ServiceList({ id, className, onSelect }) {
   return (
     <ul id={id} aria-label="Nos services" className={className}>
       {SERVICES.map((service) => (
         <li key={service.title} className="border-b border-slate-100 last:border-0">
-          {/* Rubrique visuelle : aucune navigation pour le moment */}
-          <button type="button" aria-disabled="true" className={`flex w-full items-center gap-4 rounded-lg px-2 py-2.5 text-left hover:bg-[#EAF6E6] ${FOCUS}`}>
-            <img src={service.image} alt="" className="h-[51px] w-16 shrink-0 rounded-md object-cover" />
+          <Link
+            to={service.to}
+            onClick={() => onSelect(service.to)}
+            className={`flex w-full items-center gap-4 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-[#EAF6E6] ${FOCUS}`}
+          >
+            <img
+              src={service.image}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="h-[51px] w-16 shrink-0 rounded-md object-cover bg-emerald-900/10"
+            />
             <span>
               <span className="block text-[15px] font-semibold text-[#10261A]">{service.title}</span>
               <span className="block mt-0.5 text-[13px] leading-[17px] text-slate-600">{service.text}</span>
             </span>
-          </button>
+          </Link>
         </li>
       ))}
     </ul>
   );
 }
 
-function NavbarContent({ pathname }) {
+function NavbarContent({ pathname, hash }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const burgerRef = useRef(null);
@@ -43,6 +51,22 @@ function NavbarContent({ pathname }) {
   const closeAll = () => {
     setMenuOpen(false);
     setServicesOpen(false);
+  };
+  const handleNavClick = (to) => {
+    closeAll();
+    if (!to) return;
+    if (to === '/' && pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (to.startsWith('/#') && pathname === '/') {
+      const target = document.getElementById(to.slice(2));
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
   };
 
   useEffect(() => {
@@ -81,12 +105,15 @@ function NavbarContent({ pathname }) {
       </>
     );
     if (item.to) {
-      const active = pathname === item.to;
+      const isHashLink = item.to.startsWith('/#');
+      const active = isHashLink
+        ? pathname === '/' && hash === item.to.slice(1)
+        : pathname === item.to && !hash;
       return (
-        <Link to={item.to} onClick={closeAll} aria-current={active ? 'page' : undefined}
-          className={`${TAB} ${size} text-[#0E4D22] ${active ? 'bg-[#DFF0DA]' : 'hover:bg-[#EAF6E6]'}`}>
+        <Link to={item.to} onClick={() => handleNavClick(item.to)} aria-current={active ? 'page' : undefined}
+          className={`${TAB} ${size} shrink-0 ${isHashLink ? 'text-[#10261A]' : 'text-[#0E4D22]'} ${active ? 'bg-[#DFF0DA] text-[#0E4D22]' : 'hover:bg-[#EAF6E6]'}`}>
           {content}
-          {active && <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-[2px] w-10 rounded-full bg-[#0B6B19]" />}
+          {active && <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-[2px] w-10 -translate-x-1/2 rounded-full bg-[#0B6B19]" />}
         </Link>
       );
     }
@@ -152,7 +179,7 @@ function NavbarContent({ pathname }) {
               <li key={item.label} className="relative" data-services={item.hasMenu || undefined}>
                 {renderItem(item, false)}
                 {item.hasMenu && servicesOpen && (
-                  <ServiceList id="services-desktop" className="absolute -left-3 top-[62px] w-[360px] max-h-[calc(100dvh-104px)] overflow-y-auto rounded-2xl bg-white px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)]" />
+                  <ServiceList id="services-desktop" onSelect={handleNavClick} className="absolute -left-3 top-[62px] w-[360px] max-h-[calc(100dvh-104px)] overflow-y-auto rounded-2xl bg-white px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)]" />
                 )}
               </li>
             ))}
@@ -180,7 +207,7 @@ function NavbarContent({ pathname }) {
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
                 {renderItem(item, true)}
-                {item.hasMenu && servicesOpen && <ServiceList id="services-mobile" className="px-3 py-1" />}
+                {item.hasMenu && servicesOpen && <ServiceList id="services-mobile" onSelect={handleNavClick} className="px-3 py-1" />}
               </li>
             ))}
           </ul>
@@ -192,7 +219,7 @@ function NavbarContent({ pathname }) {
 }
 
 export function Navbar() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // La clé réinitialise les menus à chaque changement de page
-  return <NavbarContent key={pathname} pathname={pathname} />;
+  return <NavbarContent key={pathname} pathname={pathname} hash={hash} />;
 }

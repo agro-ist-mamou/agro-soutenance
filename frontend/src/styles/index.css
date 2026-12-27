@@ -13,6 +13,7 @@
   --color-agro-700: #15803d;
   --color-agro-800: #166534;
   --color-agro-900: #14532d;
+  --color-agro-950: #0b4d22;
   --color-agro-surface: #f6f8f7;
 }
 
@@ -22,8 +23,14 @@
     color: #0f172a;
     background-color: #ffffff;
     scroll-behavior: smooth;
+    scroll-padding-top: 108px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    line-height: 1.6;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -45,5 +52,10 @@
   h3,
   h4 {
     font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 }

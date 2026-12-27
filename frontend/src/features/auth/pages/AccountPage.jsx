@@ -1,12 +1,24 @@
-import { AlertCircle, LogOut } from 'lucide-react';
+import { AlertCircle, Check, ChevronRight, LogOut, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import logoUrl from '@/assets/images/logo-agro.png';
+import { Footer } from '@/components/navigation/Footer.jsx';
+import { getProfileImage, getProfileTypeMeta } from '@/features/profiles';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { useAuth } from '../hooks/useAuth.js';
 
 export function AccountPage() {
-  const { user, language, logout } = useAuth();
+  const {
+    user,
+    language,
+    logout,
+    profiles,
+    activeProfileId,
+    isSimpleUser,
+    hasMultipleProfiles,
+    availableProfileTypes,
+    selectActiveProfile,
+  } = useAuth();
   const navigate = useNavigate();
   const [logoutError, setLogoutError] = useState(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -147,25 +159,110 @@ export function AccountPage() {
           </dl>
         </section>
 
-        <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Prochaine étape : choix de votre profil métier
-            </h2>
-            <p className="mt-1 text-sm text-slate-600 max-w-2xl leading-relaxed">
-              La configuration des profils agriculteur, propriétaire d&apos;engins,
-              coopérative, fournisseur ou ONG sera disponible dans le lot 2.
-            </p>
+        <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-[#0B4D26]">
+                Mes profils métier
+              </h2>
+              <p className="mt-1 text-sm text-slate-600 max-w-2xl leading-relaxed">
+                {isSimpleUser
+                  ? 'Vous naviguez actuellement en tant qu’utilisateur simple. L’ajout d’un profil métier est facultatif et vous conservez l’accès à votre compte et aux contenus accessibles.'
+                  : hasMultipleProfiles
+                    ? activeProfileId
+                      ? 'Vous possédez plusieurs profils actifs. Vous pouvez changer de profil de travail à tout moment sans créer de nouvelle fiche.'
+                      : 'Vous possédez plusieurs profils actifs. Vous pouvez en choisir un dès maintenant ou continuer à consulter votre compte général.'
+                    : 'Votre unique profil actif est sélectionné automatiquement comme profil de travail.'}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap shrink-0 gap-2">
+              {hasMultipleProfiles ? (
+                <Link
+                  to="/profils/selection"
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-[#0B4D26] bg-white px-4 text-xs font-bold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1]"
+                >
+                  Changer de profil
+                </Link>
+              ) : null}
+              {availableProfileTypes.length > 0 ? (
+                <Link
+                  to="/profils/ajouter"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#0B4D26] px-4 text-xs font-bold text-white transition-colors hover:bg-[#093E1E]"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {isSimpleUser
+                      ? 'Choisir un profil métier'
+                      : 'Ajouter un profil'}
+                  </span>
+                </Link>
+              ) : null}
+            </div>
           </div>
+
+          {profiles.length > 0 ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {profiles.map((profile) => {
+                const meta = getProfileTypeMeta(profile.type);
+                const isActive = profile.id === activeProfileId;
+                return (
+                  <article
+                    key={profile.id}
+                    className={`flex items-center gap-3.5 rounded-xl border p-3.5 transition-colors ${
+                      isActive
+                        ? 'border-[#0B4D26] bg-[#F3FAF5]'
+                        : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <img
+                      src={getProfileImage(profile.type)}
+                      alt={meta?.label ?? profile.type}
+                      className="h-14 w-16 shrink-0 rounded-lg bg-[#F0F7F2] object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm font-bold text-[#0B4D26]">
+                          {meta?.label ?? profile.type}
+                        </h3>
+                        {isActive ? (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#0B4D26]">
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            Actif
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                        {profile.nomOrganisation ?? 'Sans organisation'}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+                        {!isActive && hasMultipleProfiles ? (
+                          <button
+                            type="button"
+                            onClick={() => selectActiveProfile(profile.id)}
+                            className="cursor-pointer font-bold text-[#0B4D26] underline underline-offset-2 hover:text-[#008A2A]"
+                          >
+                            Utiliser
+                          </button>
+                        ) : null}
+                        <Link
+                          to={`/profils/${profile.id}`}
+                          className="inline-flex items-center gap-0.5 font-semibold text-slate-700 hover:text-[#0B4D26]"
+                        >
+                          <span>Consulter / modifier</span>
+                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : null}
         </section>
       </main>
 
-      <footer className="bg-white border-t border-slate-200">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between text-xs text-slate-500">
-          <span>AGRO · Une agriculture prospère, un avenir meilleur</span>
-          <span>IST Mamou</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

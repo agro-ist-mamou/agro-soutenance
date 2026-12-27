@@ -1,9 +1,22 @@
-import { AlertCircle, Eye, EyeOff, LogIn, Mail } from 'lucide-react';
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  LogIn,
+  Mail,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
+import { SocialAuthBar } from '../components/SocialAuthBar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import {
+  loadRememberedEmail,
+  syncRememberedEmail,
+} from '../utils/rememberMeStorage.js';
 import {
   mapServerFieldErrors,
   validateLoginForm,
@@ -13,15 +26,16 @@ export function LoginPage() {
   const { login, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
 
+  const [initialEmail] = useState(() => loadRememberedEmail());
   const [form, setForm] = useState({
-    identifiant: '',
+    identifiant: initialEmail,
     motDePasse: '',
   });
+  const [rememberEmail, setRememberEmail] = useState(Boolean(initialEmail));
   const [showPassword, setShowPassword] = useState(false);
   const [touched, setTouched] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
   const [globalError, setGlobalError] = useState(null);
-  const [forgotPasswordNotice, setForgotPasswordNotice] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function computeVisibleErrors(nextForm, nextTouched) {
@@ -47,6 +61,15 @@ export function LoginPage() {
     }
   }
 
+  function handleRememberChange(event) {
+    const checked = event.target.checked;
+    setRememberEmail(checked);
+    // Si décochée, supprime immédiatement toute adresse e-mail mémorisée
+    if (!checked) {
+      syncRememberedEmail({ remember: false, identifier: '' });
+    }
+  }
+
   function handleBlur(key) {
     const nextTouched = { ...touched, [key]: true };
     setTouched(nextTouched);
@@ -68,6 +91,13 @@ export function LoginPage() {
       setFieldErrors(validationErrors);
       return;
     }
+
+    // Mémorise uniquement une adresse e-mail valide si la case est cochée ;
+    // jamais le mot de passe, jamais un numéro de téléphone.
+    syncRememberedEmail({
+      remember: rememberEmail,
+      identifier: payload.identifiant,
+    });
 
     setFieldErrors({});
     setIsSubmitting(true);
@@ -95,11 +125,11 @@ export function LoginPage() {
 
   return (
     <AuthLayout variant="login">
-      <div className="text-center mb-6 sm:mb-7">
-        <h1 className="text-[32px] sm:text-[38px] font-extrabold text-[#075B31] tracking-[-0.015em] leading-[1.15]">
+      <div className="text-center mb-4">
+        <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#075B31] tracking-[-0.015em] leading-[1.12]">
           Heureux de vous revoir !
         </h1>
-        <p className="mt-2 text-[16px] sm:text-[17.5px] font-medium text-[#0B3219]">
+        <p className="mt-1.5 text-[14.5px] sm:text-[15.5px] font-medium text-[#0B3219]">
           Connectez-vous à votre compte AGRO
         </p>
       </div>
@@ -107,28 +137,28 @@ export function LoginPage() {
       {displayedBanner ? (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] leading-snug text-red-700"
         >
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{displayedBanner}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* Identifiant */}
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
+        {/* Email ou numéro de téléphone */}
         <div>
           <label htmlFor="login-identifiant" className="sr-only">
             Email ou numéro de téléphone
           </label>
           <div
-            className={`flex items-center rounded-[10px] border bg-white h-[52px] sm:h-[54px] px-4 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.identifiant
                 ? 'border-red-500 focus-within:border-red-600'
-                : 'border-[#CFD8D2] focus-within:border-[#008A2A]'
+                : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Mail
-              className="h-[22px] w-[22px] text-[#0B6B2C] mr-3.5 shrink-0"
+              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -150,12 +180,13 @@ export function LoginPage() {
               aria-describedby={
                 fieldErrors.identifiant ? 'login-identifiant-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent py-2 text-[15.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
           </div>
           {fieldErrors.identifiant ? (
             <p
               id="login-identifiant-error"
+              role="alert"
               className="mt-1 text-xs font-medium text-red-600"
             >
               {fieldErrors.identifiant}
@@ -163,33 +194,23 @@ export function LoginPage() {
           ) : null}
         </div>
 
-        {/* Mot de passe (sans jamais appliquer trim(), sans règle des 8 caractères) */}
+        {/* Mot de passe (sans trim(), sans contrainte de 8 caractères au login) */}
         <div>
           <label htmlFor="login-password" className="sr-only">
             Mot de passe
           </label>
           <div
-            className={`flex items-center rounded-[10px] border bg-white h-[52px] sm:h-[54px] px-4 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse
                 ? 'border-red-500 focus-within:border-red-600'
-                : 'border-[#CFD8D2] focus-within:border-[#008A2A]'
+                : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-[22px] w-[22px] text-[#0B6B2C] mr-3.5 shrink-0"
-              fill="none"
-              stroke="currentColor"
+            <Lock
+              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
               aria-hidden="true"
-            >
-              <rect x="4.5" y="10.5" width="15" height="10" rx="2.2" />
-              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-              <circle cx="12" cy="15.2" r="1.25" fill="currentColor" stroke="none" />
-              <path d="M12 16.4v1.4" strokeWidth={1.8} />
-            </svg>
+            />
             <input
               id="login-password"
               name="motDePasse"
@@ -208,7 +229,7 @@ export function LoginPage() {
               aria-describedby={
                 fieldErrors.motDePasse ? 'login-password-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent py-2 text-[15.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
             <button
               type="button"
@@ -218,18 +239,20 @@ export function LoginPage() {
                   ? 'Masquer le mot de passe'
                   : 'Afficher le mot de passe'
               }
-              className="ml-2 p-1 text-[#0B6B2C] hover:text-[#075B31] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] cursor-pointer"
+              aria-pressed={showPassword}
+              className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0B6B2C] transition-colors hover:bg-[#F0FDF4] hover:text-[#075B31] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
             >
               {showPassword ? (
-                <Eye className="h-[22px] w-[22px]" strokeWidth={2.05} aria-hidden="true" />
+                <Eye className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[22px] w-[22px]" strokeWidth={2.05} aria-hidden="true" />
+                <EyeOff className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
           {fieldErrors.motDePasse ? (
             <p
               id="login-password-error"
+              role="alert"
               className="mt-1 text-xs font-medium text-red-600"
             >
               {fieldErrors.motDePasse}
@@ -237,47 +260,64 @@ export function LoginPage() {
           ) : null}
         </div>
 
-        <div className="flex justify-end pt-0.5">
-          <button
-            type="button"
-            onClick={() => setForgotPasswordNotice((prev) => !prev)}
-            className="text-[15.5px] font-semibold text-[#008A2A] hover:text-[#075B31] underline decoration-[1.5px] underline-offset-[3px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] rounded-sm"
+        {/* Se souvenir de moi (e-mail uniquement) + Mot de passe oublié ? */}
+        <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+          <label
+            htmlFor="login-remember"
+            className="inline-flex items-start gap-2 cursor-pointer select-none"
+            title="Mémorise uniquement l'adresse e-mail dans localStorage (jamais le mot de passe ni le numéro de téléphone)."
+          >
+            <input
+              id="login-remember"
+              name="rememberEmail"
+              type="checkbox"
+              checked={rememberEmail}
+              disabled={isSubmitting}
+              onChange={handleRememberChange}
+              className="mt-0.5 h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
+            />
+            <span className="text-[13px] leading-snug text-[#0B2D17]">
+              <span className="font-semibold">Se souvenir de moi</span>
+              <span className="block text-[11px] font-normal text-slate-500">
+                E-mail uniquement (localStorage)
+              </span>
+            </span>
+          </label>
+
+          <Link
+            to="/forgot-password"
+            className="self-start sm:self-center text-[13.5px] font-bold text-[#008A2A] underline decoration-[1.5px] underline-offset-[3px] hover:text-[#075B31] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] rounded-sm"
           >
             Mot de passe oublié ?
-          </button>
+          </Link>
         </div>
-
-        {forgotPasswordNotice ? (
-          <p
-            role="status"
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-[#0B5E1C]"
-          >
-            La réinitialisation du mot de passe sera disponible prochainement.
-            Contactez votre administrateur AGRO en cas d&apos;oubli.
-          </p>
-        ) : null}
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 w-full h-[54px] sm:h-[56px] inline-flex items-center justify-center gap-3 rounded-[12px] bg-[#008A2A] hover:bg-[#007323] active:bg-[#005E1C] disabled:opacity-60 disabled:cursor-not-allowed px-5 text-[18.5px] sm:text-[19px] font-semibold text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#008A2A]"
+          className="mt-1 flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
-          <LogIn className="h-[24px] w-[24px]" strokeWidth={2.2} aria-hidden="true" />
-          <span>{isSubmitting ? 'Connexion...' : 'Se connecter'}</span>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <span>Connexion en cours...</span>
+            </>
+          ) : (
+            <>
+              <LogIn className="h-[19px] w-[19px]" strokeWidth={2.2} aria-hidden="true" />
+              <span>Se connecter</span>
+            </>
+          )}
         </button>
       </form>
 
-      <div className="my-5 flex items-center gap-4">
-        <span className="h-px flex-1 bg-[#D8DFDA]" aria-hidden="true" />
-        <span className="text-[14.5px] font-bold text-[#0B2D17]">OU</span>
-        <span className="h-px flex-1 bg-[#D8DFDA]" aria-hidden="true" />
-      </div>
+      <SocialAuthBar />
 
-      <p className="text-center text-[15.5px] sm:text-[16px] font-medium text-[#0B2D17]">
+      <p className="mt-4 text-center text-[14px] sm:text-[14.5px] font-semibold text-[#0B2D17]">
         Pas encore de compte ?{' '}
         <Link
           to="/register"
-          className="font-bold text-[#008A2A] hover:text-[#075B31] underline decoration-[1.5px] underline-offset-[3px]"
+          className="font-bold text-[#008A2A] hover:text-[#075B31] underline decoration-[1.5px] underline-offset-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] rounded-sm"
         >
           Créer un compte
         </Link>

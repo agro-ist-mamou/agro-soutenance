@@ -63,6 +63,32 @@ function isApiErrorBody(value) {
   return typeof value === 'object' && value !== null;
 }
 
+export function resolveApiErrorMessage({ statusCode, bodyMessage, path = '' }) {
+  const hasBackendMessage =
+    typeof bodyMessage === 'string' && bodyMessage.trim().length > 0;
+  const trimmedMessage = hasBackendMessage ? bodyMessage.trim() : '';
+
+  if (statusCode >= 500) {
+    return 'Erreur interne du serveur. Veuillez réessayer plus tard.';
+  }
+  if (statusCode === 429 && !hasBackendMessage) {
+    return 'Trop de tentatives, réessayez plus tard.';
+  }
+  if (statusCode === 404) {
+    if (hasBackendMessage) {
+      return trimmedMessage;
+    }
+    if (path.startsWith('/profils')) {
+      return 'Profil introuvable';
+    }
+    if (path.startsWith('/auth/')) {
+      return "Service d'authentification introuvable sur le serveur backend.";
+    }
+    return 'Ressource introuvable.';
+  }
+  return hasBackendMessage ? trimmedMessage : 'Une erreur est survenue.';
+}
+
 export async function apiRequest(path, options = {}) {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const url = `${API_BASE_URL}${normalizedPath}`;
@@ -109,19 +135,11 @@ export async function apiRequest(path, options = {}) {
     const statusCode =
       typeof body.statusCode === 'number' ? body.statusCode : response.status;
 
-    let message =
-      typeof body.message === 'string' && body.message.trim().length > 0
-        ? body.message
-        : 'Une erreur est survenue.';
-
-    if (statusCode >= 500) {
-      message = 'Erreur interne du serveur. Veuillez réessayer plus tard.';
-    } else if (statusCode === 429 && typeof body.message !== 'string') {
-      message = 'Trop de tentatives, réessayez plus tard.';
-    } else if (statusCode === 404) {
-      message =
-        "Service d'authentification introuvable sur le serveur backend.";
-    }
+    const message = resolveApiErrorMessage({
+      statusCode,
+      bodyMessage: body.message,
+      path: normalizedPath,
+    });
 
     const errors = Array.isArray(body.errors)
       ? body.errors.filter(
