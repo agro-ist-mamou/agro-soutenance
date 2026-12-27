@@ -138,7 +138,7 @@ export const PUBLIC_NAV_ITEMS = [
       {
         id: 'contact',
         label: 'Contact & informations',
-        description: 'IST Mamou — accès au pied de page',
+        description: 'IST Mamou — section Contact et formulaire',
         icon: 'Mail',
         status: 'active',
         to: '/#contact',

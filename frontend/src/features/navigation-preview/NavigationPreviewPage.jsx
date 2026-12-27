@@ -489,9 +489,9 @@ export function NavigationPreviewPage() {
   const showMobile = view === 'all' || view === 'mobile';
 
   return (
-    <div className="min-h-screen bg-[#F3F8F4] text-[#10261A]">
+    <div className="min-h-screen bg-[#F3EFE2] text-[#16261B]">
       {/* Barre de contexte de la revue d'équipe */}
-      <div className="border-b border-[#DCE8DF] bg-white">
+      <div className="border-b border-[#C6D8C7] bg-[#FBF9F2]">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <img
@@ -588,7 +588,7 @@ export function NavigationPreviewPage() {
               </span>
             </div>
 
-            <div className="relative rounded-3xl border border-[#DCE8DF] bg-[#E8F3EB] p-4 sm:p-6 lg:min-h-[530px]">
+            <div className="relative rounded-3xl border border-[#C6D8C7] bg-[#E4EFE5] p-4 sm:p-6 lg:min-h-[530px]">
               <PublicNavbar embedded initialOpenMenu="services" />
             </div>
           </section>
@@ -616,7 +616,7 @@ export function NavigationPreviewPage() {
               </span>
             </div>
 
-            <div className="relative rounded-3xl border border-[#DCE8DF] bg-[#E8F3EB] p-4 sm:p-6 xl:min-h-[520px]">
+            <div className="relative rounded-3xl border border-[#C6D8C7] bg-[#E4EFE5] p-4 sm:p-6 xl:min-h-[520px]">
               <AuthenticatedNavbar embedded initialOpenPanel="activites" />
             </div>
           </section>
@@ -643,7 +643,7 @@ export function NavigationPreviewPage() {
               {ARCHITECTURE_COLUMNS.map((column) => (
                 <article
                   key={column.id}
-                  className="flex flex-col rounded-2xl border border-[#DCE8DF] bg-white p-5"
+                  className="flex flex-col rounded-2xl border border-[#D8D1BD] bg-[#FBF9F2] p-5"
                 >
                   <h3 className="border-b border-[#E6F1E8] pb-3 text-[16px] font-bold text-[#14532D]">
                     {column.title}

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
   ArrowLeftRight,
-  ArrowRight,
   Award,
   BookOpen,
   CalendarDays,
@@ -12,16 +11,15 @@ import {
   LayoutGrid,
   LifeBuoy,
   Mail,
-  Menu,
   MessageCircle,
   MessageSquare,
   Sprout,
   Store,
   Tractor,
   Users,
-  X,
 } from 'lucide-react';
 import logoUrl from '@/assets/images/logo-agro.png';
+import { ICONS, NAV_ITEMS, SERVICES } from './navItems.js';
 import { OPTIONAL_MODULES, PUBLIC_NAV_ITEMS } from './navigationSchema.js';
 
 const ICON_MAP = {
@@ -43,11 +41,62 @@ const ICON_MAP = {
 };
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]/40 focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2]';
+const TAB = `relative inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${FOCUS}`;
+const DESKTOP = 'h-10 px-2.5 text-[13.5px] min-[1400px]:px-3 min-[1400px]:text-[14px]';
+const MOBILE = 'w-full min-h-[48px] gap-3 px-4 text-[15px] rounded-xl';
 
-function NavIcon({ name, className = 'h-4 w-4 shrink-0' }) {
+function SolidIcon({
+  name,
+  className = 'h-4 w-4 min-[1520px]:h-[19px] min-[1520px]:w-[19px]',
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+      fillRule="evenodd"
+      className={`shrink-0 ${className}`}
+    >
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}
+
+function LucideNavIcon({ name, className = 'h-4 w-4 shrink-0' }) {
   const Icon = ICON_MAP[name] ?? LayoutGrid;
   return <Icon className={className} aria-hidden="true" />;
+}
+
+function ServiceImageList({ id, className, onSelect }) {
+  return (
+    <ul id={id} aria-label="Nos services" className={className}>
+      {SERVICES.map((service) => (
+        <li key={service.title} className="border-b border-[#E3DED0] last:border-0">
+          <Link
+            to={service.to}
+            onClick={() => onSelect(service.to)}
+            className={`flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#E4EFE5] ${FOCUS}`}
+          >
+            <img
+              src={service.image}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="h-[50px] w-16 shrink-0 rounded-lg bg-emerald-950/10 object-cover ring-1 ring-[#C6D8C7]"
+            />
+            <span>
+              <span className="block text-[14.5px] font-bold text-[#0B4D22]">
+                {service.title}
+              </span>
+              <span className="mt-0.5 block text-[12.5px] leading-[17px] text-[#3F5345]">
+                {service.text}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function PublicNavbar({
@@ -55,7 +104,7 @@ export function PublicNavbar({
   initialOpenMenu = null,
   showPreviewNotes = embedded,
 }) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [openMenu, setOpenMenu] = useState(initialOpenMenu);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState('services');
@@ -66,22 +115,20 @@ export function PublicNavbar({
   const prevPathnameRef = useRef(pathname);
 
   useEffect(() => {
+    if (embedded) return undefined;
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [embedded]);
+
+  useEffect(() => {
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname;
       setOpenMenu(null);
       setMobileOpen(false);
     }
   }, [pathname]);
-
-  useEffect(() => {
-    if (embedded) return undefined;
-    function onScroll() {
-      setScrolled(window.scrollY > 12);
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [embedded]);
 
   useEffect(() => {
     if (!mobileOpen || embedded) return undefined;
@@ -96,6 +143,7 @@ export function PublicNavbar({
     function handlePointerDown(event) {
       if (rootRef.current && !rootRef.current.contains(event.target)) {
         setOpenMenu(null);
+        setMobileOpen(false);
       }
     }
     function handleKeyDown(event) {
@@ -110,413 +158,500 @@ export function PublicNavbar({
         }
       }
     }
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const handleResize = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
+    desktop.addEventListener('change', handleResize);
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
+      desktop.removeEventListener('change', handleResize);
     };
   }, [openMenu, mobileOpen]);
 
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
+
+  const handleNavClick = (to) => {
+    closeAll();
+    if (!to) return;
+    if (to === '/' && pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (to.startsWith('/#') && pathname === '/') {
+      const target = document.getElementById(to.slice(2));
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+  };
+
   const headerClass = embedded
-    ? 'relative w-full rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_10px_-6px_rgba(23,43,32,0.08)]'
-    : `fixed inset-x-0 top-0 z-40 border-b border-[#E2E8F0] bg-white transition-shadow duration-150 ${
-        scrolled ? 'shadow-[0_4px_18px_-12px_rgba(11,77,34,0.14)]' : ''
-      }`;
+    ? 'relative w-full'
+    : 'fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-5 sm:pt-3';
+
+  const pillClass = `mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between gap-2 rounded-full border bg-[#FBF9F2]/96 px-4 backdrop-blur-md transition-all duration-200 sm:h-[68px] sm:px-5 xl:px-6 ${
+    scrolled && !embedded
+      ? 'border-[#AEC8B0] shadow-[0_14px_34px_-10px_rgba(7,59,26,0.34)]'
+      : 'border-[#C6D8C7] shadow-[0_10px_28px_-10px_rgba(11,77,34,0.24)]'
+  }`;
+
+  const renderActions = (mobile) => {
+    const size = mobile
+      ? `${MOBILE} justify-center rounded-full border`
+      : 'h-10 rounded-full px-3.5 text-[13.5px] min-[1400px]:px-4';
+    const isLogin = pathname === '/login';
+    const isRegister = pathname === '/register';
+
+    return (
+      <>
+        <Link
+          to="/login"
+          onClick={closeAll}
+          aria-current={isLogin ? 'page' : undefined}
+          className={`${TAB} ${size} border text-[#0B4D22] ${
+            isLogin
+              ? 'border-[#0D6E23] bg-[#DFEEE0]'
+              : 'border-[#0B6B19]/35 bg-[#EEF6EE] hover:bg-[#DFEEE0]'
+          }`}
+        >
+          <SolidIcon name="user" className="h-[15px] w-[15px]" />
+          <span>Connexion</span>
+        </Link>
+        <Link
+          to="/register"
+          onClick={closeAll}
+          aria-current={isRegister ? 'page' : undefined}
+          className={`${TAB} ${size} border border-transparent text-[#FBF9F2] shadow-sm hover:bg-[#073B1A] ${
+            isRegister
+              ? 'bg-[#073B1A] ring-2 ring-[#EAB308] ring-offset-2 ring-offset-[#FBF9F2]'
+              : 'bg-[#0B4D22]'
+          }`}
+        >
+          <SolidIcon name="userAdd" className="h-[15px] w-[15px]" />
+          <span>Créer un compte</span>
+        </Link>
+      </>
+    );
+  };
+
+  /* Mode aperçu (/apercu-navigation) : conserve les 4 rubriques schématisées + annotations */
+  if (showPreviewNotes) {
+    return (
+      <header ref={rootRef} className={headerClass}>
+        <div className={pillClass}>
+          <div className="flex shrink-0 items-center">
+            <Link to="/" onClick={closeAll} className={`inline-flex items-center rounded ${FOCUS}`}>
+              <img
+                src={logoUrl}
+                alt="AGRO — Accueil"
+                className="h-[44px] w-auto object-contain sm:h-[50px]"
+              />
+            </Link>
+          </div>
+
+          <nav aria-label="Navigation publique AGRO" className="hidden xl:block">
+            <ul className="flex items-center gap-1">
+              {PUBLIC_NAV_ITEMS.map((item) => {
+                const hasDropdown = Array.isArray(item.items);
+                const isOpen = openMenu === item.id;
+                if (!hasDropdown) {
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        to={item.to}
+                        onClick={closeAll}
+                        className={`${TAB} h-11 rounded-full px-3.5 text-[14px] text-[#1E3325] hover:bg-[#E4EFE5] hover:text-[#0B4D22]`}
+                      >
+                        <LucideNavIcon name={item.icon} />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.id} className="relative">
+                    <button
+                      ref={(el) => {
+                        triggerRefs.current[item.id] = el;
+                      }}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`public-menu-${item.id}`}
+                      onClick={() =>
+                        setOpenMenu((current) =>
+                          current === item.id ? null : item.id,
+                        )
+                      }
+                      className={`${TAB} h-11 rounded-full px-3.5 text-[14px] ${
+                        isOpen
+                          ? 'bg-[#0B4D22] text-[#FBF9F2]'
+                          : 'text-[#1E3325] hover:bg-[#E4EFE5] hover:text-[#0B4D22]'
+                      }`}
+                    >
+                      <LucideNavIcon name={item.icon} />
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-[#FACC15]' : 'text-[#4B6352]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen ? (
+                      <div
+                        id={`public-menu-${item.id}`}
+                        className="absolute left-0 top-[54px] z-50 w-[420px] rounded-2xl border border-[#C6D8C7] bg-[#FBF9F2] p-3.5 shadow-[0_18px_40px_-14px_rgba(7,59,26,0.28)]"
+                      >
+                        <ul className="space-y-1">
+                          {item.items.map((sub) => (
+                            <li
+                              key={sub.id}
+                              className="flex items-start gap-3 rounded-lg px-2.5 py-2 hover:bg-[#E4EFE5]"
+                            >
+                              <LucideNavIcon
+                                name={sub.icon}
+                                className="mt-0.5 h-4 w-4 text-[#0D6E23]"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <p className="text-[13.5px] font-semibold text-[#10261A]">
+                                  {sub.label}
+                                </p>
+                                <p className="text-[12px] text-slate-600">
+                                  {sub.description}
+                                </p>
+                                {sub.status === 'soon' ? (
+                                  <span className="text-[11px] font-medium text-slate-400">
+                                    Bientôt disponible
+                                  </span>
+                                ) : null}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                        {item.id === 'services' ? (
+                          <div className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2 text-[12px] text-amber-900">
+                            <span className="font-semibold">
+                              Évolutif (facultatif) :
+                            </span>{' '}
+                            {OPTIONAL_MODULES.map((mod) => mod.label).join(' · ')}
+                          </div>
+                        ) : null}
+                        {item.accessNote ? (
+                          <p className="mt-2.5 border-t border-slate-100 pt-2 text-[12px] text-amber-800">
+                            {item.accessNote}
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <span
+              aria-hidden="true"
+              className="mr-1 h-10 w-px bg-[#0B6B19]/60"
+            />
+            {renderActions(false)}
+          </div>
+
+          <button
+            ref={mobileToggleRef}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setMobileOpen((open) => !open)}
+            className={`inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#0B6B19] text-white xl:hidden ${FOCUS}`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-6 w-6"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            >
+              <path
+                d={mobileOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'}
+              />
+            </svg>
+          </button>
+        </div>
+
+        {mobileOpen ? (
+          <nav
+            aria-label="Navigation mobile publique"
+            className="mx-auto mt-2 max-h-[calc(100dvh-104px)] max-w-[560px] overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#FBF9F2] p-3 shadow-[0_18px_40px_-12px_rgba(7,59,26,0.3)] xl:hidden"
+          >
+            <ul className="space-y-1">
+              {PUBLIC_NAV_ITEMS.map((item) => {
+                const hasDropdown = Array.isArray(item.items);
+                const expanded = mobileAccordion === item.id;
+                if (!hasDropdown) {
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        to={item.to}
+                        onClick={closeAll}
+                        className={`${TAB} ${MOBILE} text-[#0E4D22] hover:bg-[#EAF6E6]`}
+                      >
+                        <LucideNavIcon name={item.icon} />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setMobileAccordion((cur) =>
+                          cur === item.id ? null : item.id,
+                        )
+                      }
+                      className={`${TAB} ${MOBILE} justify-between text-[#10261A] hover:bg-[#EAF6E6]`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <LucideNavIcon name={item.icon} />
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${
+                          expanded ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {expanded ? (
+                      <ul className="space-y-1 px-4 pb-2">
+                        {item.items.map((sub) => (
+                          <li
+                            key={sub.id}
+                            className="flex items-center justify-between gap-2 py-1.5 text-[14px] text-slate-600"
+                          >
+                            <span>{sub.label}</span>
+                            {sub.status === 'soon' ? (
+                              <span className="text-[11px] text-slate-400">
+                                Bientôt
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-3 grid gap-2 border-t border-slate-200 pt-3">
+              {renderActions(true)}
+            </div>
+          </nav>
+        ) : null}
+      </header>
+    );
+  }
+
+  /* Mode réel : barre flottante en pilule AGRO */
+  const renderLiveItem = (item, mobile) => {
+    const size = mobile ? MOBILE : DESKTOP;
+    const content = (
+      <>
+        <SolidIcon name={item.icon} />
+        <span>{item.label}</span>
+      </>
+    );
+
+    if (item.to) {
+      const isHashLink = item.to.startsWith('/#');
+      const active = isHashLink
+        ? pathname === '/' && hash === item.to.slice(1)
+        : pathname === item.to && !hash;
+      return (
+        <Link
+          to={item.to}
+          onClick={() => handleNavClick(item.to)}
+          aria-current={active ? 'page' : undefined}
+          className={`${TAB} ${size} shrink-0 ${
+            active
+              ? 'bg-[#E0EFE2] text-[#0B4D22]'
+              : mobile
+                ? 'text-[#16261B] hover:bg-[#E4EFE5]'
+                : 'text-[#1E3325] hover:bg-[#E9F2EA] hover:text-[#0B4D22]'
+          }`}
+        >
+          {content}
+          {active && !mobile ? (
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[#EAB308]"
+            />
+          ) : null}
+        </Link>
+      );
+    }
+
+    if (item.hasMenu) {
+      const isServicesOpen = openMenu === 'services';
+      return (
+        <button
+          ref={(el) => {
+            if (!mobile) triggerRefs.current.services = el;
+          }}
+          type="button"
+          aria-expanded={isServicesOpen}
+          aria-controls={mobile ? 'services-mobile' : 'services-desktop'}
+          onClick={() =>
+            setOpenMenu((current) => (current === 'services' ? null : 'services'))
+          }
+          className={`${TAB} ${size} ${
+            isServicesOpen
+              ? mobile
+                ? 'bg-[#E0EFE2] text-[#0B4D22]'
+                : 'bg-[#0B4D22] text-[#FBF9F2]'
+              : mobile
+                ? 'text-[#16261B] hover:bg-[#E4EFE5]'
+                : 'text-[#1E3325] hover:bg-[#E9F2EA] hover:text-[#0B4D22]'
+          }`}
+        >
+          {content}
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${
+              isServicesOpen
+                ? mobile
+                  ? 'rotate-180 text-[#0B4D22]'
+                  : 'rotate-180 text-[#FACC15]'
+                : 'text-[#4B6352]'
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        aria-disabled="true"
+        className={`${TAB} ${size} text-[#1E3325] hover:bg-[#E9F2EA] hover:text-[#0B4D22]`}
+      >
+        {content}
+      </button>
+    );
+  };
 
   return (
     <header ref={rootRef} className={headerClass}>
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-        {/* Zone gauche : Logo AGRO réel seul (sans doublon typographique) */}
-        <Link
-          to="/"
-          onClick={() => {
-            setOpenMenu(null);
-            setMobileOpen(false);
-          }}
-          className={`flex shrink-0 items-center rounded-md ${FOCUS}`}
-        >
-          <img
-            src={logoUrl}
-            alt="AGRO — Accueil"
-            className="h-9 w-auto object-contain lg:h-10"
+      <div className={pillClass}>
+        {/* Logo AGRO officiel + devise agricole sur très grands écrans */}
+        <div className="flex shrink-0 items-center gap-3">
+          <Link to="/" onClick={() => handleNavClick('/')} className={`inline-flex items-center rounded ${FOCUS}`}>
+            <img
+              src={logoUrl}
+              alt="AGRO — Accueil"
+              className="h-[40px] w-auto object-contain sm:h-[44px]"
+            />
+          </Link>
+          <span
+            aria-hidden="true"
+            className="hidden h-7 w-px bg-[#C6D8C7] min-[1500px]:block"
           />
-        </Link>
-
-        {/* Zone centrale : 4 rubriques publiques validées */}
-        <nav
-          aria-label="Navigation publique AGRO"
-          className="hidden h-full items-center gap-1 lg:flex"
-        >
-          {PUBLIC_NAV_ITEMS.map((item) => {
-            const hasDropdown = Array.isArray(item.items);
-            const isOpen = openMenu === item.id;
-            const isActiveHome =
-              !hasDropdown && pathname === '/' && openMenu === null;
-
-            if (!hasDropdown) {
-              return (
-                <Link
-                  key={item.id}
-                  to={item.to}
-                  aria-current={isActiveHome ? 'page' : undefined}
-                  className={`relative inline-flex h-10 items-center whitespace-nowrap rounded-md px-3.5 text-[14px] font-medium transition-colors duration-150 ${FOCUS} ${
-                    isActiveHome
-                      ? 'text-[#0B4D22]'
-                      : 'text-[#172B20] hover:text-[#0B4D22]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-3.5 -bottom-[16px] h-[2px] rounded-full transition-opacity duration-150 ${
-                      isActiveHome ? 'bg-[#15803D] opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                </Link>
-              );
-            }
-
-            return (
-              <div key={item.id} className="relative">
-                <button
-                  ref={(el) => {
-                    triggerRefs.current[item.id] = el;
-                  }}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`public-menu-${item.id}`}
-                  onClick={() =>
-                    setOpenMenu((current) =>
-                      current === item.id ? null : item.id,
-                    )
-                  }
-                  className={`relative inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[14px] font-medium transition-colors duration-150 ${FOCUS} ${
-                    isOpen
-                      ? 'bg-[#F8FAFC] text-[#0B4D22]'
-                      : 'text-[#172B20] hover:bg-[#F8FAFC] hover:text-[#0B4D22]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#15803D]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-3.5 -bottom-[16px] h-[2px] rounded-full bg-[#15803D] transition-opacity duration-150 ${
-                      isOpen ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                </button>
-
-                {isOpen ? (
-                  <div
-                    id={`public-menu-${item.id}`}
-                    className={`absolute top-[56px] z-50 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)] ${
-                      item.id === 'services'
-                        ? '-left-36 w-[720px]'
-                        : item.id === 'aide'
-                          ? 'right-0 w-[320px]'
-                          : '-left-16 w-[480px]'
-                    }`}
-                  >
-                    <ul
-                      className={
-                        item.id === 'services'
-                          ? 'grid grid-cols-3 gap-2'
-                          : item.id === 'communaute'
-                            ? 'grid grid-cols-2 gap-2'
-                            : 'space-y-1'
-                      }
-                    >
-                      {item.items.map((sub) => {
-                        const rowContent = (
-                          <>
-                            <span
-                              aria-hidden="true"
-                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#15803D]"
-                            >
-                              <NavIcon name={sub.icon} className="h-[17px] w-[17px]" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-[13.5px] font-semibold leading-snug text-[#172B20]">
-                                {sub.label}
-                              </span>
-                              <span className="mt-0.5 block text-[12px] leading-[1.4] text-[#64748B]">
-                                {sub.description}
-                              </span>
-                              {sub.status === 'soon' ? (
-                                <span className="mt-1 block text-[11px] font-medium text-[#94A3B8]">
-                                  Bientôt disponible
-                                </span>
-                              ) : null}
-                            </span>
-                          </>
-                        );
-
-                        if (sub.to) {
-                          return (
-                            <li key={sub.id}>
-                              <Link
-                                to={sub.to}
-                                onClick={() => setOpenMenu(null)}
-                                className={`flex h-full items-start gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-[#F8FAFC] ${FOCUS}`}
-                              >
-                                {rowContent}
-                              </Link>
-                            </li>
-                          );
-                        }
-
-                        return (
-                          <li key={sub.id}>
-                            <div
-                              aria-disabled="true"
-                              className="flex h-full items-start gap-3 rounded-lg px-3 py-2.5 text-left opacity-80"
-                            >
-                              {rowContent}
-                            </div>
-                          </li>
-                        );
-                      })}
-
-                      {/* Complément équilibré pour la grille 3x2 de Services (aucune case orpheline) */}
-                      {item.id === 'services' ? (
-                        <li>
-                          <Link
-                            to="/#services"
-                            onClick={() => setOpenMenu(null)}
-                            className={`group flex h-full flex-col justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 transition-colors duration-150 hover:border-[#15803D]/40 ${FOCUS}`}
-                          >
-                            <div>
-                              <span className="block text-[13.5px] font-semibold leading-snug text-[#0B4D22]">
-                                Tous nos services
-                              </span>
-                              <span className="mt-0.5 block text-[12px] leading-[1.4] text-[#64748B]">
-                                Découvrir la présentation complète sur l&apos;accueil
-                              </span>
-                            </div>
-                            <span className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-[#15803D]">
-                              <span>Voir la section</span>
-                              <ArrowRight
-                                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                                aria-hidden="true"
-                              />
-                            </span>
-                          </Link>
-                        </li>
-                      ) : null}
-                    </ul>
-
-                    {showPreviewNotes && item.id === 'services' ? (
-                      <div className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3.5 py-2.5 text-[12px] text-amber-900">
-                        <span className="font-semibold">
-                          Évolutif (facultatif) :
-                        </span>{' '}
-                        {OPTIONAL_MODULES.map((mod) => mod.label).join(' · ')}
-                      </div>
-                    ) : null}
-
-                    {showPreviewNotes && item.accessNote ? (
-                      <p className="mt-2.5 border-t border-[#E2E8F0] pt-2.5 text-[12px] text-amber-800">
-                        {item.accessNote}
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </nav>
-
-        {/* Zone droite : Actions publiques rounded-lg hiérarchisées */}
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
-          <Link
-            to="/login"
-            className={`inline-flex h-10 items-center justify-center whitespace-nowrap rounded-lg border border-[#E2E8F0] bg-white px-4 text-[14px] font-semibold text-[#172B20] transition-colors duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] ${FOCUS}`}
-          >
-            Se connecter
-          </Link>
-          <Link
-            to="/register"
-            className={`inline-flex h-10 items-center justify-center whitespace-nowrap rounded-lg bg-[#15803D] px-4 text-[14px] font-semibold text-white transition-colors duration-150 hover:bg-[#166534] ${FOCUS}`}
-          >
-            Créer un compte
-          </Link>
+          <span className="hidden text-[12px] font-medium italic leading-[1.2] text-[#0B4D22] min-[1500px]:block">
+            Ensemble pour une
+            <span className="block">agriculture durable</span>
+          </span>
         </div>
 
-        {/* Bouton tiroir mobile */}
+        {/* Navigation principale desktop */}
+        <nav aria-label="Navigation principale" className="hidden xl:block">
+          <ul className="flex items-center gap-0.5 min-[1400px]:gap-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label} className="relative">
+                {renderLiveItem(item, false)}
+                {item.hasMenu && openMenu === 'services' ? (
+                  <ServiceImageList
+                    id="services-desktop"
+                    onSelect={handleNavClick}
+                    className="absolute left-0 top-[54px] z-50 max-h-[calc(100dvh-108px)] w-[360px] overflow-y-auto rounded-2xl border border-[#C6D8C7] bg-[#FBF9F2] px-2.5 py-2 shadow-[0_18px_40px_-14px_rgba(7,59,26,0.28)]"
+                  />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Actions publiques */}
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <span
+            aria-hidden="true"
+            className="mr-1 h-7 w-px bg-[#C6D8C7]"
+          />
+          {renderActions(false)}
+        </div>
+
+        {/* Bouton burger mobile */}
         <button
           ref={mobileToggleRef}
           type="button"
           aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Fermer le menu public' : 'Ouvrir le menu public'}
+          aria-controls="menu-mobile"
+          aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           onClick={() => setMobileOpen((open) => !open)}
-          className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#172B20] transition-colors hover:bg-[#F8FAFC] lg:hidden ${FOCUS}`}
+          className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0B4D22] text-[#FBF9F2] transition-colors hover:bg-[#073B1A] xl:hidden ${FOCUS}`}
         >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="h-5 w-5"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          >
+            <path
+              d={mobileOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'}
+            />
+          </svg>
         </button>
       </div>
 
-      {/* Tiroir mobile public pleine hauteur */}
+      {/* Menu mobile flottant sous la pilule */}
       {mobileOpen ? (
-        <div
-          className={
-            embedded
-              ? 'border-t border-[#E2E8F0] bg-white p-3 lg:hidden'
-              : 'fixed inset-0 top-16 z-40 flex justify-end lg:hidden'
-          }
+        <nav
+          id="menu-mobile"
+          aria-label="Navigation mobile"
+          className="mx-auto mt-2.5 max-h-[calc(100dvh-100px)] max-w-[560px] overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#FBF9F2] px-4 py-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_18px_40px_-12px_rgba(7,59,26,0.3)] xl:hidden"
         >
-          {!embedded ? (
-            <div
-              aria-hidden="true"
-              onClick={() => {
-                setMobileOpen(false);
-                mobileToggleRef.current?.focus();
-              }}
-              className="absolute inset-0 bg-[#172B20]/25"
-            />
-          ) : null}
-
-          <nav
-            aria-label="Navigation mobile publique"
-            className={
-              embedded
-                ? 'w-full'
-                : 'relative z-10 flex h-full w-full max-w-[420px] flex-col border-l border-[#E2E8F0] bg-white shadow-xl'
-            }
-          >
-            <div className={embedded ? '' : 'flex-1 overflow-y-auto px-4 py-4'}>
-              <ul className="space-y-1">
-                {PUBLIC_NAV_ITEMS.map((item) => {
-                  const hasDropdown = Array.isArray(item.items);
-                  const expanded = mobileAccordion === item.id;
-
-                  if (!hasDropdown) {
-                    return (
-                      <li key={item.id}>
-                        <Link
-                          to={item.to}
-                          onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-[48px] items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
-                        >
-                          <NavIcon name={item.icon} className="h-[18px] w-[18px] text-[#15803D]" />
-                          <span>{item.label}</span>
-                        </Link>
-                      </li>
-                    );
-                  }
-
-                  return (
-                    <li
-                      key={item.id}
-                      className="rounded-lg border border-[#E2E8F0] bg-white"
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        onClick={() =>
-                          setMobileAccordion((current) =>
-                            current === item.id ? null : item.id,
-                          )
-                        }
-                        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-[15px] font-semibold text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <NavIcon name={item.icon} className="h-[18px] w-[18px] text-[#15803D]" />
-                          <span>{item.label}</span>
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 text-[#64748B] transition-transform duration-150 ${
-                            expanded ? 'rotate-180 text-[#15803D]' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                      {expanded ? (
-                        <ul className="space-y-0.5 border-t border-[#E2E8F0] px-2 py-2">
-                          {item.items.map((sub) => {
-                            const rowInner = (
-                              <>
-                                <span className="min-w-0 truncate">{sub.label}</span>
-                                {sub.status === 'soon' ? (
-                                  <span className="shrink-0 text-[11px] font-medium text-[#94A3B8]">
-                                    {showPreviewNotes ? 'Bientôt' : 'Bientôt disponible'}
-                                  </span>
-                                ) : null}
-                              </>
-                            );
-
-                            if (sub.to) {
-                              return (
-                                <li key={sub.id}>
-                                  <Link
-                                    to={sub.to}
-                                    onClick={() => setMobileOpen(false)}
-                                    className={`flex min-h-[44px] items-center justify-between gap-2 rounded-md px-3 text-[14px] text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
-                                  >
-                                    {rowInner}
-                                  </Link>
-                                </li>
-                              );
-                            }
-
-                            return (
-                              <li key={sub.id}>
-                                <div
-                                  aria-disabled="true"
-                                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-md px-3 text-[14px] text-[#64748B]"
-                                >
-                                  {rowInner}
-                                </div>
-                              </li>
-                            );
-                          })}
-                          {showPreviewNotes && item.id === 'services' ? (
-                            <li className="mt-1 rounded-md border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2 text-[11.5px] text-amber-900">
-                              Facultatif :{' '}
-                              {OPTIONAL_MODULES.map((m) => m.label).join(' · ')}
-                            </li>
-                          ) : null}
-                        </ul>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div
-              className={
-                embedded
-                  ? 'mt-3 grid gap-2 border-t border-[#E2E8F0] pt-3'
-                  : 'grid gap-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 pb-[calc(16px+env(safe-area-inset-bottom))]'
-              }
-            >
-              <Link
-                to="/login"
-                onClick={() => setMobileOpen(false)}
-                className={`flex min-h-[46px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-white px-4 text-[14.5px] font-semibold text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
-              >
-                Se connecter
-              </Link>
-              <Link
-                to="/register"
-                onClick={() => setMobileOpen(false)}
-                className={`flex min-h-[46px] items-center justify-center rounded-lg bg-[#15803D] px-4 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#166534] ${FOCUS}`}
-              >
-                Créer un compte
-              </Link>
-            </div>
-          </nav>
-        </div>
+          <ul className="space-y-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label}>
+                {renderLiveItem(item, true)}
+                {item.hasMenu && openMenu === 'services' ? (
+                  <ServiceImageList
+                    id="services-mobile"
+                    onSelect={handleNavClick}
+                    className="px-2 py-1"
+                  />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 grid gap-2.5 border-t border-[#DDD6C2] pt-4">
+            {renderActions(true)}
+          </div>
+        </nav>
       ) : null}
     </header>
   );

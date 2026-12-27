@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router';
+import { ScrollToTop } from '@/components/navigation/ScrollToTop.jsx';
 import {
   AccountPage,
   ForgotPasswordPage,
@@ -18,7 +19,9 @@ import { PublicRoute } from '@/routes/PublicRoute.jsx';
 
 export function AppRouter() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/apercu-navigation" element={<NavigationPreviewPage />} />
       <Route
@@ -86,6 +89,7 @@ export function AppRouter() {
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }

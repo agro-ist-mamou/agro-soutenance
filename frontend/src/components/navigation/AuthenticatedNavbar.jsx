@@ -77,7 +77,7 @@ const ICON_MAP = {
 };
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]/40 focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A1E] focus-visible:ring-offset-2';
 
 function NavIcon({ name, className = 'h-4 w-4 shrink-0' }) {
   const Icon = ICON_MAP[name] ?? LayoutGrid;
@@ -310,33 +310,37 @@ export function AuthenticatedNavbar({
 
   const wrapperClass = embedded
     ? 'relative w-full'
-    : 'fixed inset-x-0 top-0 z-40';
+    : 'fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-5 sm:pt-3';
 
   const headerClass = embedded
-    ? 'rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_10px_-6px_rgba(23,43,32,0.08)]'
-    : `border-b border-[#E2E8F0] bg-white transition-shadow duration-150 ${
-        scrolled ? 'shadow-[0_4px_18px_-12px_rgba(11,77,34,0.14)]' : ''
+    ? 'mx-auto w-full rounded-full border border-[#C6D8C7] bg-[#FBF9F2]'
+    : `mx-auto w-full max-w-[1440px] rounded-full border bg-[#FBF9F2]/96 backdrop-blur-md transition-all duration-200 ${
+        scrolled
+          ? 'border-[#AEC8B0] shadow-[0_14px_34px_-10px_rgba(7,59,26,0.34)]'
+          : 'border-[#C6D8C7] shadow-[0_10px_28px_-10px_rgba(11,77,34,0.24)]'
       }`;
 
   return (
     <div ref={rootRef} className={wrapperClass}>
       <header className={headerClass}>
-        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-          {/* Logo AGRO réel seul (sans doublon typographique) */}
-          <Link
-            to="/"
-            onClick={() => {
-              setOpenPanel(null);
-              setMobileOpen(false);
-            }}
-            className={`flex shrink-0 items-center rounded-md ${FOCUS}`}
-          >
-            <img
-              src={logoUrl}
-              alt="AGRO — Accueil"
-              className="h-9 w-auto object-contain lg:h-10"
-            />
-          </Link>
+        <div className="flex h-[64px] items-center justify-between gap-2 px-4 sm:h-[68px] sm:px-5 xl:px-6">
+          {/* Logo AGRO officiel conservé tel quel */}
+          <div className="flex shrink-0 items-center">
+            <Link
+              to="/"
+              onClick={() => {
+                setOpenPanel(null);
+                setMobileOpen(false);
+              }}
+              className={`flex shrink-0 items-center rounded ${FOCUS}`}
+            >
+              <img
+                src={logoUrl}
+                alt="AGRO — Accueil"
+                className="h-[40px] w-auto object-contain sm:h-[44px]"
+              />
+            </Link>
+          </div>
 
           {/* Navigation principale desktop */}
           {isSimpleUserMode ? (
@@ -347,19 +351,19 @@ export function AuthenticatedNavbar({
               <Link
                 to="/"
                 aria-current={pathname === '/' ? 'page' : undefined}
-                className={`relative inline-flex h-10 items-center whitespace-nowrap rounded-md px-3.5 text-[14px] font-medium transition-colors duration-150 ${FOCUS} ${
+                className={`relative inline-flex h-11 items-center whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold transition-colors duration-150 ${FOCUS} ${
                   pathname === '/'
-                    ? 'text-[#0B4D22]'
-                    : 'text-[#172B20] hover:text-[#0B4D22]'
+                    ? 'bg-[#DFF0DA] text-[#0E4D22]'
+                    : 'text-[#10261A] hover:bg-[#EAF6E6] hover:text-[#0E4D22]'
                 }`}
               >
                 <span>Accueil</span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-3.5 -bottom-[16px] h-[2px] rounded-full transition-opacity duration-150 ${
-                    pathname === '/' ? 'bg-[#15803D] opacity-100' : 'opacity-0'
-                  }`}
-                />
+                {pathname === '/' ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-[#0B6B19]"
+                  />
+                ) : null}
               </Link>
 
               {simpleUserSections.map((section) => {
@@ -375,24 +379,18 @@ export function AuthenticatedNavbar({
                       aria-expanded={isOpen}
                       aria-controls={`simple-menu-${section.id}`}
                       onClick={() => toggle(panelId)}
-                      className={`relative inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[14px] font-medium transition-colors duration-150 ${FOCUS} ${
+                      className={`relative inline-flex h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold transition-colors duration-150 ${FOCUS} ${
                         isOpen
-                          ? 'bg-[#F8FAFC] text-[#0B4D22]'
-                          : 'text-[#172B20] hover:bg-[#F8FAFC] hover:text-[#0B4D22]'
+                          ? 'bg-[#0B6B19] text-white'
+                          : 'text-[#10261A] hover:bg-[#EAF6E6] hover:text-[#0E4D22]'
                       }`}
                     >
                       <span>{section.label}</span>
                       <ChevronDown
-                        className={`h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 ${
-                          isOpen ? 'rotate-180 text-[#15803D]' : ''
+                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-white' : 'text-[#64748B]'
                         }`}
                         aria-hidden="true"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-3.5 -bottom-[16px] h-[2px] rounded-full bg-[#15803D] transition-opacity duration-150 ${
-                          isOpen ? 'opacity-100' : 'opacity-0'
-                        }`}
                       />
                     </button>
 
@@ -437,16 +435,20 @@ export function AuthenticatedNavbar({
 
               <Link
                 to="/compte"
-                className={`inline-flex h-10 items-center whitespace-nowrap rounded-md px-3.5 text-[14px] font-medium text-[#172B20] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0B4D22] ${FOCUS}`}
+                className={`inline-flex h-11 items-center whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold transition-colors duration-150 ${FOCUS} ${
+                  pathname === '/compte'
+                    ? 'bg-[#DFF0DA] text-[#0E4D22]'
+                    : 'text-[#10261A] hover:bg-[#EAF6E6] hover:text-[#0E4D22]'
+                }`}
               >
                 Mon compte
               </Link>
 
               <Link
                 to="/profils/ajouter"
-                className={`ml-2 inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#15803D]/40 bg-white px-3.5 text-[13px] font-semibold text-[#0B4D22] transition-colors duration-150 hover:border-[#15803D] hover:bg-[#F8FAFC] ${FOCUS}`}
+                className={`ml-2 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B6B19] px-4 text-[13px] font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#095514] ${FOCUS}`}
               >
-                <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
+                <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Choisir un profil métier</span>
               </Link>
             </nav>
@@ -514,24 +516,18 @@ export function AuthenticatedNavbar({
                       aria-expanded={isOpen}
                       aria-controls={`auth-menu-${group.id}`}
                       onClick={() => toggle(group.id)}
-                      className={`relative inline-flex h-10 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-3 text-[13.5px] font-medium transition-colors duration-150 ${FOCUS} ${
+                      className={`relative inline-flex h-11 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3 text-[13.5px] font-semibold transition-colors duration-150 ${FOCUS} ${
                         isOpen
-                          ? 'bg-[#F8FAFC] text-[#0B4D22]'
-                          : 'text-[#172B20] hover:bg-[#F8FAFC] hover:text-[#0B4D22]'
+                          ? 'bg-[#0B6B19] text-white'
+                          : 'text-[#10261A] hover:bg-[#EAF6E6] hover:text-[#0E4D22]'
                       }`}
                     >
                       <span>{group.label}</span>
                       <ChevronDown
-                        className={`h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 ${
-                          isOpen ? 'rotate-180 text-[#15803D]' : ''
+                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-white' : 'text-[#64748B]'
                         }`}
                         aria-hidden="true"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-3 -bottom-[16px] h-[2px] rounded-full bg-[#15803D] transition-opacity duration-150 ${
-                          isOpen ? 'opacity-100' : 'opacity-0'
-                        }`}
                       />
                     </button>
 
@@ -775,10 +771,10 @@ export function AuthenticatedNavbar({
                     : 'Profil'
                 }
                 onClick={() => toggle('profil')}
-                className={`inline-flex h-11 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-lg border px-2 transition-colors duration-150 ${FOCUS} ${
+                className={`inline-flex h-12 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border pl-2 pr-3 transition-colors duration-150 ${FOCUS} ${
                   openPanel === 'profil'
-                    ? 'border-[#E2E8F0] bg-[#F8FAFC]'
-                    : 'border-transparent bg-white hover:border-[#E2E8F0] hover:bg-[#F8FAFC]'
+                    ? 'border-[#0B6B19] bg-[#DFF0DA]'
+                    : 'border-[#0B6B19]/20 bg-[#F1F7F0] hover:bg-[#DFF0DA]'
                 }`}
               >
                 <span
@@ -1038,7 +1034,7 @@ export function AuthenticatedNavbar({
                 : 'Ouvrir le menu connecté'
             }
             onClick={() => setMobileOpen((open) => !open)}
-            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#172B20] transition-colors hover:bg-[#F8FAFC] xl:hidden ${FOCUS}`}
+            className={`inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#0B6B19] text-white transition-colors hover:bg-[#095514] xl:hidden ${FOCUS}`}
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -1055,7 +1051,7 @@ export function AuthenticatedNavbar({
           className={
             embedded
               ? 'mt-2 rounded-xl border border-[#E2E8F0] bg-white p-3 xl:hidden'
-              : 'fixed inset-0 top-16 z-40 flex justify-end xl:hidden'
+              : 'fixed inset-0 top-[86px] z-40 flex justify-end sm:top-[92px] xl:hidden'
           }
         >
           {!embedded ? (
