@@ -1,7 +1,7 @@
 import { ArrowLeft, LogOut } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import logoUrl from '@/assets/images/logo-agro.png';
+import { UnifiedNavbar } from '@/components/navigation/UnifiedNavbar.jsx';
 import { useAuth } from '@/features/auth/hooks/useAuth.js';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 
@@ -37,65 +37,59 @@ export function ProfilesShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F9F6] text-[#0D2E1B]">
-      {/* Barre supérieure cohérente avec la maquette validée Lot 2 */}
-      <header className="sticky top-0 z-30 bg-[#0B4D26] text-white shadow-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              to="/"
-              className="inline-flex shrink-0 items-center rounded-lg bg-white px-2.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-            >
-              <img
-                src={logoUrl}
-                alt="AGRO — Accueil"
-                className="h-7 w-auto object-contain"
-              />
-            </Link>
-            <span
-              aria-hidden="true"
-              className="hidden h-5 w-px bg-white/25 md:inline-block"
-            />
-            <span className="hidden truncate text-xs font-medium text-emerald-100 md:inline">
-              Une agriculture connectée pour une Guinée prospère
-            </span>
-          </div>
+    <div className="min-h-screen flex flex-col bg-[#F3EFE2] pb-[calc(76px+env(safe-area-inset-bottom))] text-[#16261B] xl:pb-0">
+      <UnifiedNavbar />
 
-          {stepLabel ? (
-            <div className="hidden items-center gap-3 sm:flex">
-              <span className="text-xs font-semibold text-emerald-50">
-                {stepLabel}
-              </span>
-              {typeof stepPercent === 'number' ? (
-                <div
-                  aria-hidden="true"
-                  className="h-1.5 w-24 overflow-hidden rounded-full bg-white/20"
+      {/* Contenu principal avec fond paysager doux */}
+      <div className="relative flex-1 overflow-x-clip pt-[88px] sm:pt-[96px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-30"
+          style={{
+            backgroundImage: `linear-gradient(to bottom, rgba(243,239,226,0.35), rgba(243,239,226,1)), url('${BG_HILLS_URL}')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center top',
+          }}
+        />
+
+        <main className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C6D8C7] bg-[#FBF9F2]/94 px-4 py-3 shadow-sm backdrop-blur-sm">
+            <div className="flex items-center gap-3 min-w-0">
+              {backTo ? (
+                <Link
+                  to={backTo}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0B6B19]/25 bg-[#F1F7F0] px-3.5 py-1.5 text-xs font-semibold text-[#0E4D22] transition-colors hover:bg-[#DFF0DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A1E]"
                 >
-                  <div
-                    className="h-full rounded-full bg-[#22C55E] transition-all duration-300"
-                    style={{ width: `${Math.min(100, Math.max(0, stepPercent))}%` }}
-                  />
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{backLabel}</span>
+                </Link>
+              ) : null}
+              {stepLabel ? (
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xs font-semibold text-[#0E4D22]">
+                    {stepLabel}
+                  </span>
+                  {typeof stepPercent === 'number' ? (
+                    <div
+                      aria-hidden="true"
+                      className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[#DFF0DA] sm:block"
+                    >
+                      <div
+                        className="h-full rounded-full bg-[#0B6B19] transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.max(0, stepPercent))}%` }}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
-          ) : null}
 
-          <div className="flex items-center gap-2 shrink-0">
-            {backTo ? (
-              <Link
-                to={backTo}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{backLabel}</span>
-              </Link>
-            ) : null}
             <button
               type="button"
               onClick={() => void handleLogout()}
               disabled={isLoggingOut}
               aria-label="Se déconnecter"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/25 bg-transparent px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/15 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A1E]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">
@@ -103,22 +97,6 @@ export function ProfilesShell({
               </span>
             </button>
           </div>
-        </div>
-      </header>
-
-      {/* Contenu principal avec fond paysager doux */}
-      <div className="relative flex-1 overflow-x-clip">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-30"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(245,249,246,0.35), rgba(245,249,246,1)), url('${BG_HILLS_URL}')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center top',
-          }}
-        />
-
-        <main className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           {logoutError ? (
             <div
               role="alert"

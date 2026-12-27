@@ -1,64 +1,95 @@
-import { Check, ChevronRight } from 'lucide-react';
-import { getProfileImage } from '../constants/profileTypes.js';
+import {
+  ArrowRight,
+  Check,
+  Handshake,
+  Package,
+  Sprout,
+  Tractor,
+  Users,
+} from 'lucide-react';
+import { getProfileImage, PROFILE_TYPE } from '../constants/profileTypes.js';
+
+const PROFILE_ICON_MAP = {
+  [PROFILE_TYPE.AGRICULTEUR]: Sprout,
+  [PROFILE_TYPE.COOPERATIVE]: Users,
+  [PROFILE_TYPE.FOURNISSEUR]: Package,
+  [PROFILE_TYPE.PROPRIETAIRE]: Tractor,
+  [PROFILE_TYPE.ONG]: Handshake,
+};
 
 export function ProfileTypeCard({
   meta,
   selected = false,
   disabled = false,
   statusLabel = null,
-  actionLabel = 'Choisir ce profil',
+  actionLabel = 'Sélectionner',
   onSelect,
 }) {
   const imageSrc = getProfileImage(meta.id);
-  const requirementNote = meta.requiresOrganisation
-    ? 'Organisation requise'
-    : 'Sans organisation · Détails facultatifs';
+  const Icon = PROFILE_ICON_MAP[meta.id] ?? Sprout;
 
   return (
     <article
-      className={`relative flex h-full flex-col rounded-2xl border bg-white p-4 shadow-[0_6px_22px_-12px_rgba(11,77,38,0.2)] transition-all duration-150 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[18px] border bg-white transition-all duration-150 ${
         disabled
-          ? 'border-slate-200 opacity-75'
+          ? 'border-[#DCE5DD] opacity-80'
           : selected
-            ? 'border-[#0B4D26] ring-2 ring-[#0B4D26]/20 shadow-[0_12px_28px_-10px_rgba(11,77,38,0.3)]'
-            : 'border-[#DCE8DF] hover:border-[#8BC19B] hover:shadow-[0_10px_24px_-12px_rgba(11,77,38,0.25)]'
+            ? 'border-[#0B7D1A] ring-2 ring-[#0B7D1A]/30 shadow-[0_14px_30px_-12px_rgba(6,75,31,0.34)]'
+            : 'border-[#E2EAE3] shadow-[0_8px_22px_-12px_rgba(4,61,22,0.18)] hover:-translate-y-0.5 hover:border-[#8BC493] hover:shadow-[0_14px_28px_-12px_rgba(4,61,22,0.26)]'
       }`}
     >
-      {selected && !disabled ? (
-        <span
-          aria-hidden="true"
-          className="absolute right-6 top-6 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B4D26] text-white shadow-sm"
-        >
-          <Check className="h-4 w-4" strokeWidth={2.5} />
-        </span>
-      ) : null}
-
-      <div className="overflow-hidden rounded-xl bg-[#F0F7F2]">
+      {/* Photo réaliste plein cadre en haut de carte */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDECE0] xl:aspect-auto xl:h-[158px]">
         <img
           src={imageSrc}
           alt={meta.label}
-          className={`aspect-[4/3] w-full object-cover ${disabled ? 'grayscale-[35%]' : ''}`}
+          referrerPolicy="no-referrer"
+          className={`h-full w-full object-cover object-top transition-transform duration-200 ${
+            disabled
+              ? 'grayscale-[30%]'
+              : 'group-hover:scale-[1.03]'
+          }`}
         />
+        {selected && !disabled ? (
+          <span
+            aria-hidden="true"
+            className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B7D1A] text-white shadow-md ring-2 ring-white"
+          >
+            <Check className="h-4 w-4" strokeWidth={2.8} />
+          </span>
+        ) : null}
       </div>
 
-      <div className="mt-4 flex flex-1 flex-col text-center">
-        <div className="flex flex-col items-center gap-1">
-          <h2 className="text-lg font-extrabold text-[#0B4D26] tracking-tight">
-            {meta.label}
-          </h2>
-          {statusLabel ? (
-            <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-[#0B4D26]">
-              {statusLabel}
-            </span>
-          ) : null}
-        </div>
+      {/* Pastille icône circulaire verte chevauchant la jonction photo / corps */}
+      <div className="relative z-10 -mt-7 flex justify-center">
+        <span
+          aria-hidden="true"
+          className={`flex h-14 w-14 items-center justify-center rounded-full border-4 border-white shadow-[0_4px_12px_rgba(4,61,22,0.22)] transition-colors ${
+            disabled
+              ? 'bg-[#6B7E71] text-white'
+              : selected
+                ? 'bg-[#065E13] text-white'
+                : 'bg-[#0B7D1A] text-white'
+          }`}
+        >
+          <Icon className="h-6 w-6" strokeWidth={2.1} />
+        </span>
+      </div>
 
-        <p className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">
+      {/* Corps centré : titre, description courte, bouton pilule */}
+      <div className="flex flex-1 flex-col items-center px-3.5 pb-4 pt-2.5 text-center sm:px-4">
+        <h2 className="text-[18px] font-extrabold leading-tight tracking-tight text-[#064B1F]">
+          {meta.label}
+        </h2>
+
+        {statusLabel ? (
+          <span className="mt-1 text-[11.5px] font-semibold text-[#0B7D1A]">
+            {statusLabel}
+          </span>
+        ) : null}
+
+        <p className="mt-2 flex-1 text-[13px] leading-[1.42] text-[#28382D]">
           {meta.description}
-        </p>
-
-        <p className="mt-3 text-center text-[11.5px] font-medium leading-snug text-slate-500">
-          {requirementNote}
         </p>
 
         <button
@@ -70,25 +101,25 @@ export function ProfileTypeCard({
               onSelect(meta.id);
             }
           }}
-          className={`mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 ${
+          className={`mt-4 inline-flex h-[38px] w-full max-w-[176px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-[13.5px] font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 ${
             disabled
-              ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-500'
+              ? 'cursor-not-allowed border-[#CBD5CD] bg-[#EDF2EE] text-[#5B6E61]'
               : selected
-                ? 'cursor-pointer border-[#0B4D26] bg-[#0B4D26] text-white'
-                : 'cursor-pointer border-[#0B4D26] bg-white text-[#0B4D26] hover:bg-[#ECF7EE]'
+                ? 'cursor-pointer border-[#0B7D1A] bg-[#0B7D1A] text-white hover:bg-[#086314]'
+                : 'cursor-pointer border-[#0B7D1A] bg-white text-[#064B1F] hover:bg-[#E7F4E7]'
           }`}
         >
           {disabled ? (
             <span>Déjà actif</span>
           ) : selected ? (
             <>
-              <span>Profil sélectionné</span>
-              <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+              <span>Sélectionné</span>
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.7} aria-hidden="true" />
             </>
           ) : (
             <>
               <span>{actionLabel}</span>
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
             </>
           )}
         </button>

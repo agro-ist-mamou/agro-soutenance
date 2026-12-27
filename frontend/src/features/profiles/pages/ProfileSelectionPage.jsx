@@ -14,6 +14,7 @@ export function ProfileSelectionPage() {
     activeProfileId,
     availableProfileTypes,
     selectActiveProfile,
+    clearWorkingProfile,
   } = useAuth();
   const navigate = useNavigate();
 
@@ -22,6 +23,11 @@ export function ProfileSelectionPage() {
     if (ok) {
       void navigate('/compte');
     }
+  }
+
+  function handleContinueWithoutProfile() {
+    clearWorkingProfile();
+    void navigate('/compte');
   }
 
   return (
@@ -138,22 +144,33 @@ export function ProfileSelectionPage() {
         </div>
       )}
 
-      {/* Accès permanent au compte général */}
+      {/* Accès permanent au compte général sans profil actif */}
       <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#DCE8DF] bg-[#EAF5ED]/90 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2.5 text-xs text-[#0D2E1B]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0B4D26]" aria-hidden="true" />
           <span>
-            Le changement de profil s&apos;effectue uniquement côté Frontend
-            (aucune nouvelle fiche créée) et est effacé à la déconnexion. Vous
-            pouvez consulter votre compte général à tout moment.
+            Le changement ou la désactivation du profil actif s&apos;effectue sans
+            déconnexion ni suppression de vos fiches existantes. Vous pouvez
+            revenir à la navigation générale à tout moment.
           </span>
         </div>
-        <Link
-          to="/compte"
-          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-[#0B4D26] bg-white px-4 text-xs font-bold text-[#0B4D26] hover:bg-[#EFF7F1]"
-        >
-          Accéder à mon compte général
-        </Link>
+        <div className="flex flex-wrap shrink-0 items-center gap-2">
+          {activeProfileId !== null ? (
+            <button
+              type="button"
+              onClick={handleContinueWithoutProfile}
+              className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0B4D26] bg-white px-4 text-xs font-bold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
+            >
+              Naviguer sans profil actif
+            </button>
+          ) : null}
+          <Link
+            to="/compte"
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-[#C6D8C7] bg-[#FBF9F2] px-4 text-xs font-semibold text-[#0B4D26] hover:bg-[#EFF7F1]"
+          >
+            Accéder à mon compte général
+          </Link>
+        </div>
       </div>
 
       {/* Section ajout d'un profil supplémentaire (types absents de user.profils) */}

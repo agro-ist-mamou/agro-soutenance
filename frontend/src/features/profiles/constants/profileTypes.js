@@ -23,9 +23,9 @@ export const PROFILE_ERROR_MESSAGES = Object.freeze({
 
 export const PROFILE_TYPE_ORDER = Object.freeze([
   PROFILE_TYPE.AGRICULTEUR,
-  PROFILE_TYPE.PROPRIETAIRE,
   PROFILE_TYPE.COOPERATIVE,
   PROFILE_TYPE.FOURNISSEUR,
+  PROFILE_TYPE.PROPRIETAIRE,
   PROFILE_TYPE.ONG,
 ]);
 
@@ -33,8 +33,7 @@ export const PROFILE_TYPES = Object.freeze({
   [PROFILE_TYPE.AGRICULTEUR]: Object.freeze({
     id: PROFILE_TYPE.AGRICULTEUR,
     label: 'Agriculteur',
-    description:
-      'Cultivez, gérez vos activités et trouvez les équipements dont vous avez besoin.',
+    description: 'Gérez vos cultures et vos activités agricoles.',
     requiresOrganisation: false,
     detailFields: Object.freeze([
       Object.freeze({
@@ -79,8 +78,7 @@ export const PROFILE_TYPES = Object.freeze({
   [PROFILE_TYPE.PROPRIETAIRE]: Object.freeze({
     id: PROFILE_TYPE.PROPRIETAIRE,
     label: 'Propriétaire',
-    description:
-      'Proposez vos engins agricoles à la location et suivez vos réservations.',
+    description: 'Mettez vos tracteurs et machines en location.',
     requiresOrganisation: false,
     detailFields: Object.freeze([
       Object.freeze({
@@ -109,8 +107,7 @@ export const PROFILE_TYPES = Object.freeze({
   [PROFILE_TYPE.COOPERATIVE]: Object.freeze({
     id: PROFILE_TYPE.COOPERATIVE,
     label: 'Coopérative',
-    description:
-      'Organisez vos membres et réservez des équipements pour votre groupe.',
+    description: 'Organisez vos membres et vos activités collectives.',
     requiresOrganisation: true,
     detailFields: Object.freeze([
       Object.freeze({
@@ -134,8 +131,7 @@ export const PROFILE_TYPES = Object.freeze({
   [PROFILE_TYPE.FOURNISSEUR]: Object.freeze({
     id: PROFILE_TYPE.FOURNISSEUR,
     label: 'Fournisseur',
-    description:
-      'Présentez et vendez vos semences, engrais et intrants agricoles.',
+    description: 'Proposez vos semences, intrants et équipements.',
     requiresOrganisation: true,
     detailFields: Object.freeze([
       Object.freeze({
@@ -164,8 +160,7 @@ export const PROFILE_TYPES = Object.freeze({
   [PROFILE_TYPE.ONG]: Object.freeze({
     id: PROFILE_TYPE.ONG,
     label: 'ONG',
-    description:
-      'Accompagnez les communautés rurales et gérez vos projets agricoles.',
+    description: 'Gérez vos projets et actions de développement.',
     requiresOrganisation: true,
     detailFields: Object.freeze([
       Object.freeze({
