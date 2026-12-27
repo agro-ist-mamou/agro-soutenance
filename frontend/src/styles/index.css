@@ -4,26 +4,34 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Palette officielle AGRO */
-  --color-agro-50: #f0fdf4;
-  --color-agro-100: #dcfce7;
-  --color-agro-200: #bbf7d0;
+  /* Palette officielle AGRO — équilibre forêt, vert agricole, vert doux, beige naturel & or discret */
+  --color-agro-50: #eff6ef;
+  --color-agro-100: #dfeee0;
+  --color-agro-200: #c6dbc7;
   --color-agro-500: #65a30d;
   --color-agro-600: #16a34a;
-  --color-agro-700: #15803d;
-  --color-agro-800: #166534;
-  --color-agro-900: #14532d;
-  --color-agro-950: #0b4d22;
-  --color-agro-surface: #f6f8f7;
+  --color-agro-700: #0d6e23;
+  --color-agro-800: #0b5c1c;
+  --color-agro-900: #0b4d22;
+  --color-agro-950: #073b1a;
+  --color-agro-lime: #84cc16;
+  --color-agro-gold: #eab308;
+  --color-agro-cream: #fbf9f2;
+  --color-agro-beige: #f3efe2;
+  --color-agro-beige-deep: #e9e3d1;
+  --color-agro-sage: #e4efe5;
+  --color-agro-sage-deep: #d2e4d4;
+  --color-agro-surface: #f3efe2;
+  --font-script: "Caveat", cursive;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #ffffff;
+    color: #16261b;
+    background-color: #f3efe2;
     scroll-behavior: smooth;
-    scroll-padding-top: 108px;
+    scroll-padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -31,6 +39,7 @@
   body {
     line-height: 1.6;
     overflow-x: clip;
+    background-color: #f3efe2;
   }
 
   @media (prefers-reduced-motion: reduce) {
