@@ -155,6 +155,12 @@ export function AuthProvider({ children }) {
     [user],
   );
 
+  const clearWorkingProfile = useCallback(() => {
+    clearActiveProfile();
+    activeProfileIdRef.current = null;
+    setActiveProfileId(null);
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await authApi.logout();
@@ -213,6 +219,7 @@ export function AuthProvider({ children }) {
       logout,
       refreshUser,
       selectActiveProfile,
+      clearWorkingProfile,
       handleSessionError,
       clearAuthNotice,
     }),
@@ -232,6 +239,7 @@ export function AuthProvider({ children }) {
       logout,
       refreshUser,
       selectActiveProfile,
+      clearWorkingProfile,
       handleSessionError,
       clearAuthNotice,
     ],

@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { authApi } from '../api/authApi.js';
@@ -28,6 +28,7 @@ function readInitialTokenFromHash() {
 }
 
 export function ResetPasswordPage() {
+  const location = useLocation();
   const [form, setForm] = useState(() => ({
     token: readInitialTokenFromHash(),
     nouveauMotDePasse: '',
@@ -39,6 +40,14 @@ export function ResetPasswordPage() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [globalError, setGlobalError] = useState(null);
   const [serverSuccess, setServerSuccess] = useState(null);
+  const [routeNotice, setRouteNotice] = useState(() =>
+    typeof location.state?.resetNotice === 'string'
+      ? {
+          message: location.state.resetNotice,
+          tone: location.state.noticeTone === 'success' ? 'success' : 'warning',
+        }
+      : null,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Efface immédiatement un éventuel fragment #token=... de la barre d'adresse
@@ -83,6 +92,7 @@ export function ResetPasswordPage() {
     event.preventDefault();
     setGlobalError(null);
     setServerSuccess(null);
+    setRouteNotice(null);
 
     const allTouched = {
       token: true,
@@ -150,6 +160,25 @@ export function ResetPasswordPage() {
           128 caractères. Le jeton est transmis dans le corps de la requête POST.
         </p>
       </div>
+
+      {routeNotice && !globalError && !serverSuccess ? (
+        <div
+          role={routeNotice.tone === 'success' ? 'status' : 'alert'}
+          aria-live="polite"
+          className={`mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px] leading-relaxed ${
+            routeNotice.tone === 'success'
+              ? 'border-emerald-200 bg-emerald-50 text-[#14532D]'
+              : 'border-amber-200 bg-amber-50 text-amber-900'
+          }`}
+        >
+          {routeNotice.tone === 'success' ? (
+            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#15803D]" aria-hidden="true" />
+          ) : (
+            <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+          )}
+          <span>{routeNotice.message}</span>
+        </div>
+      ) : null}
 
       {globalError ? (
         <div

@@ -1,14 +1,13 @@
 import {
   AlertCircle,
   ArrowLeft,
-  CheckCircle2,
   KeyRound,
   Loader2,
   Mail,
   Send,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { authApi } from '../api/authApi.js';
@@ -19,17 +18,16 @@ import {
 } from '../validations/authValidation.js';
 
 export function ForgotPasswordPage() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState(() => loadRememberedEmail());
   const [touched, setTouched] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [globalError, setGlobalError] = useState(null);
-  const [serverConfirmation, setServerConfirmation] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(value) {
     setEmail(value);
     setGlobalError(null);
-    setServerConfirmation(null);
     if (touched || fieldErrors.email) {
       const { fieldErrors: nextErrors } = validateForgotPasswordForm({
         email: value,
@@ -47,7 +45,6 @@ export function ForgotPasswordPage() {
   async function handleSubmit(event) {
     event.preventDefault();
     setGlobalError(null);
-    setServerConfirmation(null);
     setTouched(true);
 
     const { payload, fieldErrors: validationErrors } =
@@ -62,20 +59,27 @@ export function ForgotPasswordPage() {
 
     try {
       const response = await authApi.requestPasswordReset(payload);
-      // Affiché uniquement si le backend répond réellement avec un succès HTTP
-      setServerConfirmation(
-        response?.message ||
-          "Si un compte correspond à cette adresse e-mail, les instructions de réinitialisation ont été transmises par le serveur.",
-      );
+      await navigate('/reset-password', {
+        state: {
+          resetNotice:
+            response?.message ||
+            'Si un compte correspond à cette adresse e-mail, les instructions de réinitialisation ont été transmises par le serveur.',
+          noticeTone: 'success',
+        },
+      });
     } catch (error) {
       if (error instanceof ApiRequestError) {
         if (error.errors.length > 0) {
           setFieldErrors(mapServerFieldErrors(error.errors));
         }
         if (error.statusCode === 404 || error.statusCode === 501) {
-          setGlobalError(
-            "Le service de réinitialisation du mot de passe n'est pas encore disponible sur le backend (route POST /api/auth/forgot-password non exposée). Aucune demande n'a été simulée ni envoyée.",
-          );
+          await navigate('/reset-password', {
+            state: {
+              resetNotice:
+                "La route POST /api/auth/forgot-password n'est pas encore déployée sur le backend : aucune demande n'a été envoyée ni simulée. Vous pouvez saisir un jeton ci-dessous dès qu'il est disponible.",
+              noticeTone: 'warning',
+            },
+          });
         } else if (error.statusCode === 429) {
           setGlobalError(
             'Trop de tentatives récentes. Veuillez patienter avant de réessayer.',
@@ -112,17 +116,6 @@ export function ForgotPasswordPage() {
         >
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
           <span>{globalError}</span>
-        </div>
-      ) : null}
-
-      {serverConfirmation ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-[#14532D]"
-        >
-          <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#15803D]" aria-hidden="true" />
-          <span>{serverConfirmation}</span>
         </div>
       ) : null}
 

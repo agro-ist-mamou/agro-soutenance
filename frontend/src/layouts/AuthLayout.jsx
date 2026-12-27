@@ -3,7 +3,7 @@ import farmerLeftBg from '@/assets/images/farmer-reference-left.jpg';
 import fieldBg from '@/assets/images/field-reference-bg.jpg';
 import logoUrl from '@/assets/images/logo-agro.png';
 import { Footer } from '@/components/navigation/Footer.jsx';
-import { Navbar } from '@/components/navigation/Navbar.jsx';
+import { UnifiedNavbar } from '@/components/navigation/UnifiedNavbar.jsx';
 
 export function AuthLayout({ children, variant = 'login' }) {
   const isRegister = variant === 'register';
@@ -26,7 +26,7 @@ export function AuthLayout({ children, variant = 'login' }) {
           <img
             src={farmerLeftBg}
             alt=""
-            className="hidden lg:block absolute bottom-0 left-0 h-full w-auto max-w-[60vw] object-cover object-left-bottom [mask-image:linear-gradient(to_right,black_93%,transparent_100%)]"
+            className="hidden lg:block absolute bottom-0 left-0 h-auto w-auto max-h-[min(calc(100%-104px),730px)] min-[1600px]:max-h-[min(calc(100%-104px),830px)] max-w-[49vw] [mask-image:linear-gradient(to_right,black_88%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_5%,black_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
           />
 
           {/* Légère brume lumineuse uniquement sur mobile/tablette pour assurer le contraste */}
@@ -50,13 +50,13 @@ export function AuthLayout({ children, variant = 'login' }) {
           </svg>
         </div>
 
-        {/* Barre de navigation flottante blanche existante */}
-        <Navbar />
+        {/* Barre de navigation unifiée flottante AGRO */}
+        <UnifiedNavbar />
 
         {/* Contenu principal : espace ouvert pour l'agriculteur à gauche, carte blanche flottante à droite */}
-        <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[88px] sm:px-6 sm:pb-14 sm:pt-[96px] lg:justify-end lg:px-10 lg:pb-10 lg:pt-[86px] xl:px-16">
+        <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[96px] sm:px-6 sm:pb-14 sm:pt-[108px] lg:justify-end lg:px-10 lg:pb-12 lg:pt-[104px] xl:px-16">
           <section
-            className={`w-full rounded-[26px] sm:rounded-[28px] bg-white shadow-[0_24px_64px_-18px_rgba(7,91,49,0.28)] ring-1 ring-white/80 ${
+            className={`w-full rounded-[24px] sm:rounded-[28px] border border-[#D8D1BD] bg-[#FBF9F2]/98 shadow-[0_24px_64px_-18px_rgba(7,59,26,0.34)] backdrop-blur-xs ${
               isRegister
                 ? 'max-w-[520px] sm:max-w-[550px] lg:mr-2 xl:mr-8 px-5 py-5 sm:px-7 sm:py-5'
                 : 'max-w-[460px] sm:max-w-[490px] lg:mr-4 xl:mr-10 px-5 py-6 sm:px-8 sm:py-6'

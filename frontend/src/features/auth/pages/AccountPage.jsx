@@ -1,8 +1,8 @@
 import { AlertCircle, Check, ChevronRight, LogOut, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import logoUrl from '@/assets/images/logo-agro.png';
 import { Footer } from '@/components/navigation/Footer.jsx';
+import { UnifiedNavbar } from '@/components/navigation/UnifiedNavbar.jsx';
 import { getProfileImage, getProfileTypeMeta } from '@/features/profiles';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { useAuth } from '../hooks/useAuth.js';
@@ -18,6 +18,7 @@ export function AccountPage() {
     hasMultipleProfiles,
     availableProfileTypes,
     selectActiveProfile,
+    clearWorkingProfile,
   } = useAuth();
   const navigate = useNavigate();
   const [logoutError, setLogoutError] = useState(null);
@@ -47,20 +48,11 @@ export function AccountPage() {
   const hasCoordinates = user.latitude !== null && user.longitude !== null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8F7] text-slate-900">
-      <header className="bg-white border-b border-slate-200">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-          <Link
-            to="/"
-            className="flex items-center whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agro-700"
-          >
-            <img
-              src={logoUrl}
-              alt="Logo AGRO"
-              className="h-9 w-auto object-contain"
-            />
-          </Link>
+    <div className="min-h-screen flex flex-col bg-[#F3EFE2] pb-[calc(76px+env(safe-area-inset-bottom))] text-[#16261B] xl:pb-0">
+      <UnifiedNavbar />
 
+      <main className="flex-1 mx-auto w-full max-w-5xl px-4 pb-10 pt-[100px] sm:px-6 sm:pt-[112px] lg:px-8 space-y-6">
+        <div className="flex items-center justify-end">
           <button
             type="button"
             onClick={() => void handleLogout()}
@@ -71,9 +63,6 @@ export function AccountPage() {
             <span>{isLoggingOut ? 'Déconnexion...' : 'Déconnexion'}</span>
           </button>
         </div>
-      </header>
-
-      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
         {logoutError ? (
           <div
             role="alert"
@@ -87,13 +76,13 @@ export function AccountPage() {
           </div>
         ) : null}
 
-        <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-6 border-b border-slate-200">
+        <section className="rounded-[20px] border border-[#D8D1BD] bg-[#FBF9F2] p-6 shadow-[0_10px_28px_-18px_rgba(7,59,26,0.2)] sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-6 border-b border-[#DDD6C2]">
             <div>
-              <p className="text-xs font-semibold text-agro-700 mb-1">
+              <p className="text-xs font-semibold text-[#0D6E23] mb-1">
                 Compte actif
               </p>
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0B4D22] tracking-tight">
                 {user.prenom} {user.nom}
               </h1>
               <p className="mt-1 text-sm text-slate-600">
@@ -159,7 +148,7 @@ export function AccountPage() {
           </dl>
         </section>
 
-        <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+        <section className="rounded-[20px] border border-[#D8D1BD] bg-[#FBF9F2] p-6 shadow-[0_10px_28px_-18px_rgba(7,59,26,0.2)] sm:p-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-[#0B4D26]">
@@ -177,12 +166,21 @@ export function AccountPage() {
             </div>
 
             <div className="flex flex-wrap shrink-0 gap-2">
-              {hasMultipleProfiles ? (
+              {activeProfileId !== null ? (
+                <button
+                  type="button"
+                  onClick={clearWorkingProfile}
+                  className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border border-[#C6D8C7] bg-[#FBF9F2] px-4 text-xs font-semibold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23]"
+                >
+                  Naviguer sans profil actif
+                </button>
+              ) : null}
+              {profiles.length > 0 ? (
                 <Link
                   to="/profils/selection"
                   className="inline-flex h-10 items-center justify-center rounded-full border border-[#0B4D26] bg-white px-4 text-xs font-bold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1]"
                 >
-                  Changer de profil
+                  {hasMultipleProfiles ? 'Changer de profil' : 'Gérer le profil actif'}
                 </Link>
               ) : null}
               {availableProfileTypes.length > 0 ? (
