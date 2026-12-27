@@ -1,11 +1,12 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { Request, Response } from 'express';
-import { Langue, Utilisateur } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { NOM_COOKIE, optionsCookie } from './cookie';
+import { INCLURE_UTILISATEUR } from './utilisateur-reponse';
+import type { UtilisateurComplet } from './utilisateur-reponse';
 
-export type RequeteConnectee = Request & { utilisateur: Utilisateur & { langue: Langue } };
+export type RequeteConnectee = Request & { utilisateur: UtilisateurComplet };
 
 const nonConnecte = () => new UnauthorizedException({ statusCode: 401, message: 'Non connecté' });
 
@@ -32,7 +33,7 @@ export class AuthGuard implements CanActivate {
     // Statut relu en base à chaque requête (§1.2)
     const u = await this.prisma.utilisateur.findUnique({
       where: { idUtilisateur: id },
-      include: { langue: true },
+      include: INCLURE_UTILISATEUR,
     });
     if (!u) throw nonConnecte();
 

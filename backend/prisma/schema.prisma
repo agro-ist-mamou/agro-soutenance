@@ -51,7 +51,112 @@ model Utilisateur {
   dateInscription DateTime     @default(now()) @map("date_inscription") @db.Date
   photoProfil     String?      @map("photo_profil") @db.VarChar(255)
 
-  langue Langue @relation(fields: [idLangue], references: [idLangue], onDelete: Restrict)
+  langue  Langue   @relation(fields: [idLangue], references: [idLangue], onDelete: Restrict)
+  profils Profil[]
 
   @@map("utilisateur")
+}
+
+enum TypeProfil {
+  AGRICULTEUR
+  PROPRIETAIRE
+  COOPERATIVE
+  FOURNISSEUR
+  ONG
+
+  @@map("type_profil")
+}
+
+enum StatutProfil {
+  ACTIF
+  INACTIF
+
+  @@map("statut_profil")
+}
+
+model Profil {
+  idProfil      Int          @id @default(autoincrement()) @map("id_profil")
+  idUtilisateur Int          @map("id_utilisateur")
+  typeProfil    TypeProfil   @map("type_profil")
+  statutProfil  StatutProfil @default(ACTIF) @map("statut_profil")
+  dateCreation  DateTime     @default(now()) @map("date_creation") @db.Date
+
+  utilisateur  Utilisateur   @relation(fields: [idUtilisateur], references: [idUtilisateur], onDelete: Restrict)
+  organisation Organisation?
+  agriculteur  Agriculteur?
+  proprietaire Proprietaire?
+
+  @@unique([idUtilisateur, typeProfil])
+  @@map("profil")
+}
+
+model Organisation {
+  idProfil        Int      @id @map("id_profil")
+  nomOrganisation String   @map("nom_organisation") @db.VarChar(200)
+  localisation    String   @db.VarChar(200)
+  latitude        Decimal? @db.Decimal(10, 7)
+  longitude       Decimal? @db.Decimal(10, 7)
+
+  profil      Profil       @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+  cooperative Cooperative?
+  fournisseur Fournisseur?
+  ong         Ong?
+
+  @@map("organisation")
+}
+
+model Agriculteur {
+  idProfil                  Int      @id @map("id_profil")
+  typeCultures              String?  @map("type_cultures") @db.VarChar(200)
+  tailleExploitation        Decimal? @map("taille_exploitation") @db.Decimal(10, 2)
+  pratiquesActuelles        String?  @map("pratiques_actuelles")
+  typeEquipementsRecherches String?  @map("type_equipements_recherches") @db.VarChar(200)
+  typeSol                   String?  @map("type_sol") @db.VarChar(150)
+
+  profil Profil @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+
+  @@map("agriculteur")
+}
+
+model Proprietaire {
+  idProfil           Int     @id @map("id_profil")
+  typeEnginsPossedes String? @map("type_engins_possedes") @db.VarChar(200)
+  zoneService        String? @map("zone_service") @db.VarChar(200)
+  conditionsLocation String? @map("conditions_location")
+
+  profil Profil @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+
+  @@map("proprietaire")
+}
+
+model Cooperative {
+  idProfil            Int     @id @map("id_profil")
+  nombreMembres       Int?    @map("nombre_membres")
+  culturesPrincipales String? @map("cultures_principales") @db.VarChar(200)
+
+  organisation Organisation @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+
+  @@map("cooperative")
+}
+
+model Fournisseur {
+  idProfil            Int     @id @map("id_profil")
+  zonesLivraison      String? @map("zones_livraison") @db.VarChar(200)
+  conditionsLivraison String? @map("conditions_livraison")
+  typeProduitsVendus  String? @map("type_produits_vendus") @db.VarChar(200)
+
+  organisation Organisation @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+
+  @@map("fournisseur")
+}
+
+model Ong {
+  idProfil            Int     @id @map("id_profil")
+  typeProjets         String? @map("type_projets") @db.VarChar(200)
+  zonesIntervention   String? @map("zones_intervention") @db.VarChar(200)
+  objectifsPrincipaux String? @map("objectifs_principaux")
+
+  organisation Organisation @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
+
+  @@map("ong")
 }

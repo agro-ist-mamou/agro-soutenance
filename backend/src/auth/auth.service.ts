@@ -11,7 +11,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { hacherMotDePasse, verifierMotDePasse } from './utils/mot-de-passe.util';
 import { normaliserTelephone } from './utils/phone.util';
-import { versReponse } from './utilisateur-reponse';
+import { INCLURE_UTILISATEUR, versReponse } from './utilisateur-reponse';
 
 const invalide = (champ: string, message: string) =>
   new BadRequestException({ statusCode: 400, message: 'Données invalides', errors: [{ champ, message }] });
@@ -41,7 +41,7 @@ export class AuthService {
           idLangue: langue.idLangue,
           motDePasseHash: await hacherMotDePasse(motDePasse),
         },
-        include: { langue: true },
+        include: INCLURE_UTILISATEUR,
       });
       return versReponse(utilisateur);
     } catch (e) {
@@ -73,7 +73,7 @@ export class AuthService {
   }
 
   private async trouverParIdentifiant(identifiant: string) {
-    const include = { langue: true };
+    const include = INCLURE_UTILISATEUR;
 
     if (identifiant.includes('@')) {
       const email = identifiant.toLowerCase();
