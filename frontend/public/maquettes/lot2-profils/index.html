@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRO — Maquette visuelle Lot 2 : Choix et création de profil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --green-deep: #0B3D20;
+      --green-primary: #14532D;
+      --green-hover: #166534;
+      --green-accent: #16A34A;
+      --green-soft: #E9F5EC;
+      --green-tint: #F3F8F4;
+      --surface: #FFFFFF;
+      --ink: #0E2819;
+      --ink-muted: #475569;
+      --ink-subtle: #64748B;
+      --border: #D8E6DC;
+      --border-strong: #B6D3BE;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --amber-ink: #78350F;
+      --red-bg: #FEF2F2;
+      --red-border: #FCA5A5;
+      --red-ink: #991B1B;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 36px -24px rgba(14, 40, 25, 0.28);
+      --shadow-selected: 0 18px 42px -20px rgba(20, 83, 45, 0.35);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--green-tint);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid #15803D;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Top Brand Bar ---------- */
+    .topbar {
+      background: linear-gradient(90deg, #09351C 0%, #14532D 100%);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .brand-mark img { height: 28px; width: auto; }
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .topbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #DCFCE7;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 124px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #4ADE80;
+      transition: transform 280ms var(--ease);
+      transform-origin: left center;
+    }
+
+    .logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .logout-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); }
+
+    /* ---------- Quiet Scenario Toolbar (Review Mode) ---------- */
+    .review-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .review-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .review-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .review-label strong { color: var(--green-primary); font-weight: 700; }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--green-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .seg-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: background 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+    .seg-btn:hover { color: var(--green-primary); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--green-primary);
+      box-shadow: 0 2px 6px rgba(14, 40, 25, 0.09);
+    }
+
+    /* ---------- Inline Feedback Banner ---------- */
+    .notice-banner {
+      max-width: 1380px;
+      margin: 16px auto 0;
+      padding: 0 24px;
+    }
+    .notice-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .notice-close {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber-ink);
+      white-space: nowrap;
+    }
+    .notice-close:hover { background: rgba(120, 53, 15, 0.08); }
+
+    /* ---------- Main Stage ---------- */
+    main {
+      flex: 1;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .hero-backdrop {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 520px;
+      background-image:
+        linear-gradient(180deg, rgba(243, 248, 244, 0.35) 0%, rgba(243, 248, 244, 0.65) 58%, #F3F8F4 100%),
+        url("assets/bg-hills.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stage {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    /* ---------- Step 1: Welcome & 5 Cards ---------- */
+    .welcome-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .sprout-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .sprout-divider::before,
+    .sprout-divider::after {
+      content: "";
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, rgba(20, 83, 45, 0.28));
+    }
+    .sprout-divider::after {
+      background: linear-gradient(270deg, transparent, rgba(20, 83, 45, 0.28));
+    }
+    .welcome-head h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--green-deep);
+      text-wrap: balance;
+    }
+    .welcome-head p {
+      margin-top: 10px;
+      font-size: 16.5px;
+      color: #243B2E;
+      text-wrap: balance;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .profile-card {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms var(--ease), border-color 180ms var(--ease), box-shadow 200ms var(--ease);
+    }
+    .profile-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .profile-card.selected {
+      border-color: var(--green-primary);
+      background: #F9FDF9;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22), var(--shadow-selected);
+      transform: translateY(-3px);
+    }
+    .profile-card.disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: #F8FAF8;
+    }
+    .profile-card.disabled:hover { transform: none; border-color: var(--border); }
+
+    .check-indicator {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--green-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+      z-index: 2;
+    }
+    .profile-card.selected .check-indicator { opacity: 1; transform: scale(1); }
+
+    .card-media {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #DCFCE7 0%, #E9F5EC 100%);
+      margin-bottom: 14px;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 280ms var(--ease);
+    }
+    .profile-card:hover .card-media img { transform: scale(1.035); }
+    .profile-card.disabled:hover .card-media img { transform: none; }
+
+    .profile-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-primary);
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .card-meta {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+    .card-cta {
+      margin-top: 14px;
+      height: 44px;
+      width: 100%;
+      border-radius: 999px;
+      border: 1.5px solid var(--green-primary);
+      background: #fff;
+      color: var(--green-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
+    }
+    .profile-card:hover .card-cta { background: var(--green-soft); }
+    .profile-card.selected .card-cta {
+      background: var(--green-primary);
+      color: #fff;
+    }
+
+    /* ---------- Bottom Action Bar (Step 1) ---------- */
+    .action-bar {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .info-strip {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: #E4F2E8;
+      border: 1px solid #C8E2CF;
+      font-size: 14px;
+      color: #163B25;
+      font-weight: 500;
+    }
+    .btn-primary {
+      height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: var(--green-primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 160ms var(--ease), opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--green-hover); }
+    .btn-primary:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+    .btn-secondary {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      color: var(--green-primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn-secondary:hover { background: var(--green-soft); border-color: var(--green-primary); }
+
+    .footnote {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    /* ---------- Step 2: Structured Profile Form ---------- */
+    .step2-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .step2-head h1 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--green-deep);
+      letter-spacing: -0.02em;
+    }
+    .step2-head p {
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 160ms var(--ease);
+    }
+    .back-link:hover { background: var(--green-soft); }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .summary-rail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .summary-rail .card-media { margin-bottom: 14px; }
+    .summary-rail h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-primary);
+    }
+    .summary-rail .rail-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .rail-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+    .rail-rule {
+      font-size: 13px;
+      color: #1E293B;
+      line-height: 1.5;
+    }
+    .rail-rule strong { color: var(--green-primary); }
+    .rail-switch-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .rail-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-tab {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--green-tint);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 150ms var(--ease);
+    }
+    .mini-tab:hover { border-color: var(--green-primary); color: var(--green-primary); }
+    .mini-tab.active {
+      background: var(--green-primary);
+      border-color: var(--green-primary);
+      color: #fff;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-section + .form-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .form-section-head {
+      margin-bottom: 16px;
+    }
+    .form-section-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-deep);
+    }
+    .form-section-head p {
+      font-size: 13px;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .field .opt-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+    .field .req-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #B45309;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #CBD5E1;
+      background: #FCFDFC;
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+    }
+    .field input { min-height: 44px; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:hover, .field textarea:hover { border-color: #94A3B8; }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--green-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+    .field.has-error input, .field.has-error textarea {
+      border-color: #DC2626;
+      background: var(--red-bg);
+    }
+    .field-help { font-size: 12px; color: var(--ink-subtle); }
+    .field-error { font-size: 12px; color: var(--red-ink); font-weight: 600; }
+
+    .no-org-note {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid #CBE4D1;
+      font-size: 13.5px;
+      color: #163B25;
+      margin-bottom: 22px;
+    }
+
+    .form-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ---------- Screen 3: Multi-profile selector ---------- */
+    .multi-section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+    .multi-section-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .owned-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .owned-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .owned-card:hover { transform: translateY(-2px); border-color: var(--green-primary); }
+    .owned-card.active-work {
+      border-color: var(--green-primary);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22), var(--shadow-selected);
+    }
+    .owned-thumb {
+      width: 112px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--green-soft);
+    }
+    .owned-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .owned-body { flex: 1; min-width: 0; }
+    .owned-body h3 { font-size: 17px; font-weight: 800; color: var(--green-primary); }
+    .owned-body p { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .owned-meta { font-size: 12px; font-weight: 600; color: var(--green-hover); margin-top: 4px; }
+    .owned-body button {
+      margin-top: 10px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--green-primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .owned-body button:hover { background: var(--green-hover); }
+
+    .add-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* ---------- Screen 4: Confirmation ---------- */
+    .confirm-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .confirm-top {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .confirm-thumb {
+      width: 140px;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--green-soft);
+    }
+    .confirm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .confirm-kicker { font-size: 12px; font-weight: 700; color: var(--green-accent); letter-spacing: 0.04em; }
+    .confirm-top h1 { font-size: 26px; font-weight: 800; color: var(--green-deep); margin-top: 2px; }
+    .confirm-top p { font-size: 14px; color: var(--ink-muted); margin-top: 4px; }
+
+    .recap-list {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+    }
+    .recap-item dt { font-size: 12px; font-weight: 600; color: var(--ink-subtle); }
+    .recap-item dd { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+    .confirm-actions {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .confirm-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .dev-toggle {
+      margin-top: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      text-decoration: underline;
+    }
+    pre.payload-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0B2516;
+      color: #DCFCE7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #032510;
+      color: #DCFCE7;
+      border-top: 2px solid var(--green-accent);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1200px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .form-layout { grid-template-columns: 300px minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .add-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-layout { grid-template-columns: 1fr; }
+      .owned-grid { grid-template-columns: 1fr; }
+      .recap-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 16px; gap: 10px; }
+      .progress-track { width: 64px; }
+      .brand-name { display: none; }
+      .logout-btn span { display: none; }
+      .logout-btn { padding: 0 11px; }
+      .review-inner { padding: 10px 16px; }
+      .stage { padding: 24px 16px 40px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+      .add-grid { grid-template-columns: 1fr; }
+      .fields-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+      .confirm-card { padding: 22px; }
+      .owned-card { flex-direction: column; align-items: flex-start; }
+      .owned-thumb { width: 100%; height: 140px; }
+      .btn-primary, .btn-secondary { width: 100%; }
+      .confirm-btns { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barre principale AGRO -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" id="brand-home" aria-label="AGRO — Retour à l’étape 1">
+        <span class="brand-mark">
+          <img src="assets/logo-agro.png" alt="AGRO" referrerpolicy="no-referrer" />
+        </span>
+      </a>
+
+      <div class="topbar-progress" id="progress-widget" aria-live="polite">
+        <span class="progress-label" id="progress-text">Étape 1 sur 2</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar" style="transform: scaleX(0.5);"></div>
+        </div>
+      </div>
+
+      <button type="button" class="logout-btn" id="logout-btn" aria-label="Se déconnecter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Se déconnecter</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barre de scénarios pour l'examen collectif -->
+  <div class="review-bar">
+    <div class="review-inner">
+      <p class="review-label">
+        <strong>Maquette statique Lot 2</strong> · Validation collective (aucun appel Backend ni modification GitHub)
+      </p>
+      <div class="segmented" role="tablist" aria-label="Changer de scénario d’aperçu">
+        <button type="button" class="seg-btn active" role="tab" data-screen="step1">1. Accueil (0 profil)</button>
+        <button type="button" class="seg-btn" role="tab" data-screen="step2">2. Formulaire (Étape 2/2)</button>
+        <button type="button" class="seg-btn" role="tab" data-screen="multi">3. Multi-profils</button>
+        <button type="button" class="seg-btn" role="tab" data-screen="confirm">4. Profil actif</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice-banner hidden" id="notice-banner" role="status" aria-live="polite">
+    <div class="notice-box">
+      <span id="notice-text"></span>
+      <button type="button" class="notice-close" id="notice-close">Fermer</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="stage" id="stage-mount"></div>
+  </main>
+
+  <footer>
+    <strong>AGRO — IST Mamou</strong> · Maquette statique du parcours Lot 2 (compte et profils) soumise à validation collective.
+  </footer>
+
+  <script>
+    const PROFILE_TYPES = [
+      {
+        id: 'AGRICULTEUR',
+        label: 'Agriculteur',
+        image: 'assets/agriculteur.jpg',
+        alt: 'Agriculteur souriant avec une houe dans un champ de maïs ensoleillé',
+        shortDesc: 'Cultivez, gérez vos activités et trouvez les équipements dont vous avez besoin.',
+        meta: 'Sans organisation · Détails facultatifs',
+        requiresOrg: false,
+        fields: [
+          { name: 'typeCultures', label: 'Type de cultures', type: 'text', maxLength: 200, placeholder: 'Ex. : Riz, maïs, fonio, pomme de terre', full: true },
+          { name: 'tailleExploitation', label: 'Taille de l’exploitation (hectares)', type: 'number', step: '0.01', min: '0.01', placeholder: 'Ex. : 2.50', help: 'Nombre positif, 2 décimales maximum' },
+          { name: 'typeSol', label: 'Type de sol', type: 'text', maxLength: 150, placeholder: 'Ex. : Argileux, sablonneux, limon' },
+          { name: 'typeEquipementsRecherches', label: 'Équipements recherchés', type: 'text', maxLength: 200, placeholder: 'Ex. : Tracteur, motopompe, pulvérisateur', full: true },
+          { name: 'pratiquesActuelles', label: 'Pratiques culturales actuelles', type: 'textarea', placeholder: 'Décrivez vos pratiques (rotation, irrigation, engrais organiques...)', full: true },
+        ],
+      },
+      {
+        id: 'PROPRIETAIRE',
+        label: 'Propriétaire',
+        image: 'assets/proprietaire.jpg',
+        alt: 'Tracteur agricole vert et jaune sur un terrain labouré en Guinée',
+        shortDesc: 'Proposez vos engins agricoles à la location et suivez vos réservations.',
+        meta: 'Sans organisation · Détails facultatifs',
+        requiresOrg: false,
+        fields: [
+          { name: 'typeEnginsPossedes', label: 'Types d’engins possédés', type: 'text', maxLength: 200, placeholder: 'Ex. : Tracteur, moissonneuse, remorque', full: true },
+          { name: 'zoneService', label: 'Zone de service', type: 'text', maxLength: 200, placeholder: 'Ex. : Préfecture de Mamou et environs', full: true },
+          { name: 'conditionsLocation', label: 'Conditions de location', type: 'textarea', placeholder: 'Tarifs indicatifs, disponibilité, carburant, présence d’un chauffeur...', full: true },
+        ],
+      },
+      {
+        id: 'COOPERATIVE',
+        label: 'Coopérative',
+        image: 'assets/cooperative.jpg',
+        alt: 'Groupe de cinq agriculteurs souriants réunis devant des collines verdoyantes',
+        shortDesc: 'Organisez vos membres et réservez des équipements pour votre groupe.',
+        meta: 'Organisation requise',
+        requiresOrg: true,
+        fields: [
+          { name: 'nombreMembres', label: 'Nombre de membres', type: 'number', step: '1', min: '0', placeholder: 'Ex. : 45', help: 'Nombre entier positif' },
+          { name: 'culturesPrincipales', label: 'Cultures principales', type: 'text', maxLength: 200, placeholder: 'Ex. : Maïs, riz pluvial, arachide' },
+        ],
+      },
+      {
+        id: 'FOURNISSEUR',
+        label: 'Fournisseur',
+        image: 'assets/fournisseur.jpg',
+        alt: 'Sac de semences, bidon d’engrais et grain doré devant des cultures',
+        shortDesc: 'Présentez et vendez vos semences, engrais et intrants agricoles.',
+        meta: 'Organisation requise',
+        requiresOrg: true,
+        fields: [
+          { name: 'typeProduitsVendus', label: 'Types de produits vendus', type: 'text', maxLength: 200, placeholder: 'Ex. : Semences améliorées, engrais, produits phytosanitaires', full: true },
+          { name: 'zonesLivraison', label: 'Zones de livraison', type: 'text', maxLength: 200, placeholder: 'Ex. : Mamou, Dalaba, Pita, Labé', full: true },
+          { name: 'conditionsLivraison', label: 'Conditions de livraison', type: 'textarea', placeholder: 'Délais moyens, quantités minimales, modalités de paiement...', full: true },
+        ],
+      },
+      {
+        id: 'ONG',
+        label: 'ONG',
+        image: 'assets/ong.jpg',
+        alt: 'Mains protégeant une jeune pousse devant un globe terrestre verdoyant',
+        shortDesc: 'Accompagnez les communautés rurales et gérez vos projets agricoles.',
+        meta: 'Organisation requise',
+        requiresOrg: true,
+        fields: [
+          { name: 'typeProjets', label: 'Types de projets', type: 'text', maxLength: 200, placeholder: 'Ex. : Formation, mécanisation, appui semencier', full: true },
+          { name: 'zonesIntervention', label: 'Zones d’intervention', type: 'text', maxLength: 200, placeholder: 'Ex. : Moyenne-Guinée, Haute-Guinée', full: true },
+          { name: 'objectifsPrincipaux', label: 'Objectifs principaux', type: 'textarea', placeholder: 'Décrivez vos axes d’intervention et les publics accompagnés...', full: true },
+        ],
+      },
+    ];
+
+    const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const CHEVRON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+    const BACK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`;
+    const INFO_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#14532D" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.2" fill="#fff"/></svg>`;
+    const SPROUT_SVG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20v-9" stroke="#14532D" stroke-width="2.2" stroke-linecap="round"/><path d="M12 12C12 7.5 16 5 20 5c0 4.5-2.5 8-8 7Z" fill="#16A34A"/><path d="M12 14c0-3.5-3-5.5-7-5.5 0 3.8 2.2 6.5 7 5.5Z" fill="#22C55E"/></svg>`;
+
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const getType = (id) => PROFILE_TYPES.find((p) => p.id === id) || PROFILE_TYPES[0];
+
+    const state = {
+      screen: 'step1',
+      selectedType: null,
+      formType: 'AGRICULTEUR',
+      ownedIds: ['AGRICULTEUR', 'PROPRIETAIRE'],
+      workingType: 'AGRICULTEUR',
+      showPayload: false,
+      formData: {
+        orgNom: '',
+        orgLocalisation: '',
+        orgLatitude: '',
+        orgLongitude: '',
+        details: {},
+      },
+      errors: {},
+    };
+
+    function showNotice(msg) {
+      document.getElementById('notice-text').textContent = msg;
+      document.getElementById('notice-banner').classList.remove('hidden');
+    }
+    document.getElementById('notice-close').addEventListener('click', () => {
+      document.getElementById('notice-banner').classList.add('hidden');
+    });
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      showNotice('Aperçu statique : lors de l’intégration réelle, « Se déconnecter » appellera POST /auth/logout et effacera le profil de travail côté Frontend.');
+    });
+    document.getElementById('brand-home').addEventListener('click', (e) => {
+      e.preventDefault();
+      setScreen('step1');
+    });
+
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setScreen(btn.dataset.screen));
+    });
+
+    function setScreen(name) {
+      state.screen = name;
+      state.errors = {};
+      if (name === 'step2' && !state.formType) {
+        state.formType = state.selectedType || 'COOPERATIVE';
+      }
+      updateChrome();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateChrome() {
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.screen === state.screen);
+      });
+      const pw = document.getElementById('progress-widget');
+      const pt = document.getElementById('progress-text');
+      const pb = document.getElementById('progress-bar');
+
+      if (state.screen === 'step1') {
+        pw.style.visibility = 'visible';
+        pt.textContent = 'Étape 1 sur 2';
+        pb.style.transform = 'scaleX(0.5)';
+      } else if (state.screen === 'step2') {
+        pw.style.visibility = 'visible';
+        pt.textContent = 'Étape 2 sur 2';
+        pb.style.transform = 'scaleX(1)';
+      } else if (state.screen === 'multi') {
+        pw.style.visibility = 'visible';
+        pt.textContent = 'Profil actif';
+        pb.style.transform = 'scaleX(1)';
+      } else {
+        pw.style.visibility = 'visible';
+        pt.textContent = 'Prêt';
+        pb.style.transform = 'scaleX(1)';
+      }
+    }
+
+    function renderStep1() {
+      const sel = state.selectedType ? getType(state.selectedType) : null;
+      const cards = PROFILE_TYPES.map((p) => {
+        const isSel = state.selectedType === p.id;
+        return `
+          <article class="profile-card ${isSel ? 'selected' : ''}" data-pick="${p.id}" tabindex="0" role="button" aria-pressed="${isSel}">
+            <span class="check-indicator" aria-hidden="true">${CHECK_SVG}</span>
+            <div class="card-media">
+              <img src="${p.image}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" />
+            </div>
+            <h2>${esc(p.label)}</h2>
+            <p class="card-desc">${esc(p.shortDesc)}</p>
+            <p class="card-meta">${esc(p.meta)}</p>
+            <span class="card-cta">${isSel ? 'Profil sélectionné' : 'Choisir ce profil'} ${isSel ? CHECK_SVG : CHEVRON_SVG}</span>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('stage-mount').innerHTML = `
+        <section aria-labelledby="welcome-title">
+          <div class="welcome-head">
+            <div class="sprout-divider" aria-hidden="true">${SPROUT_SVG}</div>
+            <h1 id="welcome-title">Bienvenue sur AGRO !</h1>
+            <p>Pour commencer, choisissez le profil qui correspond à votre activité.</p>
+          </div>
+
+          <div class="cards-grid">${cards}</div>
+
+          <div class="action-bar">
+            <div class="info-strip">
+              ${INFO_SVG}
+              <span>${sel
+                ? `Profil choisi : <strong>${esc(sel.label)}</strong>. ${sel.requiresOrg ? 'Les informations de votre organisation seront demandées à l’étape suivante.' : 'Aucune organisation n’est requise : vous pourrez compléter les détails facultatifs de votre activité.'}`
+                : 'Vous pourrez compléter les informations de votre profil à l’étape suivante.'
+              }</span>
+            </div>
+            <button type="button" class="btn-primary" id="continue-btn" ${sel ? '' : 'disabled'}>
+              <span>Continuer</span>
+              ${CHEVRON_SVG}
+            </button>
+          </div>
+
+          <p class="footnote">
+            Cinq types prédéfinis par AGRO · Un profil maximum par type · Plusieurs profils possibles sur un même compte
+          </p>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-pick]').forEach((card) => {
+        const select = () => {
+          state.selectedType = card.dataset.pick;
+          state.formType = card.dataset.pick;
+          renderStep1();
+        };
+        card.addEventListener('click', select);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+          }
+        });
+      });
+
+      const cont = document.getElementById('continue-btn');
+      if (cont) {
+        cont.addEventListener('click', () => {
+          if (!state.selectedType) return;
+          state.formType = state.selectedType;
+          setScreen('step2');
+        });
+      }
+    }
+
+    function renderStep2() {
+      const p = getType(state.formType);
+      const switchTabs = PROFILE_TYPES.map((item) => `
+        <button type="button" class="mini-tab ${item.id === p.id ? 'active' : ''}" data-switch-type="${item.id}">
+          ${esc(item.label)}
+        </button>
+      `).join('');
+
+      const orgSection = p.requiresOrg ? `
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3>Informations de l’organisation</h3>
+            <p>Obligatoire pour un profil ${esc(p.label)} (contrat d’API §9.3).</p>
+          </div>
+          <div class="fields-grid">
+            <div class="field ${state.errors.orgNom ? 'has-error' : ''}">
+              <label for="orgNom">Nom de l’organisation <span class="req-hint">Obligatoire</span></label>
+              <input id="orgNom" name="orgNom" type="text" maxlength="200" value="${esc(state.formData.orgNom)}" placeholder="Ex. : Coopérative Terre Solidaire" />
+              ${state.errors.orgNom ? `<span class="field-error">${esc(state.errors.orgNom)}</span>` : ''}
+            </div>
+            <div class="field ${state.errors.orgLocalisation ? 'has-error' : ''}">
+              <label for="orgLocalisation">Localisation <span class="req-hint">Obligatoire</span></label>
+              <input id="orgLocalisation" name="orgLocalisation" type="text" maxlength="200" value="${esc(state.formData.orgLocalisation)}" placeholder="Ex. : Mamou, Guinée" />
+              ${state.errors.orgLocalisation ? `<span class="field-error">${esc(state.errors.orgLocalisation)}</span>` : ''}
+            </div>
+            <div class="field ${state.errors.orgCoords ? 'has-error' : ''}">
+              <label for="orgLatitude">Latitude <span class="opt-hint">Facultatif</span></label>
+              <input id="orgLatitude" name="orgLatitude" type="number" step="0.0000001" min="-90" max="90" value="${esc(state.formData.orgLatitude)}" placeholder="Ex. : 10.3755" />
+            </div>
+            <div class="field ${state.errors.orgCoords ? 'has-error' : ''}">
+              <label for="orgLongitude">Longitude <span class="opt-hint">Facultatif</span></label>
+              <input id="orgLongitude" name="orgLongitude" type="number" step="0.0000001" min="-180" max="180" value="${esc(state.formData.orgLongitude)}" placeholder="Ex. : -12.0915" />
+            </div>
+            <div class="field full">
+              ${state.errors.orgCoords
+                ? `<span class="field-error">${esc(state.errors.orgCoords)}</span>`
+                : `<span class="field-help">Les coordonnées GPS doivent être renseignées ensemble ou laissées vides.</span>`
+              }
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="no-org-note">
+          <strong>Aucune organisation requise</strong> pour un profil ${esc(p.label)}. Vous pouvez renseigner librement les informations ci-dessous ou enregistrer votre profil directement.
+        </div>
+      `;
+
+      const detailInputs = p.fields.map((f) => {
+        const val = state.formData.details[f.name] ?? '';
+        const control = f.type === 'textarea'
+          ? `<textarea id="d-${f.name}" data-detail="${f.name}" placeholder="${esc(f.placeholder)}">${esc(val)}</textarea>`
+          : `<input id="d-${f.name}" data-detail="${f.name}" type="${f.type}" ${f.step ? `step="${f.step}"` : ''} ${f.min !== undefined ? `min="${f.min}"` : ''} ${f.maxLength ? `maxlength="${f.maxLength}"` : ''} value="${esc(val)}" placeholder="${esc(f.placeholder)}" />`;
+        return `
+          <div class="field ${f.full ? 'full' : ''}">
+            <label for="d-${f.name}">${esc(f.label)} <span class="opt-hint">Facultatif</span></label>
+            ${control}
+            ${f.help ? `<span class="field-help">${esc(f.help)}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('stage-mount').innerHTML = `
+        <section aria-labelledby="step2-title">
+          <div class="step2-head">
+            <div>
+              <h1 id="step2-title">Compléter votre profil ${esc(p.label)}</h1>
+              <p>Renseignez les informations utiles pour personnaliser votre espace AGRO.</p>
+            </div>
+            <button type="button" class="back-link" id="back-to-step1">${BACK_SVG}<span>Retour au choix du type</span></button>
+          </div>
+
+          <div class="form-layout">
+            <aside class="summary-rail">
+              <div class="card-media">
+                <img src="${p.image}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" />
+              </div>
+              <h2>${esc(p.label)}</h2>
+              <p class="rail-desc">${esc(p.shortDesc)}</p>
+              <div class="rail-divider"></div>
+              <p class="rail-rule">
+                <strong>Règle du contrat :</strong> ${p.requiresOrg
+                  ? 'Le nom et la localisation de l’organisation sont obligatoires. Les détails d’activité restent facultatifs.'
+                  : 'Aucune organisation n’est demandée (`organisation: null`). Tous les détails ci-contre sont facultatifs.'}
+              </p>
+              <div class="rail-divider"></div>
+              <span class="rail-switch-label">Aperçu rapide des 5 formulaires :</span>
+              <div class="rail-switch">${switchTabs}</div>
+            </aside>
+
+            <form class="form-card" id="profile-form" novalidate>
+              ${orgSection}
+              <div class="form-section" ${!p.requiresOrg ? 'style="margin-top:0;padding-top:0;border-top:none;"' : ''}>
+                <div class="form-section-head">
+                  <h3>Détails de votre activité</h3>
+                  <p>Tous ces champs sont facultatifs et pourront être modifiés ultérieurement.</p>
+                </div>
+                <div class="fields-grid">${detailInputs}</div>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" class="btn-secondary" id="form-cancel">Étape précédente</button>
+                <button type="submit" class="btn-primary">
+                  <span>Créer le profil (aperçu)</span>
+                  ${CHEVRON_SVG}
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('back-to-step1').addEventListener('click', () => setScreen('step1'));
+      document.getElementById('form-cancel').addEventListener('click', () => setScreen('step1'));
+
+      document.querySelectorAll('[data-switch-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.formType = btn.dataset.switchType;
+          state.selectedType = btn.dataset.switchType;
+          state.errors = {};
+          renderStep2();
+        });
+      });
+
+      ['orgNom', 'orgLocalisation', 'orgLatitude', 'orgLongitude'].forEach((k) => {
+        const el = document.getElementById(k);
+        if (el) {
+          el.addEventListener('input', (e) => { state.formData[k] = e.target.value; });
+        }
+      });
+      document.querySelectorAll('[data-detail]').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          state.formData.details[el.dataset.detail] = e.target.value;
+        });
+      });
+
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errs = {};
+        if (p.requiresOrg) {
+          if (!state.formData.orgNom.trim()) errs.orgNom = 'Le nom de l’organisation est obligatoire.';
+          if (!state.formData.orgLocalisation.trim()) errs.orgLocalisation = 'La localisation est obligatoire.';
+          const lat = state.formData.orgLatitude.trim();
+          const lng = state.formData.orgLongitude.trim();
+          if ((lat && !lng) || (!lat && lng)) {
+            errs.orgCoords = 'Veuillez renseigner la latitude et la longitude ensemble, ou laisser les deux vides.';
+          } else if (lat && lng) {
+            const latN = Number(lat), lngN = Number(lng);
+            if (Number.isNaN(latN) || latN < -90 || latN > 90 || Number.isNaN(lngN) || lngN < -180 || lngN > 180) {
+              errs.orgCoords = 'Latitude entre -90 et 90, longitude entre -180 et 180.';
+            }
+          }
+        }
+        state.errors = errs;
+        if (Object.keys(errs).length > 0) {
+          renderStep2();
+          return;
+        }
+        state.workingType = p.id;
+        setScreen('confirm');
+      });
+    }
+
+    function renderMulti() {
+      const owned = PROFILE_TYPES.filter((p) => state.ownedIds.includes(p.id));
+      const available = PROFILE_TYPES.filter((p) => !state.ownedIds.includes(p.id));
+
+      const ownedHtml = owned.map((p) => `
+        <article class="owned-card ${state.workingType === p.id ? 'active-work' : ''}">
+          <div class="owned-thumb"><img src="${p.image}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" /></div>
+          <div class="owned-body">
+            <h3>${esc(p.label)}</h3>
+            <p>${esc(p.shortDesc)}</p>
+            <div class="owned-meta">Actif${p.requiresOrg ? '' : ' · nomOrganisation : null'}</div>
+            <button type="button" data-use-profile="${p.id}">
+              ${state.workingType === p.id ? 'Profil actif sélectionné' : 'Utiliser ce profil'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      const addHtml = available.map((p) => `
+        <article class="profile-card" data-add-profile="${p.id}" tabindex="0" role="button">
+          <div class="card-media"><img src="${p.image}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" /></div>
+          <h2>${esc(p.label)}</h2>
+          <p class="card-desc">${esc(p.shortDesc)}</p>
+          <span class="card-cta">Ajouter ce profil ${CHEVRON_SVG}</span>
+        </article>
+      `).join('');
+
+      document.getElementById('stage-mount').innerHTML = `
+        <section aria-labelledby="multi-title">
+          <div class="welcome-head">
+            <div class="sprout-divider" aria-hidden="true">${SPROUT_SVG}</div>
+            <h1 id="multi-title">Choisissez votre profil de travail</h1>
+            <p>Vous possédez déjà plusieurs profils actifs. Sélectionnez celui que vous souhaitez utiliser maintenant sans créer de nouvelle fiche.</p>
+          </div>
+
+          <div class="owned-grid">${ownedHtml}</div>
+
+          <div class="add-section">
+            <h2 class="multi-section-title">Ajouter un profil supplémentaire</h2>
+            <p class="multi-section-sub">
+              Seuls les types non encore possédés sont proposés. Les types déjà actifs (${owned.map((p) => esc(p.label)).join(', ')}) ne peuvent pas être créés une seconde fois.
+            </p>
+            <div class="add-grid">${addHtml}</div>
+          </div>
+
+          <p class="footnote">
+            Règle validée : un seul profil actif est sélectionné automatiquement sans écran de choix · Le profil de travail est conservé en mémoire / sessionStorage et effacé à la déconnexion.
+          </p>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-use-profile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.workingType = btn.dataset.useProfile;
+          setScreen('confirm');
+        });
+      });
+      document.querySelectorAll('[data-add-profile]').forEach((card) => {
+        const go = () => {
+          state.formType = card.dataset.addProfile;
+          state.selectedType = card.dataset.addProfile;
+          setScreen('step2');
+        };
+        card.addEventListener('click', go);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+        });
+      });
+    }
+
+    function buildSamplePayload(p) {
+      const details = {};
+      for (const f of p.fields) {
+        const v = (state.formData.details[f.name] ?? '').trim();
+        if (v) {
+          details[f.name] = f.type === 'number' ? Number(v) : v;
+        }
+      }
+      const payload = { type: p.id };
+      if (p.requiresOrg) {
+        const lat = state.formData.orgLatitude.trim();
+        const lng = state.formData.orgLongitude.trim();
+        payload.organisation = {
+          nom: state.formData.orgNom.trim() || 'Exemple Organisation',
+          localisation: state.formData.orgLocalisation.trim() || 'Mamou, Guinée',
+          latitude: lat ? Number(lat) : null,
+          longitude: lng ? Number(lng) : null,
+        };
+      }
+      if (Object.keys(details).length > 0) payload.details = details;
+      return payload;
+    }
+
+    function renderConfirm() {
+      const p = getType(state.workingType || state.formType);
+      const recapRows = [];
+      if (p.requiresOrg) {
+        recapRows.push(['Organisation', state.formData.orgNom.trim() || 'Non renseigné (aperçu)']);
+        recapRows.push(['Localisation', state.formData.orgLocalisation.trim() || 'Non renseigné (aperçu)']);
+      } else {
+        recapRows.push(['Organisation', 'Aucune (nomOrganisation : null)']);
+      }
+      for (const f of p.fields) {
+        const val = (state.formData.details[f.name] ?? '').trim();
+        recapRows.push([f.label, val || 'Non renseigné (facultatif)']);
+      }
+
+      document.getElementById('stage-mount').innerHTML = `
+        <section aria-labelledby="confirm-title">
+          <div class="confirm-card">
+            <div class="confirm-top">
+              <div class="confirm-thumb"><img src="${p.image}" alt="${esc(p.alt)}" referrerpolicy="no-referrer" /></div>
+              <div>
+                <p class="confirm-kicker">Aperçu statique · Profil de travail actif</p>
+                <h1 id="confirm-title">Espace ${esc(p.label)}</h1>
+                <p>${esc(p.shortDesc)}</p>
+              </div>
+            </div>
+
+            <dl class="recap-list">
+              ${recapRows.map(([k, v]) => `<div class="recap-item"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+            </dl>
+
+            <div class="info-strip" style="margin-top:22px;">
+              ${INFO_SVG}
+              <span>Aperçu uniquement : lors de l’intégration réelle, l’enregistrement appellera <strong>POST /profils</strong> puis actualisera l’utilisateur via <strong>GET /auth/me</strong>.</span>
+            </div>
+
+            <div class="confirm-actions">
+              <div class="confirm-btns">
+                <button type="button" class="btn-secondary" id="go-multi">Changer de profil</button>
+                <button type="button" class="btn-secondary" id="go-add">Ajouter un profil</button>
+              </div>
+              <button type="button" class="btn-primary" id="go-edit">Modifier ce formulaire</button>
+            </div>
+
+            <button type="button" class="dev-toggle" id="toggle-payload">
+              ${state.showPayload ? 'Masquer l’aperçu technique JSON' : 'Afficher l’aperçu technique JSON (développeurs)'}
+            </button>
+            ${state.showPayload ? `<pre class="payload-box">${esc(JSON.stringify(buildSamplePayload(p), null, 2))}</pre>` : ''}
+          </div>
+        </section>
+      `;
+
+      document.getElementById('go-multi').addEventListener('click', () => setScreen('multi'));
+      document.getElementById('go-add').addEventListener('click', () => setScreen('multi'));
+      document.getElementById('go-edit').addEventListener('click', () => {
+        state.formType = p.id;
+        setScreen('step2');
+      });
+      document.getElementById('toggle-payload').addEventListener('click', () => {
+        state.showPayload = !state.showPayload;
+        renderConfirm();
+      });
+    }
+
+    function render() {
+      if (state.screen === 'step1') renderStep1();
+      else if (state.screen === 'step2') renderStep2();
+      else if (state.screen === 'multi') renderMulti();
+      else renderConfirm();
+    }
+
+    updateChrome();
+    render();
+  </script>
+</body>
+</html>

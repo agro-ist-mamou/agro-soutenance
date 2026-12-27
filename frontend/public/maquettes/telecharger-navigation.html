@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Télécharger la maquette statique — Navigation AGRO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #F3F8F4;
+      color: #0E2819;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #DCE8DF;
+      padding: 14px 24px;
+    }
+    .h-in {
+      max-width: 980px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; color: #14532D; font-size: 18px; letter-spacing: 0.02em; }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid #CBE0CF;
+      color: #14532D; text-decoration: none; font-size: 13.5px; font-weight: 600;
+      background: #F3F8F4;
+    }
+    .back:hover { background: #E4F2E7; }
+    main { max-width: 980px; width: 100%; margin: 0 auto; padding: 40px 24px 56px; flex: 1; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #166534; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-top: 8px; }
+    .lead { margin-top: 10px; font-size: 15.5px; color: #334155; max-width: 720px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+    .card {
+      background: #fff; border: 1px solid #DCE8DF; border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      box-shadow: 0 12px 30px -22px rgba(20,83,45,0.28);
+    }
+    .card-type { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #166534; }
+    .card h2 { font-size: 20px; margin-top: 4px; color: #0E2819; }
+    .card p { font-size: 14px; color: #475569; margin-top: 8px; }
+    .card ul { margin-top: 10px; padding-left: 18px; font-size: 13px; color: #334155; display: flex; flex-direction: column; gap: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; height: 48px; border-radius: 999px;
+      text-decoration: none; font-size: 14.5px; font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: #14532D; color: #fff; }
+    .btn-primary:hover { background: #166534; }
+    .btn-outline { background: #EFF7F0; color: #14532D; border: 1.5px solid #14532D; }
+    .btn-outline:hover { background: #E1F2E4; }
+    .meta { text-align: center; font-size: 12px; color: #64748B; margin-top: 6px; }
+    .note {
+      margin-top: 28px; background: #FFFBEB; border: 1px dashed #FCD34D;
+      border-radius: 16px; padding: 14px 18px; font-size: 13px; color: #78350F;
+    }
+    footer {
+      background: #032510; color: #DCFCE7; text-align: center;
+      padding: 18px 24px; font-size: 12.5px; border-top: 2px solid #16A34A;
+    }
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-in">
+      <span class="brand">AGRO — Téléchargement de la maquette statique</span>
+      <a class="back" href="/apercu-navigation">← Voir l’aperçu interactif en ligne</a>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Validation collective de l’équipe · IST Mamou</p>
+    <h1>Télécharger la maquette de la nouvelle navigation</h1>
+    <p class="lead">
+      Récupérez l’archive complète (ZIP autonome hors ligne) ou le dossier imprimable (PDF A4 paysage)
+      pour consulter, partager et annoter la proposition sans modifier le projet AGRO ni le dépôt GitHub.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <div>
+          <span class="card-type">Archive complète · ZIP</span>
+          <h2>agro-navigation-statique.zip</h2>
+          <p>Contient tout le nécessaire pour ouvrir et partager la maquette localement sans connexion Internet ni Node.js.</p>
+          <ul>
+            <li><strong>index.html</strong> : maquette interactive autonome (hors ligne)</li>
+            <li><strong>agro-navigation-statique.pdf</strong> : dossier imprimable (7 pages)</li>
+            <li><strong>captures/</strong> : 7 captures PNG haute résolution</li>
+            <li><strong>sources/</strong> : composants statiques de référence</li>
+            <li><strong>assets/</strong> &amp; <strong>LISEZMOI.txt</strong></li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="/maquettes/agro-navigation-statique.zip" download="agro-navigation-statique.zip">
+            Télécharger le fichier ZIP (1,59 Mo)
+          </a>
+          <p class="meta">ZIP vérifié sans erreur · Décompressez puis ouvrez index.html</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-type">Dossier de lecture · PDF</span>
+          <h2>agro-navigation-statique.pdf</h2>
+          <p>Document prêt à lire, projeter en réunion ou imprimer pour recueillir les observations de chaque membre.</p>
+          <ul>
+            <li>Page 1 : couverture &amp; synthèse</li>
+            <li>Page 2 : navbar publique (ordinateur)</li>
+            <li>Pages 3–4 : navbar connectée &amp; utilitaires</li>
+            <li>Page 5 : répartition des 13 rubriques obligatoires</li>
+            <li>Page 6 : navigation mobile (3 vues + 390 px)</li>
+            <li>Page 7 : fiche de validation collective à cocher</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-outline" href="/maquettes/agro-navigation-statique.pdf" download="agro-navigation-statique.pdf">
+            Télécharger le PDF (946 Ko)
+          </a>
+          <p class="meta">7 pages · Format A4 paysage</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <strong>Rappel :</strong> cette maquette est entièrement statique (aucune authentification dynamique,
+      aucun contrôle d’accès par rôle, aucune route Backend et aucune modification poussée sur GitHub).
+    </div>
+  </main>
+  <footer>
+    AGRO — IST Mamou · Proposition statique soumise à validation collective
+  </footer>
+</body>
+</html>
