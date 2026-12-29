@@ -59,7 +59,7 @@ export function AppRouter() {
       <Route
         path="/login"
         element={
-          <PublicRoute>
+          <PublicRoute redirectTo="/profils/ajouter">
             <LoginPage />
           </PublicRoute>
         }
@@ -67,7 +67,7 @@ export function AppRouter() {
       <Route
         path="/register"
         element={
-          <PublicRoute>
+          <PublicRoute redirectTo="/profils/ajouter">
             <RegisterPage />
           </PublicRoute>
         }

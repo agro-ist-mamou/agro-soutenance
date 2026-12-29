@@ -427,6 +427,30 @@ export function AuthenticatedNavbar({
                             </li>
                           ))}
                         </ul>
+                        <div className="mt-2.5 border-t border-[#E2E8F0] pt-2.5">
+                          <p className="px-2 text-[11.5px] leading-snug text-[#475569]">
+                            La consultation publique reste libre. Les actions métier
+                            réservées nécessitent un profil validé.
+                          </p>
+                          <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
+                            {section.id === 'services' || section.id === 'communaute' ? (
+                              <Link
+                                to={`/#${section.id}`}
+                                onClick={() => setOpenPanel(null)}
+                                className={`inline-flex h-8 items-center rounded-full border border-[#C6D8C7] px-3 text-[12px] font-semibold text-[#0B4D22] transition-colors hover:bg-[#EAF6E6] ${FOCUS}`}
+                              >
+                                Voir la rubrique publique
+                              </Link>
+                            ) : null}
+                            <Link
+                              to="/profils/ajouter"
+                              onClick={() => setOpenPanel(null)}
+                              className={`inline-flex h-8 items-center rounded-full bg-[#0B6B19] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#095514] ${FOCUS}`}
+                            >
+                              Compléter mon profil métier
+                            </Link>
+                          </div>
+                        </div>
                       </div>
                     ) : null}
                   </div>
@@ -1246,6 +1270,29 @@ export function AuthenticatedNavbar({
                                     </span>
                                   </li>
                                 ))}
+                                <li className="mt-1.5 border-t border-[#E2E8F0] pt-2">
+                                  <p className="text-[11.5px] leading-snug text-[#475569]">
+                                    Consultation publique libre. Actions métier réservées à un profil.
+                                  </p>
+                                  <div className="mt-2 flex flex-wrap gap-2">
+                                    {section.id === 'services' || section.id === 'communaute' ? (
+                                      <Link
+                                        to={`/#${section.id}`}
+                                        onClick={() => setMobileOpen(false)}
+                                        className={`inline-flex h-8 items-center rounded-full border border-[#C6D8C7] px-3 text-[12px] font-semibold text-[#0B4D22] ${FOCUS}`}
+                                      >
+                                        Voir sur l&apos;accueil
+                                      </Link>
+                                    ) : null}
+                                    <Link
+                                      to="/profils/ajouter"
+                                      onClick={() => setMobileOpen(false)}
+                                      className={`inline-flex h-8 items-center rounded-full bg-[#0B6B19] px-3 text-[12px] font-semibold text-white ${FOCUS}`}
+                                    >
+                                      Compléter mon profil
+                                    </Link>
+                                  </div>
+                                </li>
                               </ul>
                             ) : null}
                           </li>

@@ -104,7 +104,7 @@ export function LoginPage() {
 
     try {
       await login(payload);
-      await navigate('/compte', { replace: true });
+      await navigate('/profils/ajouter', { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError) {
         if (error.errors.length > 0) {
@@ -260,12 +260,11 @@ export function LoginPage() {
           ) : null}
         </div>
 
-        {/* Se souvenir de moi (e-mail uniquement) + Mot de passe oublié ? */}
+        {/* Se souvenir de moi + Mot de passe oublié ? */}
         <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
           <label
             htmlFor="login-remember"
-            className="inline-flex items-start gap-2 cursor-pointer select-none"
-            title="Mémorise uniquement l'adresse e-mail dans localStorage (jamais le mot de passe ni le numéro de téléphone)."
+            className="inline-flex items-center gap-2 cursor-pointer select-none"
           >
             <input
               id="login-remember"
@@ -274,13 +273,10 @@ export function LoginPage() {
               checked={rememberEmail}
               disabled={isSubmitting}
               onChange={handleRememberChange}
-              className="mt-0.5 h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
+              className="h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
             />
-            <span className="text-[13px] leading-snug text-[#0B2D17]">
-              <span className="font-semibold">Se souvenir de moi</span>
-              <span className="block text-[11px] font-normal text-slate-500">
-                E-mail uniquement (localStorage)
-              </span>
+            <span className="text-[13.5px] font-semibold text-[#0B2D17]">
+              Se souvenir de moi
             </span>
           </label>
 

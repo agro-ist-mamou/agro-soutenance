@@ -17,6 +17,14 @@ const PROFILE_ICON_MAP = {
   [PROFILE_TYPE.ONG]: Handshake,
 };
 
+const PROFILE_IMAGE_POSITION_MAP = {
+  [PROFILE_TYPE.AGRICULTEUR]: 'object-top',
+  [PROFILE_TYPE.COOPERATIVE]: 'object-top',
+  [PROFILE_TYPE.FOURNISSEUR]: 'object-center',
+  [PROFILE_TYPE.PROPRIETAIRE]: 'object-[65%_center]',
+  [PROFILE_TYPE.ONG]: 'object-[center_65%]',
+};
+
 export function ProfileTypeCard({
   meta,
   selected = false,
@@ -27,6 +35,7 @@ export function ProfileTypeCard({
 }) {
   const imageSrc = getProfileImage(meta.id);
   const Icon = PROFILE_ICON_MAP[meta.id] ?? Sprout;
+  const imagePosition = PROFILE_IMAGE_POSITION_MAP[meta.id] ?? 'object-center';
 
   return (
     <article
@@ -39,12 +48,12 @@ export function ProfileTypeCard({
       }`}
     >
       {/* Photo réaliste plein cadre en haut de carte */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDECE0] xl:aspect-auto xl:h-[158px]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDECE0] xl:aspect-auto xl:h-[192px]">
         <img
           src={imageSrc}
           alt={meta.label}
           referrerPolicy="no-referrer"
-          className={`h-full w-full object-cover object-top transition-transform duration-200 ${
+          className={`h-full w-full object-cover ${imagePosition} transition-transform duration-200 ${
             disabled
               ? 'grayscale-[30%]'
               : 'group-hover:scale-[1.03]'

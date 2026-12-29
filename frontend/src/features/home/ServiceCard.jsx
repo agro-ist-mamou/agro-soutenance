@@ -28,8 +28,8 @@ export function ServiceCard({ service }) {
       <div
         className={`relative overflow-hidden bg-gradient-to-br from-[#0B4D22] via-[#0D6E23] to-[#65A30D] ${
           service.featured
-            ? 'aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:h-full'
-            : 'aspect-[4/3] lg:h-[210px] lg:aspect-auto'
+            ? 'aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:h-full'
+            : 'aspect-[16/11] lg:h-[250px] lg:aspect-auto'
         }`}
       >
         {!imageError ? (
@@ -39,7 +39,9 @@ export function ServiceCard({ service }) {
             loading={service.featured ? 'eager' : 'lazy'}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+              service.id === 'conseils-agricoles' ? 'object-[50%_18%]' : 'object-center'
+            }`}
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-[#FBF9F2]">

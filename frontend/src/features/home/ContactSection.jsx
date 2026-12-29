@@ -1,31 +1,59 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import {
   AlertCircle,
+  ArrowRight,
   Check,
   CheckCircle2,
+  ChevronRight,
   Copy,
-  ExternalLink,
-  GraduationCap,
+  Mail,
   MapPin,
+  MessageSquare,
+  MessageSquareText,
+  Phone,
   Send,
-  ShieldCheck,
+  Tag,
+  User,
 } from 'lucide-react';
-
-const SUBJECT_OPTIONS = [
-  { value: 'general', label: 'Question générale sur AGRO' },
-  { value: 'location', label: "Location d'engins agricoles" },
-  { value: 'troc-intrants', label: 'Troc ou intrants agricoles' },
-  { value: 'partenariat', label: 'Partenariat (Coopérative / ONG)' },
-  { value: 'support', label: 'Signaler un problème technique' },
-];
+import fieldReferenceBg from '@/assets/images/field-reference-bg.jpg';
 
 const MAX_MESSAGE_LENGTH = 1000;
+const SUPPORT_EMAIL = 'support@agro.gn';
+const SUPPORT_PHONE_DISPLAY = '+224 620 00 00 00';
+const SUPPORT_PHONE_HREF = 'tel:+224620000000';
+
+const CONTACT_ITEMS = [
+  {
+    id: 'email',
+    label: 'E-mail de support',
+    value: SUPPORT_EMAIL,
+    href: `mailto:${SUPPORT_EMAIL}`,
+    hint: 'Réponse sous 24 à 48 h ouvrées',
+    icon: Mail,
+  },
+  {
+    id: 'phone',
+    label: 'Téléphone',
+    value: SUPPORT_PHONE_DISPLAY,
+    href: SUPPORT_PHONE_HREF,
+    hint: 'Du lundi au vendredi, 8 h – 18 h',
+    icon: Phone,
+  },
+  {
+    id: 'location',
+    label: 'Localisation',
+    value: 'Mamou, Guinée',
+    href: null,
+    hint: 'Moyenne-Guinée',
+    icon: MapPin,
+  },
+];
 
 function validateContactForm(values) {
   const errors = {};
   const nom = values.nom.trim();
-  const coordonnees = values.coordonnees.trim();
+  const email = values.email.trim();
+  const sujet = values.sujet.trim();
   const message = values.message.trim();
 
   if (nom.length < 2) {
@@ -33,11 +61,14 @@ function validateContactForm(values) {
   }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phonePattern = /^[+\d][\d\s()-]{6,}$/;
-  if (!coordonnees) {
-    errors.coordonnees = 'Renseignez une adresse e-mail ou un numéro de téléphone.';
-  } else if (!emailPattern.test(coordonnees) && !phonePattern.test(coordonnees)) {
-    errors.coordonnees = 'Saisissez une adresse e-mail ou un numéro de téléphone valide.';
+  if (!email) {
+    errors.email = 'Renseignez votre adresse e-mail.';
+  } else if (!emailPattern.test(email)) {
+    errors.email = 'Saisissez une adresse e-mail valide.';
+  }
+
+  if (sujet.length < 3) {
+    errors.sujet = 'Indiquez le sujet de votre message (au moins 3 caractères).';
   }
 
   if (message.length < 10) {
@@ -52,18 +83,14 @@ function validateContactForm(values) {
 export function ContactSection({ id = 'contact' }) {
   const [values, setValues] = useState({
     nom: '',
-    coordonnees: '',
-    objet: SUBJECT_OPTIONS[0].value,
+    email: '',
+    sujet: '',
     message: '',
   });
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const [preparedMessage, setPreparedMessage] = useState(null);
   const [copied, setCopied] = useState(false);
-
-  const selectedSubjectLabel =
-    SUBJECT_OPTIONS.find((option) => option.value === values.objet)?.label ??
-    SUBJECT_OPTIONS[0].label;
 
   function computeVisibleErrors(nextValues, nextTouched) {
     const allErrors = validateContactForm(nextValues);
@@ -96,7 +123,7 @@ export function ContactSection({ id = 'contact' }) {
 
   function handleSubmit(event) {
     event.preventDefault();
-    const allTouched = { nom: true, coordonnees: true, message: true };
+    const allTouched = { nom: true, email: true, sujet: true, message: true };
     setTouched(allTouched);
 
     const validationErrors = validateContactForm(values);
@@ -110,8 +137,8 @@ export function ContactSection({ id = 'contact' }) {
     setCopied(false);
     setPreparedMessage(
       [
-        `Objet : ${selectedSubjectLabel}`,
-        `De : ${values.nom.trim()} (${values.coordonnees.trim()})`,
+        `Sujet : ${values.sujet.trim()}`,
+        `De : ${values.nom.trim()} <${values.email.trim()}>`,
         '',
         values.message.trim(),
       ].join('\n'),
@@ -129,153 +156,154 @@ export function ContactSection({ id = 'contact' }) {
   }
 
   function handleReset() {
-    setValues({
-      nom: '',
-      coordonnees: '',
-      objet: SUBJECT_OPTIONS[0].value,
-      message: '',
-    });
+    setValues({ nom: '', email: '', sujet: '', message: '' });
     setTouched({});
     setErrors({});
     setPreparedMessage(null);
     setCopied(false);
   }
 
+  const inputBaseClass =
+    'h-12 w-full rounded-xl border bg-[#FFFDF8] px-4 text-[14.5px] text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#138A4B]/20';
+
   return (
     <section
       id={id}
       aria-labelledby="contact-title"
-      className="bg-[#E4EFE5] py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#E4EFE5] py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Colonne gauche : coordonnées officielles vérifiées du projet */}
+      {/* Arrière-plan naturel lumineux de champs verdoyants avec voile lisible */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src={fieldReferenceBg}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-center opacity-68"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(96deg, rgba(235,244,233,0.92) 0%, rgba(234,244,232,0.82) 40%, rgba(228,239,229,0.40) 76%, rgba(228,239,229,0.22) 100%)',
+          }}
+        />
+        {/* Transition douce vers le haut du pied de page (#E4EFE5) */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#E4EFE5] to-transparent" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          {/* Colonne gauche : coordonnées essentielles de la plateforme */}
           <div className="lg:col-span-5">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B4D22]">
-              <span
-                aria-hidden="true"
-                className="h-1 w-6 rounded-full bg-[#EAB308]"
-              />
-              <span>Contact et accompagnement</span>
-            </p>
+            <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(6,75,46,0.5)]">
+              <Send className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
+              <span>Contact</span>
+            </span>
+
             <h2
               id="contact-title"
-              className="mt-3 text-[clamp(1.75rem,3vw,2.45rem)] font-extrabold leading-[1.15] tracking-tight text-[#0B4D22]"
+              className="mt-4 text-[clamp(1.9rem,3.3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#064B2E]"
             >
-              Échanger avec l&apos;équipe AGRO
+              Échanger avec AGRO
             </h2>
-            <p className="mt-4 text-[15.5px] leading-[1.7] text-[#35463A]">
-              Une question sur la plateforme, une idée de partenariat avec une
-              coopérative ou une ONG, ou un retour sur le projet ? Retrouvez nos
-              informations officielles ci-dessous ou préparez votre message.
+
+            <span
+              aria-hidden="true"
+              className="mt-3 block h-[3.5px] w-14 rounded-full bg-[#75C943]"
+            />
+
+            <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#35463A]">
+              Une question sur nos services, une demande de partenariat ou un
+              besoin d&apos;assistance ? Contactez-nous directement via le
+              formulaire ou nos coordonnées ci-dessous.
             </p>
 
-            <dl className="mt-9 divide-y divide-[#C6D8C7] border-y border-[#C6D8C7]">
-              <div className="flex items-start gap-4 py-5">
-                <MapPin
-                  className="mt-0.5 h-5 w-5 shrink-0 text-agro-700"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="text-[14px] font-semibold text-slate-900">
-                    Établissement & localisation
-                  </dt>
-                  <dd className="mt-1 text-[14.5px] leading-relaxed text-slate-600">
-                    Institut Supérieur de Technologie (IST) de Mamou
-                    <span className="block">Mamou, Guinée</span>
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 py-5">
-                <GraduationCap
-                  className="mt-0.5 h-5 w-5 shrink-0 text-agro-700"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="text-[14px] font-semibold text-slate-900">
-                    Équipe projet
-                  </dt>
-                  <dd className="mt-1 text-[14.5px] leading-relaxed text-slate-600">
-                    Projet Licence Génie Informatique — conçu par une équipe de
-                    cinq étudiants.
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 py-5">
-                <ExternalLink
-                  className="mt-0.5 h-5 w-5 shrink-0 text-agro-700"
-                  aria-hidden="true"
-                />
-                <div className="min-w-0">
-                  <dt className="text-[14px] font-semibold text-slate-900">
-                    Dépôt GitHub du groupe
-                  </dt>
-                  <dd className="mt-1 text-[14.5px] leading-relaxed text-slate-600">
-                    <a
-                      href="https://github.com/agro-ist-mamou/agro-soutenance"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-agro-700 underline decoration-[#15803D]/40 underline-offset-4 transition-colors hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
-                    >
-                      github.com/
-                      <wbr />
-                      agro-ist-mamou/
-                      <wbr />
-                      <span className="whitespace-nowrap">agro-soutenance</span>
-                    </a>
-                    <span className="mt-1 block text-[13px] text-slate-500">
-                      Pour consulter l&apos;avancement ou ouvrir un ticket
-                      technique.
+            <ul className="mt-8 space-y-4">
+              {CONTACT_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const inner = (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-3 left-2 w-[4px] rounded-full bg-gradient-to-b from-[#064B2E] via-[#138A4B] to-[#65C43A]"
+                    />
+                    <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_10px_22px_-8px_rgba(6,75,46,0.6)] ring-2 ring-[#E6C84A]/65">
+                      <Icon className="h-5.5 w-5.5" aria-hidden="true" />
                     </span>
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 py-5">
-                <ShieldCheck
-                  className="mt-0.5 h-5 w-5 shrink-0 text-agro-700"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="text-[14px] font-semibold text-slate-900">
-                    Accès membre déjà disponible
-                  </dt>
-                  <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
-                    <Link
-                      to="/register"
-                      className="text-agro-700 underline decoration-[#15803D]/40 underline-offset-4 hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
-                    >
-                      Créer un compte
-                    </Link>
-                    <Link
-                      to="/login"
-                      className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
-                    >
-                      Se connecter
-                    </Link>
-                  </dd>
-                </div>
-              </div>
-            </dl>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[12.5px] font-semibold text-[#45534B]">
+                        {item.label}
+                      </p>
+                      <p className="mt-0.5 break-words text-[15.5px] font-extrabold text-[#064B2E]">
+                        {item.value}
+                      </p>
+                      <p className="mt-0.5 text-[12.5px] text-[#4B5F51]">
+                        {item.hint}
+                      </p>
+                    </div>
+                    {item.href ? (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D7F0CE] text-[#064B2E] transition-colors group-hover:bg-[#138A4B] group-hover:text-white"
+                      >
+                        <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                      </span>
+                    ) : null}
+                  </>
+                );
+                return (
+                  <li key={item.id}>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="group relative flex items-center gap-4 overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7]/96 py-4 pl-6 pr-4 shadow-[0_14px_30px_-18px_rgba(2,61,37,0.3)] backdrop-blur-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#75C943] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className="group relative flex items-center gap-4 overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7]/96 py-4 pl-6 pr-4 shadow-[0_14px_30px_-18px_rgba(2,61,37,0.3)] backdrop-blur-xs">
+                        {inner}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          {/* Colonne droite : formulaire de contact validé côté client */}
+          {/* Colonne droite : formulaire de contact moderne */}
           <div className="lg:col-span-7">
-            <div className="rounded-[24px] border border-[#C6D8C7] bg-[#FBF9F2] p-6 shadow-[0_14px_34px_-20px_rgba(7,59,26,0.25)] sm:p-8 lg:p-9">
-              <h3 className="text-[20px] font-bold tracking-tight text-[#0B4D22]">
-                Préparer un message
-              </h3>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">
-                Décrivez votre demande ci-dessous. L&apos;envoi direct vers la
-                messagerie serveur sera activé dans un prochain lot.
-              </p>
+            <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-[#FCFCF7]/97 p-6 shadow-[0_24px_56px_-22px_rgba(2,61,37,0.3)] backdrop-blur-xs sm:p-8 lg:p-10">
+              {/* Vague décorative subtile en bas à gauche de la carte */}
+              <svg
+                viewBox="0 0 260 56"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-11 w-48 sm:h-12 sm:w-56"
+                preserveAspectRatio="none"
+              >
+                <path d="M0 14 C75 28 150 48 260 56 L0 56 Z" fill="#E6C84A" />
+                <path d="M0 28 C68 38 135 50 225 56 L0 56 Z" fill="#064B2E" />
+              </svg>
+
+              <div className="relative z-10 flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_8px_18px_-8px_rgba(6,75,46,0.55)] ring-2 ring-[#E6C84A]/55">
+                  <MessageSquareText className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-[21px] font-extrabold tracking-tight text-[#064B2E]">
+                    Envoyer un message
+                  </h3>
+                  <p className="mt-0.5 text-[14px] leading-relaxed text-[#45534B]">
+                    Remplissez les champs ci-dessous et notre équipe reviendra
+                    vers vous.
+                  </p>
+                </div>
+              </div>
 
               {preparedMessage ? (
                 <div
                   role="status"
-                  className="mt-6 rounded-2xl border border-[#86EFAC] bg-white p-5 sm:p-6"
+                  className="relative z-10 mt-6 rounded-2xl border border-[#86EFAC] bg-white p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
@@ -284,12 +312,19 @@ export function ContactSection({ id = 'contact' }) {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-[15.5px] font-semibold text-[#0B4D22]">
-                        Message prêt à être transmis
+                        Message prêt à être envoyé
                       </p>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">
-                        L&apos;envoi automatique par serveur n&apos;est pas encore
-                        raccordé. Copiez votre message ci-dessous pour le
-                        partager avec l&apos;équipe projet.
+                      <p className="mt-1 text-[13.5px] leading-relaxed text-[#435648]">
+                        L&apos;envoi direct depuis le site n&apos;est pas encore
+                        activé. Vous pouvez copier votre message ci-dessous pour
+                        nous l&apos;adresser par e-mail à{' '}
+                        <a
+                          href={`mailto:${SUPPORT_EMAIL}`}
+                          className="font-semibold text-[#0D6E23] underline underline-offset-2"
+                        >
+                          {SUPPORT_EMAIL}
+                        </a>
+                        .
                       </p>
                     </div>
                   </div>
@@ -298,11 +333,11 @@ export function ContactSection({ id = 'contact' }) {
                     {preparedMessage}
                   </pre>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0D6E23] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
                     >
                       {copied ? (
                         <>
@@ -323,7 +358,7 @@ export function ContactSection({ id = 'contact' }) {
                         setPreparedMessage(null);
                         setCopied(false);
                       }}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-[#C9D8CD] bg-white px-5 text-[14px] font-semibold text-[#0B4D22] transition-colors hover:bg-[#F0FDF4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+                      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-[#C6D8C7] bg-white px-5 text-[14px] font-semibold text-[#0B4D22] transition-colors hover:bg-[#EAF4EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
                     >
                       Modifier
                     </button>
@@ -331,7 +366,7 @@ export function ContactSection({ id = 'contact' }) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="ml-auto cursor-pointer text-[13.5px] font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+                      className="ml-auto cursor-pointer rounded-sm text-[13.5px] font-semibold text-[#435648] underline decoration-[#C6D8C7] underline-offset-4 hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23]"
                     >
                       Nouveau message
                     </button>
@@ -341,15 +376,16 @@ export function ContactSection({ id = 'contact' }) {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="mt-6 space-y-4"
+                  className="relative z-10 mt-7 space-y-5"
                 >
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-nom"
-                        className="mb-1.5 block text-[13.5px] font-semibold text-slate-800"
+                        className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                       >
-                        Nom complet
+                        <User className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+                        <span>Nom</span>
                       </label>
                       <input
                         id="contact-nom"
@@ -362,12 +398,12 @@ export function ContactSection({ id = 'contact' }) {
                           handleChange('nom', event.target.value)
                         }
                         onBlur={() => handleBlur('nom')}
-                        placeholder="Ex. : Mamadou Diallo"
+                        placeholder="Votre nom complet"
                         aria-invalid={Boolean(errors.nom)}
                         aria-describedby={
                           errors.nom ? 'contact-nom-error' : undefined
                         }
-                        className={`h-11 w-full rounded-xl border bg-[#FFFDF8] px-3.5 text-[14.5px] text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
+                        className={`${inputBaseClass} ${
                           errors.nom
                             ? 'border-red-500 focus:border-red-600'
                             : 'border-[#C6D8C7] hover:border-[#8DB190] focus:border-[#0D6E23]'
@@ -377,7 +413,7 @@ export function ContactSection({ id = 'contact' }) {
                         <p
                           id="contact-nom-error"
                           role="alert"
-                          className="mt-1 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                          className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
                         >
                           <AlertCircle
                             className="h-3.5 w-3.5 shrink-0"
@@ -390,46 +426,45 @@ export function ContactSection({ id = 'contact' }) {
 
                     <div>
                       <label
-                        htmlFor="contact-coordonnees"
-                        className="mb-1.5 block text-[13.5px] font-semibold text-slate-800"
+                        htmlFor="contact-email"
+                        className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                       >
-                        E-mail ou téléphone
+                        <Mail className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+                        <span>Email</span>
                       </label>
                       <input
-                        id="contact-coordonnees"
-                        name="coordonnees"
-                        type="text"
+                        id="contact-email"
+                        name="email"
+                        type="email"
                         autoComplete="email"
                         maxLength={150}
-                        value={values.coordonnees}
+                        value={values.email}
                         onChange={(event) =>
-                          handleChange('coordonnees', event.target.value)
+                          handleChange('email', event.target.value)
                         }
-                        onBlur={() => handleBlur('coordonnees')}
-                        placeholder="Ex. : nom@domaine.com ou +224 ..."
-                        aria-invalid={Boolean(errors.coordonnees)}
+                        onBlur={() => handleBlur('email')}
+                        placeholder="votre.email@domaine.com"
+                        aria-invalid={Boolean(errors.email)}
                         aria-describedby={
-                          errors.coordonnees
-                            ? 'contact-coordonnees-error'
-                            : undefined
+                          errors.email ? 'contact-email-error' : undefined
                         }
-                        className={`h-11 w-full rounded-xl border bg-[#FFFDF8] px-3.5 text-[14.5px] text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
-                          errors.coordonnees
+                        className={`${inputBaseClass} ${
+                          errors.email
                             ? 'border-red-500 focus:border-red-600'
                             : 'border-[#C6D8C7] hover:border-[#8DB190] focus:border-[#0D6E23]'
                         }`}
                       />
-                      {errors.coordonnees ? (
+                      {errors.email ? (
                         <p
-                          id="contact-coordonnees-error"
+                          id="contact-email-error"
                           role="alert"
-                          className="mt-1 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                          className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
                         >
                           <AlertCircle
                             className="h-3.5 w-3.5 shrink-0"
                             aria-hidden="true"
                           />
-                          <span>{errors.coordonnees}</span>
+                          <span>{errors.email}</span>
                         </p>
                       ) : null}
                     </div>
@@ -437,37 +472,58 @@ export function ContactSection({ id = 'contact' }) {
 
                   <div>
                     <label
-                      htmlFor="contact-objet"
-                      className="mb-1.5 block text-[13.5px] font-semibold text-slate-800"
+                      htmlFor="contact-sujet"
+                      className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                     >
-                      Objet de votre demande
+                      <Tag className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+                      <span>Sujet</span>
                     </label>
-                    <select
-                      id="contact-objet"
-                      name="objet"
-                      value={values.objet}
+                    <input
+                      id="contact-sujet"
+                      name="sujet"
+                      type="text"
+                      maxLength={160}
+                      value={values.sujet}
                       onChange={(event) =>
-                        handleChange('objet', event.target.value)
+                        handleChange('sujet', event.target.value)
                       }
-                      className="h-11 w-full rounded-xl border border-[#C6D8C7] bg-[#FFFDF8] px-3.5 text-[14.5px] text-[#16261B] transition-colors hover:border-[#8DB190] focus:border-[#0D6E23] focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20"
-                    >
-                      {SUBJECT_OPTIONS.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
+                      onBlur={() => handleBlur('sujet')}
+                      placeholder="Ex. : Demande de renseignements, partenariat..."
+                      aria-invalid={Boolean(errors.sujet)}
+                      aria-describedby={
+                        errors.sujet ? 'contact-sujet-error' : undefined
+                      }
+                      className={`${inputBaseClass} ${
+                        errors.sujet
+                          ? 'border-red-500 focus:border-red-600'
+                          : 'border-[#C6D8C7] hover:border-[#8DB190] focus:border-[#0D6E23]'
+                      }`}
+                    />
+                    {errors.sujet ? (
+                      <p
+                        id="contact-sujet-error"
+                        role="alert"
+                        className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                      >
+                        <AlertCircle
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{errors.sujet}</span>
+                      </p>
+                    ) : null}
                   </div>
 
                   <div>
                     <div className="mb-1.5 flex items-baseline justify-between gap-2">
                       <label
                         htmlFor="contact-message"
-                        className="text-[13.5px] font-semibold text-slate-800"
+                        className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                       >
-                        Message
+                        <MessageSquare className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+                        <span>Message</span>
                       </label>
-                      <span className="text-[12px] tabular-nums text-slate-500">
+                      <span className="text-[12px] tabular-nums text-[#536659]">
                         {values.message.length} / {MAX_MESSAGE_LENGTH}
                       </span>
                     </div>
@@ -481,12 +537,12 @@ export function ContactSection({ id = 'contact' }) {
                         handleChange('message', event.target.value)
                       }
                       onBlur={() => handleBlur('message')}
-                      placeholder="Expliquez brièvement votre besoin, votre région ou votre proposition..."
+                      placeholder="Écrivez votre message ici..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={
                         errors.message ? 'contact-message-error' : undefined
                       }
-                      className={`w-full resize-y rounded-xl border bg-[#FFFDF8] px-3.5 py-3 text-[14.5px] leading-relaxed text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
+                      className={`w-full resize-y rounded-xl border bg-[#FFFDF8] px-4 py-3 text-[14.5px] leading-relaxed text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
                         errors.message
                           ? 'border-red-500 focus:border-red-600'
                           : 'border-[#C6D8C7] hover:border-[#8DB190] focus:border-[#0D6E23]'
@@ -496,7 +552,7 @@ export function ContactSection({ id = 'contact' }) {
                       <p
                         id="contact-message-error"
                         role="alert"
-                        className="mt-1 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                        className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
                       >
                         <AlertCircle
                           className="h-3.5 w-3.5 shrink-0"
@@ -507,16 +563,14 @@ export function ContactSection({ id = 'contact' }) {
                     ) : null}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <p className="text-[12.5px] text-slate-500">
-                      Aucune donnée n&apos;est transmise sans votre action.
-                    </p>
+                  <div className="flex flex-wrap items-center justify-end gap-4 pb-2 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0D6E23] px-6 text-[15px] font-semibold text-[#FBF9F2] transition-all duration-150 hover:bg-[#0B4D22] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2] whitespace-nowrap"
+                      className="inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-7 text-[15px] font-bold text-[#F7F8F1] shadow-[0_12px_24px_-10px_rgba(6,75,46,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFCF7] whitespace-nowrap"
                     >
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Préparer le message</span>
+                      <Send className="h-4 w-4 text-[#8CE63C]" aria-hidden="true" />
+                      <span>Envoyer le message</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </form>

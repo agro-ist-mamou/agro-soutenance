@@ -267,6 +267,12 @@ export function ProfileCreatePage() {
               Gérer mes profils existants
             </Link>
             <Link
+              to="/"
+              className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-6 text-sm font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7]"
+            >
+              Aller à l&apos;accueil
+            </Link>
+            <Link
               to="/compte"
               className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-6 text-sm font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7]"
             >
@@ -342,7 +348,7 @@ export function ProfileCreatePage() {
             </Link>
 
             <Link
-              to="/compte"
+              to="/"
               className="order-3 flex flex-1 flex-col items-center justify-center rounded-full bg-[#CFE9CA] px-5 py-2.5 text-center transition-colors hover:bg-[#C0E2B9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-2 lg:mx-2 lg:max-w-[540px]"
             >
               <span className="inline-flex items-center gap-2 text-[15px] font-extrabold text-[#064B1F] sm:text-[16px]">
@@ -387,9 +393,9 @@ export function ProfileCreatePage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[290px_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr]">
             <aside className="self-start overflow-hidden rounded-2xl border border-[#DCE8DF] bg-white shadow-[0_8px_24px_-14px_rgba(4,61,22,0.2)]">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#DDECE0]">
+              <div className="aspect-[16/11] w-full overflow-hidden bg-[#DDECE0]">
                 <img
                   src={getProfileImage(selectedType)}
                   alt={selectedMeta?.label ?? ''}
@@ -492,7 +498,7 @@ export function ProfileCreatePage() {
                 src={getProfileImage(createdProfile.type)}
                 alt={createdMeta?.label ?? createdProfile.type}
                 referrerPolicy="no-referrer"
-                className="h-20 w-24 shrink-0 rounded-xl bg-[#DDECE0] object-cover object-top"
+                className="h-28 w-36 shrink-0 rounded-xl bg-[#DDECE0] object-cover object-[50%_20%] sm:h-32 sm:w-44"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-base font-extrabold text-[#064B1F]">

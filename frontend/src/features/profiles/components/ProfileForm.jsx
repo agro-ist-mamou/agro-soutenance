@@ -5,12 +5,12 @@ import { getProfileTypeMeta } from '../constants/profileTypes.js';
 import { buildProfileFormValues } from '../utils/profileDiff.js';
 
 const INPUT_BASE =
-  'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0D2E1B] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#008A2A]/20';
+  'w-full rounded-xl border bg-[#FCFBF6] px-3.5 py-2.5 text-sm text-[#064B2E] placeholder:text-[#7A897E] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#138A4B]/20';
 
 function inputBorderClass(hasError) {
   return hasError
     ? 'border-red-500 focus:border-red-600'
-    : 'border-[#CFD8D2] hover:border-[#9AB9A4] focus:border-[#008A2A]';
+    : 'border-[#C9DAC8] hover:border-[#8BB689] focus:border-[#138A4B]';
 }
 
 export function ProfileForm({
@@ -25,6 +25,7 @@ export function ProfileForm({
   backLabel = 'Étape précédente',
   onBack = null,
   onSwitchType = null,
+  embedded = false,
   onSubmit,
 }) {
   const meta = getProfileTypeMeta(type);
@@ -74,7 +75,11 @@ export function ProfileForm({
     <form
       onSubmit={handleFormSubmit}
       noValidate
-      className="rounded-2xl border border-[#DCE8DF] bg-white p-5 shadow-[0_8px_28px_-14px_rgba(11,77,38,0.2)] sm:p-7"
+      className={
+        embedded
+          ? ''
+          : 'rounded-2xl border border-[#DCE8DA] bg-white/85 p-5 shadow-xs sm:p-6'
+      }
     >
       {showGlobalError ? (
         <div
@@ -267,8 +272,8 @@ export function ProfileForm({
           </p>
         </section>
       ) : (
-        <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-emerald-200/80 bg-[#EFF7F1] px-4 py-3 text-xs text-[#0B4D26]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-[#BFE4C3] bg-[#E8F6E6] px-4 py-3 text-xs font-medium text-[#064B2E]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#138A4B]" aria-hidden="true" />
           <span>
             Aucune organisation n&apos;est requise pour le profil{' '}
             <strong>{meta.label}</strong>.
@@ -375,13 +380,13 @@ export function ProfileForm({
       </section>
 
       {/* Actions */}
-      <div className="mt-7 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[#DCE8DA] pt-5 sm:flex-row sm:items-center sm:justify-between">
         {onBack ? (
           <button
             type="button"
             disabled={isSubmitting}
             onClick={onBack}
-            className="inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#DCE8DF] bg-white px-5 text-sm font-semibold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
+            className="inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#C6D8C7] bg-white px-5 text-sm font-semibold text-[#064B2E] transition-colors hover:bg-[#EFF7F1] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>{backLabel}</span>
@@ -393,7 +398,7 @@ export function ProfileForm({
         <button
           type="submit"
           disabled={isSubmitting || submitDisabled}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0B4D26] px-6 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#093E1E] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-6 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(6,75,46,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>

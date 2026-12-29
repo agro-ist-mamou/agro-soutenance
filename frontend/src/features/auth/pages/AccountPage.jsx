@@ -1,11 +1,53 @@
-import { AlertCircle, Check, ChevronRight, LogOut, Plus } from 'lucide-react';
+import {
+  AlertCircle,
+  Briefcase,
+  CalendarDays,
+  Check,
+  ChevronRight,
+  Compass,
+  EyeOff,
+  Globe,
+  Hash,
+  LogOut,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  ShieldCheck,
+  SlidersHorizontal,
+  UserCheck,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import fieldReferenceBg from '@/assets/images/field-reference-bg.jpg';
 import { Footer } from '@/components/navigation/Footer.jsx';
 import { UnifiedNavbar } from '@/components/navigation/UnifiedNavbar.jsx';
 import { getProfileImage, getProfileTypeMeta } from '@/features/profiles';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { useAuth } from '../hooks/useAuth.js';
+
+function getInitials(prenom, nom) {
+  const first = typeof prenom === 'string' && prenom.trim() ? prenom.trim()[0] : '';
+  const last = typeof nom === 'string' && nom.trim() ? nom.trim()[0] : '';
+  return `${first}${last}`.toUpperCase() || 'A';
+}
+
+function getProfileObjectPosition(type) {
+  switch (type) {
+    case 'AGRICULTEUR':
+      return 'object-[50%_18%]';
+    case 'COOPERATIVE':
+      return 'object-[50%_28%]';
+    case 'FOURNISSEUR':
+      return 'object-[50%_22%]';
+    case 'PROPRIETAIRE':
+      return 'object-[50%_20%]';
+    case 'ONG':
+      return 'object-[50%_20%]';
+    default:
+      return 'object-center';
+  }
+}
 
 export function AccountPage() {
   const {
@@ -46,219 +88,379 @@ export function AccountPage() {
   }
 
   const hasCoordinates = user.latitude !== null && user.longitude !== null;
+  const initials = getInitials(user.prenom, user.nom);
+
+  const accountItems = [
+    {
+      id: 'email',
+      label: 'Adresse e-mail',
+      value: user.email ?? 'Non renseignée',
+      isEmpty: !user.email,
+      icon: Mail,
+    },
+    {
+      id: 'telephone',
+      label: 'Téléphone',
+      value: user.telephone ?? 'Non renseigné',
+      isEmpty: !user.telephone,
+      tabular: true,
+      icon: Phone,
+    },
+    {
+      id: 'localisation',
+      label: 'Localisation',
+      value: user.localisation || 'Non renseignée',
+      isEmpty: !user.localisation,
+      icon: MapPin,
+    },
+    {
+      id: 'role',
+      label: 'Rôle du compte',
+      value: user.role,
+      isEmpty: false,
+      icon: ShieldCheck,
+    },
+    {
+      id: 'langue',
+      label: "Langue de l'interface",
+      value: `${language === 'fr' ? 'Français (fr)' : language}${
+        user.codeLangue && user.codeLangue !== 'fr'
+          ? ` — secours appliqué pour « ${user.codeLangue} »`
+          : ''
+      }`,
+      isEmpty: false,
+      icon: Globe,
+    },
+    {
+      id: 'gps',
+      label: 'Coordonnées GPS',
+      value: hasCoordinates
+        ? `${user.latitude}, ${user.longitude}`
+        : 'Non renseignées',
+      isEmpty: !hasCoordinates,
+      tabular: true,
+      icon: Compass,
+    },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F3EFE2] pb-[calc(76px+env(safe-area-inset-bottom))] text-[#16261B] xl:pb-0">
       <UnifiedNavbar />
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-4 pb-10 pt-[100px] sm:px-6 sm:pt-[112px] lg:px-8 space-y-6">
-        <div className="flex items-center justify-end">
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            disabled={isLoggingOut}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-60 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agro-700"
-          >
-            <LogOut className="h-4 w-4 text-slate-600" aria-hidden="true" />
-            <span>{isLoggingOut ? 'Déconnexion...' : 'Déconnexion'}</span>
-          </button>
-        </div>
-        {logoutError ? (
+      <div className="relative flex-1 overflow-x-clip pt-[88px] sm:pt-[96px]">
+        {/* Paysage agricole lumineux en fond supérieur, fondu dans le beige naturel */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] sm:h-[460px]"
+        >
+          <img
+            src={fieldReferenceBg}
+            alt=""
+            className="h-full w-full object-cover object-center"
+          />
           <div
-            role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-          >
-            <AlertCircle
-              className="h-4 w-4 mt-0.5 shrink-0"
-              aria-hidden="true"
-            />
-            <span>{logoutError}</span>
-          </div>
-        ) : null}
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(2,61,37,0.70) 0%, rgba(6,75,46,0.48) 42%, rgba(243,239,226,0.86) 84%, rgba(243,239,226,1) 100%)',
+            }}
+          />
+        </div>
 
-        <section className="rounded-[20px] border border-[#D8D1BD] bg-[#FBF9F2] p-6 shadow-[0_10px_28px_-18px_rgba(7,59,26,0.2)] sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-6 border-b border-[#DDD6C2]">
-            <div>
-              <p className="text-xs font-semibold text-[#0D6E23] mb-1">
-                Compte actif
-              </p>
-              <h1 className="text-2xl font-extrabold text-[#0B4D22] tracking-tight">
-                {user.prenom} {user.nom}
-              </h1>
-              <p className="mt-1 text-sm text-slate-600">
-                Identifiant utilisateur{' '}
-                <span className="tabular-nums font-medium text-slate-800">
-                  #{user.id}
-                </span>
-              </p>
-            </div>
-            <p className="text-sm text-slate-600">
-              Inscrit le{' '}
-              <span className="tabular-nums font-medium text-slate-800">
-                {user.dateInscription}
-              </span>
-            </p>
+        <main className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
+          {/* Barre d'actions discrète en haut */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F7F8F1]/92 px-4 py-1.5 text-xs font-bold text-[#064B2E] shadow-sm backdrop-blur-sm">
+              <UserCheck className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+              <span>Informations du compte</span>
+            </span>
+
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={isLoggingOut}
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-white/55 bg-[#F7F8F1]/95 px-4 text-xs font-bold text-[#064B2E] shadow-sm backdrop-blur-sm transition-colors hover:bg-white hover:text-[#023D25] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A]"
+            >
+              <LogOut className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+              <span>{isLoggingOut ? 'Déconnexion...' : 'Déconnexion'}</span>
+            </button>
           </div>
 
-          <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 text-sm">
-            <div>
-              <dt className="text-slate-500">Adresse e-mail</dt>
-              <dd className="mt-1 font-medium text-slate-900">
-                {user.email ?? 'Non renseignée'}
-              </dd>
+          {logoutError ? (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm"
+            >
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{logoutError}</span>
             </div>
+          ) : null}
 
-            <div>
-              <dt className="text-slate-500">Téléphone</dt>
-              <dd className="mt-1 font-medium text-slate-900 tabular-nums">
-                {user.telephone ?? 'Non renseigné'}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-slate-500">Localisation</dt>
-              <dd className="mt-1 font-medium text-slate-900">
-                {user.localisation}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-slate-500">Rôle du compte</dt>
-              <dd className="mt-1 font-medium text-slate-900">{user.role}</dd>
-            </div>
-
-            <div>
-              <dt className="text-slate-500">Langue de l&apos;interface</dt>
-              <dd className="mt-1 font-medium text-slate-900">
-                {language === 'fr' ? 'Français (fr)' : language}
-                {user.codeLangue && user.codeLangue !== 'fr'
-                  ? ` — secours appliqué pour « ${user.codeLangue} »`
-                  : ''}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-slate-500">Coordonnées GPS</dt>
-              <dd className="mt-1 font-medium text-slate-900 tabular-nums">
-                {hasCoordinates
-                  ? `${user.latitude}, ${user.longitude}`
-                  : 'Non renseignées'}
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <section className="rounded-[20px] border border-[#D8D1BD] bg-[#FBF9F2] p-6 shadow-[0_10px_28px_-18px_rgba(7,59,26,0.2)] sm:p-8 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-            <div>
-              <h2 className="text-base font-bold text-[#0B4D26]">
-                Mes profils métier
-              </h2>
-              <p className="mt-1 text-sm text-slate-600 max-w-2xl leading-relaxed">
-                {isSimpleUser
-                  ? 'Vous naviguez actuellement en tant qu’utilisateur simple. L’ajout d’un profil métier est facultatif et vous conservez l’accès à votre compte et aux contenus accessibles.'
-                  : hasMultipleProfiles
-                    ? activeProfileId
-                      ? 'Vous possédez plusieurs profils actifs. Vous pouvez changer de profil de travail à tout moment sans créer de nouvelle fiche.'
-                      : 'Vous possédez plusieurs profils actifs. Vous pouvez en choisir un dès maintenant ou continuer à consulter votre compte général.'
-                    : 'Votre unique profil actif est sélectionné automatiquement comme profil de travail.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap shrink-0 gap-2">
-              {activeProfileId !== null ? (
-                <button
-                  type="button"
-                  onClick={clearWorkingProfile}
-                  className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border border-[#C6D8C7] bg-[#FBF9F2] px-4 text-xs font-semibold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23]"
+          {/* Carte principale : Informations personnelles */}
+          <section className="relative overflow-hidden rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 shadow-[0_20px_50px_-24px_rgba(2,61,37,0.28)] backdrop-blur-xs">
+            {/* En-tête identité du compte */}
+            <div className="relative flex flex-col gap-5 border-b border-[#DCE8DA] bg-gradient-to-r from-[#EBF5E8] via-[#F4F8F0] to-[#F7F8F1] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7">
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div
+                  aria-hidden="true"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-xl font-extrabold text-[#F7F8F1] shadow-[0_10px_24px_-10px_rgba(6,75,46,0.65)] ring-4 ring-white sm:h-[72px] sm:w-[72px] sm:text-2xl"
                 >
-                  Naviguer sans profil actif
-                </button>
-              ) : null}
-              {profiles.length > 0 ? (
-                <Link
-                  to="/profils/selection"
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-[#0B4D26] bg-white px-4 text-xs font-bold text-[#0B4D26] transition-colors hover:bg-[#EFF7F1]"
-                >
-                  {hasMultipleProfiles ? 'Changer de profil' : 'Gérer le profil actif'}
-                </Link>
-              ) : null}
-              {availableProfileTypes.length > 0 ? (
-                <Link
-                  to="/profils/ajouter"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#0B4D26] px-4 text-xs font-bold text-white transition-colors hover:bg-[#093E1E]"
-                >
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {isSimpleUser
-                      ? 'Choisir un profil métier'
-                      : 'Ajouter un profil'}
+                  {initials}
+                </div>
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#1FA22E] to-[#47C13C] px-2.5 py-0.5 text-[11.5px] font-bold text-white shadow-xs">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                      <span>Compte actif</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#C6D8C7] bg-white/90 px-2.5 py-0.5 text-[11.5px] font-semibold tabular-nums text-[#064B2E]">
+                      <Hash className="h-3 w-3 text-[#138A4B]" aria-hidden="true" />
+                      <span>ID #{user.id}</span>
+                    </span>
+                  </div>
+
+                  <h1 className="mt-1.5 truncate text-[clamp(1.45rem,2.6vw,2rem)] font-extrabold tracking-tight text-[#064B2E]">
+                    {user.prenom} {user.nom}
+                  </h1>
+                  <p className="mt-0.5 text-xs font-medium text-[#45534B] sm:text-sm">
+                    Identifiant utilisateur{' '}
+                    <span className="font-bold tabular-nums text-[#064B2E]">
+                      #{user.id}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex self-start items-center gap-2.5 rounded-2xl border border-[#C6D8C7] bg-white/90 px-4 py-2.5 text-xs shadow-xs sm:self-center">
+                <CalendarDays
+                  className="h-4 w-4 shrink-0 text-[#138A4B]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="block font-medium text-[#45534B]">
+                    Date d&apos;inscription
                   </span>
-                </Link>
-              ) : null}
+                  <span className="block font-bold tabular-nums text-[#064B2E]">
+                    {user.dateInscription}
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          {profiles.length > 0 ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {profiles.map((profile) => {
-                const meta = getProfileTypeMeta(profile.type);
-                const isActive = profile.id === activeProfileId;
-                return (
-                  <article
-                    key={profile.id}
-                    className={`flex items-center gap-3.5 rounded-xl border p-3.5 transition-colors ${
-                      isActive
-                        ? 'border-[#0B4D26] bg-[#F3FAF5]'
-                        : 'border-slate-200 bg-white'
-                    }`}
+            {/* Grille structurée des coordonnées du compte */}
+            <div className="px-6 py-6 sm:px-8 sm:py-7">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {accountItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_16px_-8px_rgba(6,75,46,0.5)]">
+                        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <dt className="text-xs font-semibold text-[#45534B]">
+                          {item.label}
+                        </dt>
+                        <dd
+                          className={`mt-1 break-words text-[14.5px] leading-snug ${
+                            item.isEmpty
+                              ? 'font-medium italic text-[#6B7A6F]'
+                              : 'font-bold text-[#064B2E]'
+                          } ${item.tabular ? 'tabular-nums' : ''}`}
+                        >
+                          {item.value}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+
+            {/* Accent organique discret en bas de carte */}
+            <svg
+              viewBox="0 0 1440 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none block h-3 w-full"
+            >
+              <path d="M0 12 C280 26 560 0 920 12 C1180 20 1320 6 1440 10 L1440 24 L0 24 Z" fill="#138A4B" fillOpacity="0.16" />
+              <path d="M980 24 C1160 8 1310 6 1440 14 L1440 24 Z" fill="#E6C84A" fillOpacity="0.45" />
+            </svg>
+          </section>
+
+          {/* Section Mes profils métier */}
+          <section className="relative overflow-hidden rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 p-6 shadow-[0_20px_50px_-24px_rgba(2,61,37,0.28)] backdrop-blur-xs sm:p-8">
+            <div className="flex flex-col gap-5 border-b border-[#DCE8DA] pb-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#DCF2D4] px-3.5 py-1 text-xs font-bold text-[#064B2E]">
+                  <Briefcase className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
+                  <span>Mes profils métier</span>
+                </span>
+                <h2 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#064B2E]">
+                  Gérer vos espaces d&apos;activité
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#45534B]">
+                  {isSimpleUser
+                    ? 'Vous naviguez actuellement en tant qu’utilisateur simple. L’ajout d’un profil métier est facultatif et vous conservez l’accès à votre compte et aux contenus accessibles.'
+                    : hasMultipleProfiles
+                      ? activeProfileId
+                        ? 'Vous possédez plusieurs profils actifs. Vous pouvez changer de profil de travail à tout moment sans créer de nouvelle fiche.'
+                        : 'Vous possédez plusieurs profils actifs. Vous pouvez en choisir un dès maintenant ou continuer à consulter votre compte général.'
+                      : 'Votre unique profil actif est sélectionné automatiquement comme profil de travail.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap shrink-0 items-center gap-2.5">
+                {activeProfileId !== null ? (
+                  <button
+                    type="button"
+                    onClick={clearWorkingProfile}
+                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#C6D8C7] bg-white px-4 text-xs font-semibold text-[#064B2E] transition-colors hover:border-[#138A4B]/50 hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
                   >
-                    <img
-                      src={getProfileImage(profile.type)}
-                      alt={meta?.label ?? profile.type}
-                      className="h-14 w-16 shrink-0 rounded-lg bg-[#F0F7F2] object-cover"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-bold text-[#0B4D26]">
-                          {meta?.label ?? profile.type}
-                        </h3>
+                    <EyeOff className="h-3.5 w-3.5 text-[#45534B]" aria-hidden="true" />
+                    <span>Naviguer sans profil actif</span>
+                  </button>
+                ) : null}
+
+                {profiles.length > 0 ? (
+                  <Link
+                    to="/profils/selection"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#064B2E]/30 bg-[#E7F4E4] px-4 text-xs font-bold text-[#064B2E] transition-colors hover:bg-[#D4EED0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                  >
+                    <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {hasMultipleProfiles
+                        ? 'Changer de profil'
+                        : 'Gérer le profil actif'}
+                    </span>
+                  </Link>
+                ) : null}
+
+                {availableProfileTypes.length > 0 ? (
+                  <Link
+                    to="/profils/ajouter"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-5 text-xs font-bold text-white shadow-[0_10px_22px_-10px_rgba(6,75,46,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]"
+                  >
+                    <Plus className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
+                    <span>
+                      {isSimpleUser
+                        ? 'Choisir un profil métier'
+                        : 'Ajouter un profil'}
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+
+            {profiles.length > 0 ? (
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {profiles.map((profile) => {
+                  const meta = getProfileTypeMeta(profile.type);
+                  const isActive = profile.id === activeProfileId;
+                  return (
+                    <article
+                      key={profile.id}
+                      className={`group flex flex-col gap-4 rounded-[22px] border p-4 transition-all duration-200 sm:flex-row sm:items-center ${
+                        isActive
+                          ? 'border-2 border-[#138A4B] bg-gradient-to-br from-[#EDF8EA] to-[#F7F8F1] shadow-[0_14px_30px_-18px_rgba(19,138,75,0.45)]'
+                          : 'border-[#D4E4D1] bg-[#FCFBF6] hover:border-[#8BC982] hover:shadow-[0_12px_26px_-18px_rgba(2,61,37,0.28)]'
+                      }`}
+                    >
+                      <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl bg-[#E4EFE5] ring-2 ring-white sm:h-[132px] sm:w-[164px]">
+                        <img
+                          src={getProfileImage(profile.type)}
+                          alt={meta?.label ?? profile.type}
+                          className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${getProfileObjectPosition(
+                            profile.type,
+                          )}`}
+                        />
                         {isActive ? (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#0B4D26]">
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                            Actif
+                          <span
+                            aria-hidden="true"
+                            className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#1FA22E] text-white shadow-sm ring-2 ring-white"
+                          >
+                            <Check className="h-3.5 w-3.5" strokeWidth={3} />
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
-                        {profile.nomOrganisation ?? 'Sans organisation'}
-                      </p>
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
-                        {!isActive && hasMultipleProfiles ? (
-                          <button
-                            type="button"
-                            onClick={() => selectActiveProfile(profile.id)}
-                            className="cursor-pointer font-bold text-[#0B4D26] underline underline-offset-2 hover:text-[#008A2A]"
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-[16px] font-extrabold text-[#064B2E]">
+                            {meta?.label ?? profile.type}
+                          </h3>
+                          {isActive ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                              <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                              Actif
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center rounded-full bg-[#E6EDE5] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#45534B]">
+                              Inactif
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-1 truncate text-xs font-medium text-[#45534B]">
+                          {profile.nomOrganisation ?? 'Sans organisation'}
+                        </p>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2.5 text-xs">
+                          {!isActive && hasMultipleProfiles ? (
+                            <button
+                              type="button"
+                              onClick={() => selectActiveProfile(profile.id)}
+                              className="inline-flex h-8 cursor-pointer items-center rounded-full bg-[#E7F4E4] px-3.5 font-bold text-[#064B2E] transition-colors hover:bg-[#138A4B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                            >
+                              Utiliser
+                            </button>
+                          ) : null}
+
+                          <Link
+                            to={`/profils/${profile.id}`}
+                            className="inline-flex h-8 items-center gap-1 rounded-full border border-[#C6D8C7] bg-white px-3.5 font-semibold text-[#064B2E] transition-colors hover:border-[#138A4B] hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
                           >
-                            Utiliser
-                          </button>
-                        ) : null}
-                        <Link
-                          to={`/profils/${profile.id}`}
-                          className="inline-flex items-center gap-0.5 font-semibold text-slate-700 hover:text-[#0B4D26]"
-                        >
-                          <span>Consulter / modifier</span>
-                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
+                            <span>Consulter / modifier</span>
+                            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          ) : null}
-        </section>
-      </main>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#B7D0B5] bg-[#EFF6EC]/70 px-6 py-10 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DCF2D4] text-[#064B2E]">
+                  <Briefcase className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <p className="mt-3 text-sm font-bold text-[#064B2E]">
+                  Aucun profil métier associé pour le moment
+                </p>
+                <p className="mt-1 max-w-md text-xs leading-relaxed text-[#45534B]">
+                  Vous pouvez continuer à naviguer librement ou créer un profil
+                  métier (Agriculteur, Coopérative, Fournisseur, Propriétaire ou
+                  ONG) lorsque vous serez prêt.
+                </p>
+              </div>
+            )}
+          </section>
+        </main>
+
+        {/* Transition douce vers la vague supérieure du pied de page (#E4EFE5) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none h-10 w-full bg-gradient-to-b from-[#F3EFE2] to-[#E4EFE5]"
+        />
+      </div>
 
       <Footer />
     </div>

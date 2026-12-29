@@ -107,7 +107,7 @@ export function RegisterPage() {
 
     try {
       await register(payload);
-      await navigate('/compte', { replace: true });
+      await navigate('/profils/ajouter', { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError) {
         const knownFields = new Set([

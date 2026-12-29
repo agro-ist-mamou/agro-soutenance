@@ -39,14 +39,14 @@ export function ProfileSelectionPage() {
     >
       <div className="mx-auto max-w-3xl text-center">
         <div className="mb-3 flex items-center justify-center gap-3">
-          <span className="h-px w-12 bg-[#8BC19B]" aria-hidden="true" />
-          <Sprout className="h-5 w-5 text-[#008A2A]" aria-hidden="true" />
-          <span className="h-px w-12 bg-[#8BC19B]" aria-hidden="true" />
+          <span className="h-px w-12 bg-white/50" aria-hidden="true" />
+          <Sprout className="h-5 w-5 text-[#8CE63C]" aria-hidden="true" />
+          <span className="h-px w-12 bg-white/50" aria-hidden="true" />
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#0B4D26] sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,61,37,0.75)] sm:text-4xl">
           Choisissez votre profil de travail
         </h1>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm font-medium text-[#EFF7EE] drop-shadow-[0_1px_8px_rgba(2,61,37,0.75)] sm:text-base">
           Sélectionnez l&apos;un de vos profils actifs sans créer de nouvelle
           fiche, ou accédez directement à votre compte général.
         </p>
@@ -86,28 +86,30 @@ export function ProfileSelectionPage() {
             return (
               <article
                 key={profile.id}
-                className={`flex gap-4 rounded-2xl border bg-white p-4 shadow-[0_8px_24px_-14px_rgba(11,77,38,0.22)] transition-all ${
+                className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_10px_28px_-14px_rgba(11,77,38,0.24)] transition-all ${
                   isActive
                     ? 'border-[#0B4D26] ring-2 ring-[#0B4D26]/20'
                     : 'border-[#DCE8DF] hover:border-[#8BC19B]'
                 }`}
               >
-                <img
-                  src={getProfileImage(profile.type)}
-                  alt={meta?.label ?? profile.type}
-                  className="h-24 w-24 shrink-0 rounded-xl bg-[#F0F7F2] object-cover"
-                />
-                <div className="flex min-w-0 flex-1 flex-col">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F7F2]">
+                  <img
+                    src={getProfileImage(profile.type)}
+                    alt={meta?.label ?? profile.type}
+                    className="h-full w-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-105"
+                  />
+                  {isActive ? (
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                      Actif
+                    </span>
+                  ) : null}
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="text-base font-extrabold text-[#0B4D26]">
                       {meta?.label ?? profile.type}
                     </h2>
-                    {isActive ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-[#0B4D26]">
-                        <Check className="h-3 w-3" aria-hidden="true" />
-                        Actif
-                      </span>
-                    ) : null}
                   </div>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-600">
                     {meta?.description}
