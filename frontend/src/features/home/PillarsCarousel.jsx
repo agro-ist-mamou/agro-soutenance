@@ -16,9 +16,9 @@ function PillarCard({ pillar }) {
   const Icon = pillar.icon;
 
   return (
-    <article className="relative flex w-[258px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7] shadow-[0_12px_26px_-16px_rgba(2,61,37,0.24)] select-none sm:w-[274px] lg:w-[292px]">
+    <article className="relative flex w-64.5 shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7] shadow-[0_12px_26px_-16px_rgba(2,61,37,0.24)] select-none sm:w-68.5 lg:w-73">
       {/* Photographie agricole réelle en haute résolution */}
-      <div className="relative h-[164px] w-full shrink-0 overflow-hidden bg-gradient-to-br from-[#064B2E] via-[#138A4B] to-[#65A30D] sm:h-[172px]">
+      <div className="relative h-41 w-full shrink-0 overflow-hidden bg-linear-to-br from-[#064B2E] via-[#138A4B] to-[#65A30D] sm:h-43">
         {pillar.image && !imageError ? (
           <img
             src={pillar.image}
@@ -52,7 +52,7 @@ function PillarCard({ pillar }) {
       <div className="relative z-10 -mt-9 flex justify-center">
         <span
           aria-hidden="true"
-          className="flex h-[56px] w-[56px] items-center justify-center rounded-full border-4 border-[#FCFCF7] bg-[#064B2E] text-white shadow-[0_8px_18px_-6px_rgba(2,61,37,0.5)] ring-1 ring-[#D4E4D1]"
+          className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#FCFCF7] bg-[#064B2E] text-white shadow-[0_8px_18px_-6px_rgba(2,61,37,0.5)] ring-1 ring-[#D4E4D1]"
         >
           <Icon className="h-6 w-6" strokeWidth={2.1} />
         </span>
@@ -73,7 +73,7 @@ function PillarCard({ pillar }) {
         viewBox="0 0 280 42"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[32px] w-full"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 w-full"
       >
         <path
           d="M0 24 C70 4 140 34 210 18 C242 10 264 12 280 18 L280 42 L0 42 Z"

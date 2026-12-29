@@ -231,7 +231,7 @@ export function ProfileDetailPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/compte"
-              className="inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-5 text-sm font-bold text-white hover:from-[#023D25] hover:to-[#0F7640]"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-5 text-sm font-bold text-white hover:from-[#023D25] hover:to-[#0F7640]"
             >
               Retour à mon compte
             </Link>
@@ -295,7 +295,7 @@ export function ProfileDetailPage() {
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#1FA22E] to-[#47C13C] px-3 py-1 text-[11.5px] font-bold text-white shadow-xs">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-3 py-1 text-[11.5px] font-bold text-white shadow-xs">
                         <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                         <span>Statut : {profile.statut}</span>
                       </span>
@@ -337,15 +337,15 @@ export function ProfileDetailPage() {
 
                   <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
-                        <Building2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
+                        <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <dt className="text-xs font-semibold text-[#45534B]">
                           Organisation
                         </dt>
                         <dd
-                          className={`mt-1 break-words text-[15px] leading-snug ${
+                          className={`mt-1 wrap-break-word text-[15px] leading-snug ${
                             profile.organisation
                               ? 'font-bold text-[#064B2E]'
                               : 'font-medium text-[#45534B]'
@@ -359,8 +359,8 @@ export function ProfileDetailPage() {
                     </div>
 
                     <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
-                        <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
+                        <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <dt className="text-xs font-semibold text-[#45534B]">
@@ -375,22 +375,22 @@ export function ProfileDetailPage() {
                     {profile.organisation ? (
                       <>
                         <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
-                            <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
+                            <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0 flex-1">
                             <dt className="text-xs font-semibold text-[#45534B]">
                               Localisation de l&apos;organisation
                             </dt>
-                            <dd className="mt-1 break-words text-[15px] font-bold text-[#064B2E]">
+                            <dd className="mt-1 wrap-break-word text-[15px] font-bold text-[#064B2E]">
                               {profile.organisation.localisation}
                             </dd>
                           </div>
                         </div>
 
                         <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
-                            <Compass className="h-[18px] w-[18px]" aria-hidden="true" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
+                            <Compass className="h-4.5 w-4.5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0 flex-1">
                             <dt className="text-xs font-semibold text-[#45534B]">
@@ -426,15 +426,15 @@ export function ProfileDetailPage() {
                             field.kind === 'textarea' ? 'sm:col-span-2' : ''
                           }`}
                         >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
-                            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(6,75,46,0.5)]">
+                            <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0 flex-1">
                             <dt className="text-xs font-semibold text-[#45534B]">
                               {field.label}
                             </dt>
                             <dd
-                              className={`mt-1 break-words text-[15px] leading-snug ${
+                              className={`mt-1 wrap-break-word text-[15px] leading-snug ${
                                 hasValue
                                   ? 'font-bold text-[#064B2E]'
                                   : 'font-medium italic text-[#6B7A6F]'
@@ -497,7 +497,7 @@ export function ProfileDetailPage() {
                     <button
                       type="button"
                       onClick={startEditing}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-6 text-xs font-bold text-white shadow-[0_12px_24px_-10px_rgba(6,75,46,0.62)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]"
+                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-6 text-xs font-bold text-white shadow-[0_12px_24px_-10px_rgba(6,75,46,0.62)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]"
                     >
                       <Edit3 className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
                       <span>Modifier ce profil</span>
@@ -522,7 +522,7 @@ export function ProfileDetailPage() {
             <section className="relative overflow-hidden rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 p-6 shadow-[0_22px_54px_-22px_rgba(2,61,37,0.3)] backdrop-blur-xs sm:p-8">
               <div className="flex flex-col gap-4 border-b border-[#DCE8DA] pb-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1FA22E] to-[#47C13C] text-white shadow-[0_10px_22px_-10px_rgba(31,162,46,0.65)]">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#1FA22E] to-[#47C13C] text-white shadow-[0_10px_22px_-10px_rgba(31,162,46,0.65)]">
                     <Edit3 className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -540,7 +540,7 @@ export function ProfileDetailPage() {
                 <img
                   src={getProfileImage(profile.type)}
                   alt={meta.label}
-                  className={`h-20 w-28 shrink-0 rounded-2xl bg-[#E4EFE5] object-cover ring-2 ring-[#75C943]/60 sm:h-24 sm:w-32 ${getProfileObjectPosition(
+                  className={`h-20 w-28 shrink-0 rounded-2xl bg-agro-sage object-cover ring-2 ring-[#75C943]/60 sm:h-24 sm:w-32 ${getProfileObjectPosition(
                     profile.type,
                   )}`}
                 />

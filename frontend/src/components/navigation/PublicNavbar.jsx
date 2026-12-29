@@ -44,11 +44,11 @@ const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]';
 const TAB = `relative inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${FOCUS}`;
 const DESKTOP = 'h-10 px-2.5 text-[13.5px] min-[1400px]:px-3 min-[1400px]:text-[14px]';
-const MOBILE = 'w-full min-h-[48px] gap-3 px-4 text-[15px] rounded-xl';
+const MOBILE = 'w-full min-h-12 gap-3 px-4 text-[15px] rounded-xl';
 
 function SolidIcon({
   name,
-  className = 'h-4 w-4 min-[1520px]:h-[18px] min-[1520px]:w-[18px]',
+  className = 'h-4 w-4 min-[1520px]:h-4.5 min-[1520px]:w-4.5',
 }) {
   return (
     <svg
@@ -76,19 +76,19 @@ function ServiceImageList({ id, className, onSelect }) {
           <Link
             to={service.to}
             onClick={() => onSelect(service.to)}
-            className={`flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#E4EFE5] ${FOCUS}`}
+            className={`flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-agro-sage ${FOCUS}`}
           >
             <img
               src={service.image}
               alt=""
               referrerPolicy="no-referrer"
-              className="h-[50px] w-16 shrink-0 rounded-lg bg-emerald-950/10 object-cover ring-1 ring-[#C6D8C7]"
+              className="h-12.5 w-16 shrink-0 rounded-lg bg-emerald-950/10 object-cover ring-1 ring-[#C6D8C7]"
             />
             <span>
               <span className="block text-[14.5px] font-bold text-[#064B2E]">
                 {service.title}
               </span>
-              <span className="mt-0.5 block text-[12.5px] leading-[17px] text-[#45534B]">
+              <span className="mt-0.5 block text-[12.5px] leading-4.25 text-[#45534B]">
                 {service.text}
               </span>
             </span>
@@ -202,7 +202,7 @@ export function PublicNavbar({
     ? 'w-full'
     : 'px-3 pt-2.5 sm:px-5 sm:pt-3';
 
-  const pillClass = `mx-auto flex h-[62px] w-full max-w-[1440px] items-center justify-between gap-2 rounded-full border bg-[#F7F8F1]/96 px-4 backdrop-blur-md transition-all duration-200 sm:h-[66px] sm:px-5 xl:px-6 ${
+  const pillClass = `mx-auto flex h-15.5 w-full max-w-360 items-center justify-between gap-2 rounded-full border bg-[#F7F8F1]/96 px-4 backdrop-blur-md transition-all duration-200 sm:h-16.5 sm:px-5 xl:px-6 ${
     scrolled && !embedded
       ? 'border-[#B4CEB5] shadow-[0_14px_34px_-10px_rgba(2,61,37,0.34)]'
       : 'border-[#CFE0CF] shadow-[0_12px_30px_-10px_rgba(2,61,37,0.26)]'
@@ -227,7 +227,7 @@ export function PublicNavbar({
               : 'border-[#138A4B]/35 bg-[#EEF6EC] hover:bg-[#DCEFE0]'
           }`}
         >
-          <SolidIcon name="user" className="h-[14px] w-[14px]" />
+          <SolidIcon name="user" className="h-3.5 w-3.5" />
           <span>Connexion</span>
         </Link>
         <Link
@@ -240,7 +240,7 @@ export function PublicNavbar({
               : 'bg-[#064B2E]'
           }`}
         >
-          <SolidIcon name="userAdd" className="h-[14px] w-[14px]" />
+          <SolidIcon name="userAdd" className="h-3.5 w-3.5" />
           <span>Créer un compte</span>
         </Link>
       </>
@@ -257,7 +257,7 @@ export function PublicNavbar({
               <img
                 src={logoUrl}
                 alt="AGRO — Accueil"
-                className="h-[44px] w-auto object-contain sm:h-[50px]"
+                className="h-11 w-auto object-contain sm:h-12.5"
               />
             </Link>
           </div>
@@ -273,7 +273,7 @@ export function PublicNavbar({
                       <Link
                         to={item.to}
                         onClick={closeAll}
-                        className={`${TAB} h-11 rounded-full px-3.5 text-[14px] text-[#1E3325] hover:bg-[#E4EFE5] hover:text-[#064B2E]`}
+                        className={`${TAB} h-11 rounded-full px-3.5 text-[14px] text-[#1E3325] hover:bg-agro-sage hover:text-[#064B2E]`}
                       >
                         <LucideNavIcon name={item.icon} />
                         <span>{item.label}</span>
@@ -298,7 +298,7 @@ export function PublicNavbar({
                       className={`${TAB} h-11 rounded-full px-3.5 text-[14px] ${
                         isOpen
                           ? 'bg-[#064B2E] text-[#F7F8F1]'
-                          : 'text-[#1E3325] hover:bg-[#E4EFE5] hover:text-[#064B2E]'
+                          : 'text-[#1E3325] hover:bg-agro-sage hover:text-[#064B2E]'
                       }`}
                     >
                       <LucideNavIcon name={item.icon} />
@@ -313,13 +313,13 @@ export function PublicNavbar({
                     {isOpen ? (
                       <div
                         id={`public-menu-${item.id}`}
-                        className="absolute left-0 top-[54px] z-50 w-[420px] rounded-2xl border border-[#C6D8C7] bg-[#F7F8F1] p-3.5 shadow-[0_18px_40px_-14px_rgba(2,61,37,0.28)]"
+                        className="absolute left-0 top-13.5 z-50 w-105 rounded-2xl border border-[#C6D8C7] bg-[#F7F8F1] p-3.5 shadow-[0_18px_40px_-14px_rgba(2,61,37,0.28)]"
                       >
                         <ul className="space-y-1">
                           {item.items.map((sub) => (
                             <li
                               key={sub.id}
-                              className="flex items-start gap-3 rounded-lg px-2.5 py-2 hover:bg-[#E4EFE5]"
+                              className="flex items-start gap-3 rounded-lg px-2.5 py-2 hover:bg-agro-sage"
                             >
                               <LucideNavIcon
                                 name={sub.icon}
@@ -396,7 +396,7 @@ export function PublicNavbar({
         {mobileOpen ? (
           <nav
             aria-label="Navigation mobile publique"
-            className="mx-auto mt-2 max-h-[calc(100dvh-104px)] max-w-[560px] overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#F7F8F1] p-3 shadow-[0_18px_40px_-12px_rgba(2,61,37,0.3)] xl:hidden"
+            className="mx-auto mt-2 max-h-[calc(100dvh-104px)] max-w-140 overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#F7F8F1] p-3 shadow-[0_18px_40px_-12px_rgba(2,61,37,0.3)] xl:hidden"
           >
             <ul className="space-y-1">
               {PUBLIC_NAV_ITEMS.map((item) => {
@@ -493,7 +493,7 @@ export function PublicNavbar({
             active
               ? 'bg-[#E3F3DE] text-[#064B2E]'
               : mobile
-                ? 'text-[#16261B] hover:bg-[#E4EFE5]'
+                ? 'text-[#16261B] hover:bg-agro-sage'
                 : 'text-[#213328] hover:bg-[#EAF4E7] hover:text-[#064B2E]'
           }`}
         >
@@ -527,7 +527,7 @@ export function PublicNavbar({
                 ? 'bg-[#E3F3DE] text-[#064B2E]'
                 : 'bg-[#064B2E] text-[#F7F8F1]'
               : mobile
-                ? 'text-[#16261B] hover:bg-[#E4EFE5]'
+                ? 'text-[#16261B] hover:bg-agro-sage'
                 : 'text-[#213328] hover:bg-[#EAF4E7] hover:text-[#064B2E]'
           }`}
         >
@@ -567,7 +567,7 @@ export function PublicNavbar({
               <img
                 src={logoUrl}
                 alt="AGRO — Accueil"
-                className="h-[38px] w-auto object-contain sm:h-[42px]"
+                className="h-9.5 w-auto object-contain sm:h-10.5"
               />
             </Link>
             <span
@@ -590,7 +590,7 @@ export function PublicNavbar({
                     <ServiceImageList
                       id="services-desktop"
                       onSelect={handleNavClick}
-                      className="absolute left-0 top-[54px] z-50 max-h-[calc(100dvh-108px)] w-[360px] overflow-y-auto rounded-2xl border border-[#C6D8C7] bg-[#F7F8F1] px-2.5 py-2 shadow-[0_18px_40px_-14px_rgba(2,61,37,0.28)]"
+                      className="absolute left-0 top-13.5 z-50 max-h-[calc(100dvh-108px)] w-90 overflow-y-auto rounded-2xl border border-[#C6D8C7] bg-[#F7F8F1] px-2.5 py-2 shadow-[0_18px_40px_-14px_rgba(2,61,37,0.28)]"
                     />
                   ) : null}
                 </li>
@@ -637,7 +637,7 @@ export function PublicNavbar({
           <nav
             id="menu-mobile"
             aria-label="Navigation mobile"
-            className="mx-auto mt-2.5 max-h-[calc(100dvh-100px)] max-w-[560px] overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#F7F8F1] px-4 py-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_18px_40px_-12px_rgba(2,61,37,0.3)] xl:hidden"
+            className="mx-auto mt-2.5 max-h-[calc(100dvh-100px)] max-w-140 overflow-y-auto rounded-3xl border border-[#C6D8C7] bg-[#F7F8F1] px-4 py-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_18px_40px_-12px_rgba(2,61,37,0.3)] xl:hidden"
           >
             <ul className="space-y-1">
               {NAV_ITEMS.map((item) => (

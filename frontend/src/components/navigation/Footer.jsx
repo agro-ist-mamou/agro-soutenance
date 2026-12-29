@@ -52,7 +52,7 @@ function ColumnBadge({ icon: Icon }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#75C943] to-[#138A4B] text-white shadow-[0_8px_18px_-6px_rgba(117,201,67,0.55)] ring-2 ring-white/15"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-linear-to-br from-[#75C943] to-[#138A4B] text-white shadow-[0_8px_18px_-6px_rgba(117,201,67,0.55)] ring-2 ring-white/15"
     >
       <Icon className="h-5 w-5" strokeWidth={2.2} />
     </span>
@@ -66,7 +66,7 @@ export function Footer({ id }) {
     <footer
       id={id}
       aria-label="Pied de page AGRO"
-      className="relative z-20 overflow-hidden bg-[#023D25] text-[#EFF6EF]"
+      className="relative z-20 overflow-hidden bg-[#023D25] text-agro-50"
     >
       {/* Arrière-plan agricole réel recouvert d'un filtre vert forêt profond */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -103,12 +103,12 @@ export function Footer({ id }) {
       </svg>
 
       {/* Corps principal institutionnel : photo agricultrice guinéenne + 4 colonnes */}
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 pb-14 pt-6 sm:px-8 lg:px-10 lg:pb-16 lg:pt-8">
+      <div className="relative z-10 mx-auto max-w-350 px-5 pb-14 pt-6 sm:px-8 lg:px-10 lg:pb-16 lg:pt-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr] lg:items-center lg:gap-8 xl:grid-cols-[270px_1fr] xl:gap-10">
           {/* Portrait authentique d'une agricultrice guinéenne intégré dans un cadre courbe */}
-          <div className="mx-auto w-full max-w-[260px] lg:mx-0">
+          <div className="mx-auto w-full max-w-65 lg:mx-0">
             <div className="relative overflow-hidden rounded-[26px] border-2 border-[#75C943]/45 bg-[#064B2E] p-1.5 shadow-[0_22px_48px_-16px_rgba(0,0,0,0.45)] lg:rounded-br-[64px] lg:rounded-tl-[64px]">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] lg:aspect-[4/4.4] lg:rounded-br-[58px] lg:rounded-tl-[58px]">
+              <div className="relative aspect-4/3 overflow-hidden rounded-[20px] lg:aspect-[4/4.4] lg:rounded-br-[58px] lg:rounded-tl-[58px]">
                 <img
                   src={WOMAN_FARMER_PHOTO}
                   alt="Agricultrice guinéenne souriante dans une rizière verdoyante"
@@ -118,7 +118,7 @@ export function Footer({ id }) {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#023D25]/65 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#023D25]/65 to-transparent"
                 />
               </div>
             </div>
@@ -144,7 +144,7 @@ export function Footer({ id }) {
               </p>
               <span
                 aria-hidden="true"
-                className="mt-2.5 block h-[3px] w-10 rounded-full bg-[#75C943]"
+                className="mt-2.5 block h-0.75 w-10 rounded-full bg-[#75C943]"
               />
 
               <p className="mt-3.5 max-w-[34ch] text-[14px] leading-[1.68] text-[#D7E8DC]">
@@ -154,7 +154,7 @@ export function Footer({ id }) {
 
               <Link
                 to="/#a-propos"
-                className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#138A4B] to-[#3FB83E] px-6 text-[14px] font-bold text-white shadow-[0_10px_22px_-8px_rgba(63,184,62,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#107640] hover:to-[#329F31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
+                className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-[#138A4B] to-[#3FB83E] px-6 text-[14px] font-bold text-white shadow-[0_10px_22px_-8px_rgba(63,184,62,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#107640] hover:to-[#329F31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
               >
                 <span>En savoir plus</span>
                 <ChevronRight className="h-4 w-4" strokeWidth={2.6} aria-hidden="true" />
@@ -172,7 +172,7 @@ export function Footer({ id }) {
               </h2>
               <span
                 aria-hidden="true"
-                className="mt-2 block h-[3px] w-9 rounded-full bg-[#75C943]"
+                className="mt-2 block h-0.75 w-9 rounded-full bg-[#75C943]"
               />
 
               <ul className="mt-4 space-y-2.5">
@@ -202,7 +202,7 @@ export function Footer({ id }) {
               </h2>
               <span
                 aria-hidden="true"
-                className="mt-2 block h-[3px] w-9 rounded-full bg-[#75C943]"
+                className="mt-2 block h-0.75 w-9 rounded-full bg-[#75C943]"
               />
 
               <ul className="mt-4 space-y-3.5 text-[14.5px] font-medium text-[#E0EFE4]">
@@ -248,7 +248,7 @@ export function Footer({ id }) {
               </h2>
               <span
                 aria-hidden="true"
-                className="mt-2 block h-[3px] w-9 rounded-full bg-[#75C943]"
+                className="mt-2 block h-0.75 w-9 rounded-full bg-[#75C943]"
               />
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -259,12 +259,12 @@ export function Footer({ id }) {
                     aria-label={`${network.label} (bientôt disponible)`}
                     title={`${network.label} — bientôt disponible`}
                     aria-disabled="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#3FB83E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(117,201,67,0.65)] ring-1 ring-white/20 transition-transform duration-150 hover:-translate-y-0.5 hover:from-[#54CC4F] hover:to-[#138A4B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-[#3FB83E] to-[#138A4B] text-white shadow-[0_6px_14px_-6px_rgba(117,201,67,0.65)] ring-1 ring-white/20 transition-transform duration-150 hover:-translate-y-0.5 hover:from-[#54CC4F] hover:to-[#138A4B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A]"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="h-[17px] w-[17px]"
+                      className="h-4.25 w-4.25"
                       aria-hidden="true"
                     >
                       <path d={network.path} />
@@ -289,7 +289,7 @@ export function Footer({ id }) {
         <svg
           viewBox="0 0 120 72"
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[72px] right-6 z-20 hidden h-11 w-auto text-[#043922] drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)] sm:right-12 sm:block lg:bottom-[76px] lg:right-16 lg:h-13"
+          className="pointer-events-none absolute bottom-18 right-6 z-20 hidden h-11 w-auto text-[#043922] drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)] sm:right-12 sm:block lg:bottom-19 lg:right-16 lg:h-13"
           fill="currentColor"
         >
           <path d="M58 14h24c3 0 5 2 6 5l4 15h8c5 0 9 4 9 9v6H94a15 15 0 0 0-28 0H46a18 18 0 0 0-34-6H6v-8h10l6-12h24V22c0-4 4-8 12-8Zm4 7v13h23l-3-11c0-1-1-2-2-2H62Z" />
@@ -335,7 +335,7 @@ export function Footer({ id }) {
 
         {/* Barre de fermeture élégante */}
         <div className="relative z-10 border-t border-[#75C943]/25 bg-[#022C1A]">
-          <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-center gap-2.5 px-4 py-4 text-center sm:flex-row sm:gap-6 sm:px-8">
+          <div className="mx-auto flex max-w-330 flex-col items-center justify-center gap-2.5 px-4 py-4 text-center sm:flex-row sm:gap-6 sm:px-8">
             <p className="inline-flex items-center gap-2 text-[13px] font-medium text-[#E5F2E7] sm:text-[13.5px]">
               <span className="relative inline-flex h-5 w-5 shrink-0 items-center justify-center">
                 <ShieldCheck className="h-5 w-5 text-white" strokeWidth={1.9} aria-hidden="true" />

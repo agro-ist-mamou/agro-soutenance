@@ -40,10 +40,10 @@ export function ProfilesShell({
       <UnifiedNavbar />
 
       {/* Contenu principal avec fond agricole lumineux harmonisé */}
-      <div className="relative flex-1 overflow-x-clip pt-[86px] sm:pt-[94px]">
+      <div className="relative flex-1 overflow-x-clip pt-21.5 sm:pt-23.5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[500px]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-140 sm:h-125"
         >
           <img
             src={fieldReferenceBg}
@@ -82,7 +82,7 @@ export function ProfilesShell({
                       className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[#D7EBD4] sm:block"
                     >
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#138A4B] to-[#75C943] transition-all duration-300"
+                        className="h-full rounded-full bg-linear-to-r from-[#138A4B] to-[#75C943] transition-all duration-300"
                         style={{ width: `${Math.min(100, Math.max(0, stepPercent))}%` }}
                       />
                     </div>

@@ -151,14 +151,14 @@ export function LoginPage() {
             Email ou numéro de téléphone
           </label>
           <div
-            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.identifiant
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Mail
-              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.75 w-4.75 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -200,14 +200,14 @@ export function LoginPage() {
             Mot de passe
           </label>
           <div
-            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Lock
-              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.75 w-4.75 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -243,9 +243,9 @@ export function LoginPage() {
               className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0B6B2C] transition-colors hover:bg-[#F0FDF4] hover:text-[#075B31] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
             >
               {showPassword ? (
-                <Eye className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <Eye className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <EyeOff className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -291,16 +291,16 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-1 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4.75 w-4.75 animate-spin" aria-hidden="true" />
               <span>Connexion en cours...</span>
             </>
           ) : (
             <>
-              <LogIn className="h-[19px] w-[19px]" strokeWidth={2.2} aria-hidden="true" />
+              <LogIn className="h-4.75 w-4.75" strokeWidth={2.2} aria-hidden="true" />
               <span>Se connecter</span>
             </>
           )}

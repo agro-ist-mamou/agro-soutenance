@@ -33,17 +33,17 @@ function ProfileCard({ profile }) {
   const Icon = PROFILE_ICON_MAP[profile.role] ?? Sprout;
 
   return (
-    <article className="relative flex w-[294px] shrink-0 items-center gap-3.5 overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7] py-4 pl-5 pr-4 shadow-[0_12px_26px_-16px_rgba(2,61,37,0.26)] select-none sm:w-[344px] sm:gap-4 sm:py-5 sm:pl-6 sm:pr-5 lg:w-[372px]">
+    <article className="relative flex w-73.5 shrink-0 items-center gap-3.5 overflow-hidden rounded-[22px] border border-[#D4E4D1] bg-[#FCFCF7] py-4 pl-5 pr-4 shadow-[0_12px_26px_-16px_rgba(2,61,37,0.26)] select-none sm:w-86 sm:gap-4 sm:py-5 sm:pl-6 sm:pr-5 lg:w-93">
       {/* Barre verticale verte arrondie intégrée au bord gauche (fidèle à la maquette) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-3 left-2 w-[4px] rounded-full bg-gradient-to-b from-[#064B2E] via-[#138A4B] to-[#65C43A]"
+        className="pointer-events-none absolute inset-y-3 left-2 w-1 rounded-full bg-linear-to-b from-[#064B2E] via-[#138A4B] to-[#65C43A]"
       />
 
       {/* Pastille icône circulaire vert forêt entourée d'un fin halo doré */}
       <span
         aria-hidden="true"
-        className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_10px_22px_-8px_rgba(6,75,46,0.58)] ring-2 ring-[#E6C84A]/65 sm:h-14 sm:w-14"
+        className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_10px_22px_-8px_rgba(6,75,46,0.58)] ring-2 ring-[#E6C84A]/65 sm:h-14 sm:w-14"
       >
         <Icon className="h-6 w-6" strokeWidth={2.1} />
       </span>

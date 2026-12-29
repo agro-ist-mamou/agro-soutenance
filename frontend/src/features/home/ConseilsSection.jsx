@@ -156,7 +156,7 @@ export function ConseilsSection({ id = 'conseils' }) {
     <section
       id={id}
       aria-labelledby="advice-title"
-      className="relative scroll-mt-[76px] overflow-hidden bg-[#F7F5EA]"
+      className="relative scroll-mt-19 overflow-hidden bg-[#F7F5EA]"
     >
       {/* Grande bannière agricole immersive fidèle à la maquette */}
       <div className="relative overflow-hidden bg-[#023D25]">
@@ -196,8 +196,8 @@ export function ConseilsSection({ id = 'conseils' }) {
           <path d="M-4 146 C22 108 48 80 76 44" fill="none" stroke="#185C22" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
 
-        <div className="relative z-10 mx-auto flex min-h-[420px] max-w-[1320px] flex-col justify-center px-5 pb-24 pt-16 sm:min-h-[470px] sm:px-8 sm:pb-28 sm:pt-20 lg:min-h-[520px] lg:px-10 lg:pb-32 lg:pt-20">
-          <div className="max-w-[610px]">
+        <div className="relative z-10 mx-auto flex min-h-105 max-w-330 flex-col justify-center px-5 pb-24 pt-16 sm:min-h-117.5 sm:px-8 sm:pb-28 sm:pt-20 lg:min-h-130 lg:px-10 lg:pb-32 lg:pt-20">
+          <div className="max-w-152.5">
             {/* Badge jaune agricole fidèle à la maquette */}
             <span className="inline-flex items-center gap-2 rounded-full bg-[#F2DF2A] px-4 py-1.5 text-[13.5px] font-bold text-[#064B2E] shadow-[0_8px_20px_-10px_rgba(242,223,42,0.8)]">
               <Leaf className="h-4 w-4 text-[#0A6E29]" strokeWidth={2.4} aria-hidden="true" />
@@ -206,7 +206,7 @@ export function ConseilsSection({ id = 'conseils' }) {
 
             <h2
               id="advice-title"
-              className="mt-5 text-[clamp(2rem,4.3vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#FBFBF5] drop-shadow-[0_2px_12px_rgba(2,61,37,0.45)]"
+              className="mt-5 text-[clamp(2rem,4.3vw,3.4rem)] font-extrabold leading-[1.08] tracking-tight text-[#FBFBF5] drop-shadow-[0_2px_12px_rgba(2,61,37,0.45)]"
             >
               Des conseils intelligents
               <br />
@@ -224,7 +224,7 @@ export function ConseilsSection({ id = 'conseils' }) {
             <a
               href="#conseils-cards"
               onClick={handleExploreClick}
-              className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1FA22E] to-[#36BC3B] px-6.5 text-[15px] font-bold text-white shadow-[0_14px_28px_-10px_rgba(31,162,46,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2DF2A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
+              className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-linear-to-r from-[#1FA22E] to-[#36BC3B] px-6.5 text-[15px] font-bold text-white shadow-[0_14px_28px_-10px_rgba(31,162,46,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2DF2A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
             >
               <Sprout className="h-4.5 w-4.5 text-[#E5FA8C]" aria-hidden="true" />
               <span>Explorer les conseils</span>
@@ -238,7 +238,7 @@ export function ConseilsSection({ id = 'conseils' }) {
           {/* Slogan manuscrit flottant à droite (dégagé du visage et du bras) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden select-none min-[1280px]:block absolute right-4 top-[22%] -rotate-[5deg] text-center"
+            className="pointer-events-none hidden select-none min-[1280px]:block absolute right-4 top-[22%] rotate-[-5deg] text-center"
           >
             <p
               className="text-[24px] font-bold leading-[1.08] text-white drop-shadow-[0_3px_14px_rgba(2,61,37,0.9)]"
@@ -268,7 +268,7 @@ export function ConseilsSection({ id = 'conseils' }) {
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[62px] w-full sm:h-[82px] lg:h-[98px]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-15.5 w-full sm:h-20.5 lg:h-24.5"
         >
           <path
             d="M840 120 C1060 72 1260 22 1440 2 L1440 120 Z"
@@ -292,7 +292,7 @@ export function ConseilsSection({ id = 'conseils' }) {
       {/* Grille des 6 cartes de fonctionnalités (3 cols desktop / 2 tablet / 1 mobile) */}
       <div
         id="conseils-cards"
-        className="relative z-20 mx-auto max-w-[1320px] px-5 pb-16 pt-4 sm:px-8 sm:pb-20 lg:px-10"
+        className="relative z-20 mx-auto max-w-330 px-5 pb-16 pt-4 sm:px-8 sm:pb-20 lg:px-10"
       >
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {FIELD_CAPABILITIES.map((capability, index) => {
@@ -309,7 +309,7 @@ export function ConseilsSection({ id = 'conseils' }) {
                 key={capability.title}
                 to={destination}
                 style={{ transitionDelay: `${index * 40}ms` }}
-                className="group relative flex h-full min-h-[146px] items-center gap-3 overflow-hidden rounded-[22px] border border-[#DDE7D9] bg-[#FCFBF5] p-4 shadow-[0_12px_30px_-18px_rgba(6,75,46,0.22)] transition-all duration-200 hover:-translate-y-1 hover:border-[#75C943] hover:shadow-[0_20px_40px_-20px_rgba(6,75,46,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5EA] sm:min-h-[158px] sm:gap-4 sm:p-5.5"
+                className="group relative flex h-full min-h-36.5 items-center gap-3 overflow-hidden rounded-[22px] border border-[#DDE7D9] bg-[#FCFBF5] p-4 shadow-[0_12px_30px_-18px_rgba(6,75,46,0.22)] transition-all duration-200 hover:-translate-y-1 hover:border-[#75C943] hover:shadow-[0_20px_40px_-20px_rgba(6,75,46,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5EA] sm:min-h-39.5 sm:gap-4 sm:p-5.5"
               >
                 {/* Décoration végétale/métier subtile en bas à gauche */}
                 <CardDecorWatermark type={visual.decor} />
@@ -317,7 +317,7 @@ export function ConseilsSection({ id = 'conseils' }) {
                 {/* Icône circulaire verte à gauche */}
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${visual.badgeBg} text-[#064B2E] transition-colors duration-200 group-hover:bg-[#C3ECAF] sm:h-[72px] sm:w-[72px]`}
+                  className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${visual.badgeBg} text-[#064B2E] transition-colors duration-200 group-hover:bg-[#C3ECAF] sm:h-18 sm:w-18`}
                 >
                   {capability.iconName === 'CloudRain' ? (
                     <span className="relative flex items-center justify-center">
@@ -393,7 +393,7 @@ export function ConseilsSection({ id = 'conseils' }) {
           <path d="M0 32 C220 14 540 26 880 42 C1140 54 1320 42 1440 28 L1440 54 L0 54 Z" fill="#064B2E" />
         </svg>
 
-        <div className="relative z-10 mx-auto flex max-w-[1320px] items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto flex max-w-330 items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
           <Sprout className="h-5 w-5 shrink-0 text-[#7EE844]" aria-hidden="true" />
           <span>AGRO — Ensemble pour une agriculture innovante et durable</span>
         </div>

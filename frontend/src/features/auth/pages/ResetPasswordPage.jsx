@@ -217,7 +217,7 @@ export function ResetPasswordPage() {
             }`}
           >
             <KeyRound
-              className="mr-3 h-[19px] w-[19px] shrink-0 text-[#15803D]"
+              className="mr-3 h-4.75 w-4.75 shrink-0 text-[#15803D]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -264,7 +264,7 @@ export function ResetPasswordPage() {
             }`}
           >
             <Lock
-              className="mr-3 h-[19px] w-[19px] shrink-0 text-[#15803D]"
+              className="mr-3 h-4.75 w-4.75 shrink-0 text-[#15803D]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -302,9 +302,9 @@ export function ResetPasswordPage() {
               className="ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-[#F0FDF4] hover:text-[#15803D] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
             >
               {showPassword ? (
-                <Eye className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <Eye className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <EyeOff className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -344,7 +344,7 @@ export function ResetPasswordPage() {
             }`}
           >
             <ShieldCheck
-              className="mr-3 h-[19px] w-[19px] shrink-0 text-[#15803D]"
+              className="mr-3 h-4.75 w-4.75 shrink-0 text-[#15803D]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -382,9 +382,9 @@ export function ResetPasswordPage() {
               className="ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-[#F0FDF4] hover:text-[#15803D] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
             >
               {showConfirm ? (
-                <Eye className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <Eye className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <EyeOff className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -402,16 +402,16 @@ export function ResetPasswordPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-2 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4.75 w-4.75 animate-spin" aria-hidden="true" />
               <span>Mise à jour en cours...</span>
             </>
           ) : (
             <>
-              <ShieldCheck className="h-[19px] w-[19px]" strokeWidth={2.1} aria-hidden="true" />
+              <ShieldCheck className="h-4.75 w-4.75" strokeWidth={2.1} aria-hidden="true" />
               <span>Enregistrer le nouveau mot de passe</span>
             </>
           )}
@@ -421,7 +421,7 @@ export function ResetPasswordPage() {
       <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 sm:flex-row sm:items-center sm:justify-between text-[13.5px]">
         <Link
           to="/forgot-password"
-          className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Demander un autre jeton
@@ -429,7 +429,7 @@ export function ResetPasswordPage() {
 
         <Link
           to="/login"
-          className="font-semibold text-[#15803D] hover:text-[#0B4D22] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="font-semibold text-[#15803D] hover:text-agro-900 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
         >
           Retour à la connexion
         </Link>

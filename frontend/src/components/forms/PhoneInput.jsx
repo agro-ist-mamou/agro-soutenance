@@ -26,7 +26,7 @@ function CountryFlag({ iso, className }) {
 }
 
 const FLAG_CLASS =
-  'h-[15px] w-[22px] rounded-[3px] shrink-0 object-cover shadow-[0_0_0_0.5px_rgba(0,0,0,0.14)]';
+  'h-3.75 w-5.5 rounded-[3px] shrink-0 object-cover shadow-[0_0_0_0.5px_rgba(0,0,0,0.14)]';
 
 export function PhoneInput({
   id,
@@ -208,7 +208,7 @@ export function PhoneInput({
   return (
     <div ref={containerRef} className={`relative ${menuOpen ? 'z-40' : ''}`}>
       <div
-        className={`flex h-[44px] items-center rounded-[10px] border bg-white transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+        className={`flex h-11 items-center rounded-[10px] border bg-white transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
           error
             ? 'border-red-500 focus-within:border-red-600'
             : menuOpen
@@ -230,7 +230,7 @@ export function PhoneInput({
           className="flex h-full shrink-0 items-center gap-1.5 rounded-l-[11px] border-r border-[#DCE5DF] pl-3 pr-2.5 sm:gap-2 sm:pl-3.5 sm:pr-3 hover:bg-[#F3F8F4] disabled:cursor-not-allowed disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-[#F0FDF4]"
         >
           <Phone
-            className="h-[18px] w-[18px] shrink-0 text-[#15803D]"
+            className="h-4.5 w-4.5 shrink-0 text-[#15803D]"
             strokeWidth={2}
             aria-hidden="true"
           />
@@ -313,7 +313,7 @@ export function PhoneInput({
             id={listboxId}
             role="listbox"
             aria-label="Liste des indicatifs téléphoniques"
-            className="max-h-[220px] overflow-y-auto overscroll-contain py-1"
+            className="max-h-55 overflow-y-auto overscroll-contain py-1"
           >
             {filteredCountries.length === 0 ? (
               <li className="px-3.5 py-5 text-center text-sm font-medium text-slate-500">
@@ -346,7 +346,7 @@ export function PhoneInput({
                     onClick={() => handleSelectCountry(country)}
                     className={`flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm leading-snug cursor-pointer select-none transition-colors ${
                       isSelected
-                        ? 'bg-[#ECF8EF] text-[#0B4D22] font-semibold'
+                        ? 'bg-[#ECF8EF] text-agro-900 font-semibold'
                         : isHighlighted
                           ? 'bg-[#F4F9F5] text-slate-900'
                           : 'text-slate-800 hover:bg-[#F4F9F5]'
@@ -360,7 +360,7 @@ export function PhoneInput({
                       <span
                         className={`tabular-nums text-[13.5px] ${
                           isSelected
-                            ? 'text-[#0B4D22] font-semibold'
+                            ? 'text-agro-900 font-semibold'
                             : 'text-slate-500 font-medium'
                         }`}
                       >

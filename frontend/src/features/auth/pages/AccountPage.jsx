@@ -147,11 +147,11 @@ export function AccountPage() {
     <div className="min-h-screen flex flex-col bg-[#F3EFE2] pb-[calc(76px+env(safe-area-inset-bottom))] text-[#16261B] xl:pb-0">
       <UnifiedNavbar />
 
-      <div className="relative flex-1 overflow-x-clip pt-[88px] sm:pt-[96px]">
+      <div className="relative flex-1 overflow-x-clip pt-22 sm:pt-24">
         {/* Paysage agricole lumineux en fond supérieur, fondu dans le beige naturel */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] sm:h-[460px]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-105 sm:h-115"
         >
           <img
             src={fieldReferenceBg}
@@ -202,18 +202,18 @@ export function AccountPage() {
           {/* Carte principale : Informations personnelles */}
           <section className="relative overflow-hidden rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 shadow-[0_20px_50px_-24px_rgba(2,61,37,0.28)] backdrop-blur-xs">
             {/* En-tête identité du compte */}
-            <div className="relative flex flex-col gap-5 border-b border-[#DCE8DA] bg-gradient-to-r from-[#EBF5E8] via-[#F4F8F0] to-[#F7F8F1] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7">
+            <div className="relative flex flex-col gap-5 border-b border-[#DCE8DA] bg-linear-to-r from-[#EBF5E8] via-[#F4F8F0] to-[#F7F8F1] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7">
               <div className="flex items-center gap-4 sm:gap-5">
                 <div
                   aria-hidden="true"
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-xl font-extrabold text-[#F7F8F1] shadow-[0_10px_24px_-10px_rgba(6,75,46,0.65)] ring-4 ring-white sm:h-[72px] sm:w-[72px] sm:text-2xl"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-xl font-extrabold text-[#F7F8F1] shadow-[0_10px_24px_-10px_rgba(6,75,46,0.65)] ring-4 ring-white sm:h-18 sm:w-18 sm:text-2xl"
                 >
                   {initials}
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#1FA22E] to-[#47C13C] px-2.5 py-0.5 text-[11.5px] font-bold text-white shadow-xs">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-2.5 py-0.5 text-[11.5px] font-bold text-white shadow-xs">
                       <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                       <span>Compte actif</span>
                     </span>
@@ -261,15 +261,15 @@ export function AccountPage() {
                       key={item.id}
                       className="flex items-start gap-3.5 rounded-2xl border border-[#DCE8DA] bg-[#FCFBF6] p-4 transition-colors hover:border-[#A7CE9F]"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_16px_-8px_rgba(6,75,46,0.5)]">
-                        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-[0_6px_16px_-8px_rgba(6,75,46,0.5)]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <dt className="text-xs font-semibold text-[#45534B]">
                           {item.label}
                         </dt>
                         <dd
-                          className={`mt-1 break-words text-[14.5px] leading-snug ${
+                          className={`mt-1 wrap-break-word text-[14.5px] leading-snug ${
                             item.isEmpty
                               ? 'font-medium italic text-[#6B7A6F]'
                               : 'font-bold text-[#064B2E]'
@@ -347,7 +347,7 @@ export function AccountPage() {
                 {availableProfileTypes.length > 0 ? (
                   <Link
                     to="/profils/ajouter"
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#064B2E] to-[#138A4B] px-5 text-xs font-bold text-white shadow-[0_10px_22px_-10px_rgba(6,75,46,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-5 text-xs font-bold text-white shadow-[0_10px_22px_-10px_rgba(6,75,46,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]"
                   >
                     <Plus className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
                     <span>
@@ -370,11 +370,11 @@ export function AccountPage() {
                       key={profile.id}
                       className={`group flex flex-col gap-4 rounded-[22px] border p-4 transition-all duration-200 sm:flex-row sm:items-center ${
                         isActive
-                          ? 'border-2 border-[#138A4B] bg-gradient-to-br from-[#EDF8EA] to-[#F7F8F1] shadow-[0_14px_30px_-18px_rgba(19,138,75,0.45)]'
+                          ? 'border-2 border-[#138A4B] bg-linear-to-br from-[#EDF8EA] to-[#F7F8F1] shadow-[0_14px_30px_-18px_rgba(19,138,75,0.45)]'
                           : 'border-[#D4E4D1] bg-[#FCFBF6] hover:border-[#8BC982] hover:shadow-[0_12px_26px_-18px_rgba(2,61,37,0.28)]'
                       }`}
                     >
-                      <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl bg-[#E4EFE5] ring-2 ring-white sm:h-[132px] sm:w-[164px]">
+                      <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl bg-agro-sage ring-2 ring-white sm:h-33 sm:w-41">
                         <img
                           src={getProfileImage(profile.type)}
                           alt={meta?.label ?? profile.type}
@@ -458,7 +458,7 @@ export function AccountPage() {
         {/* Transition douce vers la vague supérieure du pied de page (#E4EFE5) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none h-10 w-full bg-gradient-to-b from-[#F3EFE2] to-[#E4EFE5]"
+          className="pointer-events-none h-10 w-full bg-linear-to-b from-[#F3EFE2] to-[#E4EFE5]"
         />
       </div>
 

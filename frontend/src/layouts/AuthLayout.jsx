@@ -32,13 +32,13 @@ export function AuthLayout({ children, variant = 'login' }) {
       <UnifiedNavbar />
 
       {/* Contenu principal plein écran sans pied de page */}
-      <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-8 pt-[92px] sm:px-6 sm:pb-10 sm:pt-[102px] lg:justify-between lg:px-12 lg:pb-8 lg:pt-[96px] xl:px-20">
+      <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-8 pt-23 sm:px-6 sm:pb-10 sm:pt-25.5 lg:justify-between lg:px-12 lg:pb-8 lg:pt-24 xl:px-20">
         {/* Accroche discrète côté gauche sur grand écran (zone dégagée au-dessus du tracteur) */}
-        <div className="hidden max-w-[440px] lg:block lg:self-start lg:mt-12">
+        <div className="hidden max-w-110 lg:block lg:self-start lg:mt-12">
           <div className="flex items-stretch gap-4">
             <span
               aria-hidden="true"
-              className="w-[4px] shrink-0 rounded-full bg-[#84CC16]"
+              className="w-1 shrink-0 rounded-full bg-agro-lime"
             />
             <p className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
               L&apos;agriculture moderne, connectée et durable.
@@ -52,10 +52,10 @@ export function AuthLayout({ children, variant = 'login' }) {
 
         {/* Carte de formulaire bien contrastée sur fond plein */}
         <section
-          className={`w-full rounded-[24px] border border-[#D8D1BD] bg-[#FBF9F2] shadow-[0_26px_64px_-20px_rgba(0,0,0,0.48)] sm:rounded-[26px] ${
+          className={`w-full rounded-3xl border border-[#D8D1BD] bg-agro-cream shadow-[0_26px_64px_-20px_rgba(0,0,0,0.48)] sm:rounded-[26px] ${
             isRegister
-              ? 'max-w-[500px] sm:max-w-[530px] px-5 py-5 sm:px-7 sm:py-5'
-              : 'max-w-[440px] sm:max-w-[470px] px-5 py-6 sm:px-8 sm:py-7'
+              ? 'max-w-125 sm:max-w-132.5 px-5 py-5 sm:px-7 sm:py-5'
+              : 'max-w-110 sm:max-w-117.5 px-5 py-6 sm:px-8 sm:py-7'
           }`}
         >
           {/* Logo AGRO centré en tête de carte */}

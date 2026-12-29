@@ -31,7 +31,7 @@ function ProfileStepper({ currentStep }) {
   return (
     <nav
       aria-label="Étapes de création d'un profil métier"
-      className="mx-auto mb-3 w-full max-w-[600px] sm:mb-4"
+      className="mx-auto mb-3 w-full max-w-150 sm:mb-4"
     >
       <ol className="flex items-start justify-between">
         {STEPS.map((item, idx) => {
@@ -50,7 +50,7 @@ function ProfileStepper({ currentStep }) {
               {idx < STEPS.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className={`absolute left-[calc(50%+20px)] right-[calc(-50%+20px)] top-[17px] h-[3px] rounded-full transition-colors duration-200 ${
+                  className={`absolute left-[calc(50%+20px)] right-[calc(-50%+20px)] top-4.25 h-0.75 rounded-full transition-colors duration-200 ${
                     nextLineGreen ? 'bg-[#0B7D1A]' : 'bg-[#CBD5CE]'
                   }`}
                 />
@@ -341,7 +341,7 @@ export function ProfileCreatePage() {
           <div className="mt-5 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <Link
               to="/compte"
-              className="order-2 inline-flex h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-7 text-[15px] font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-1 lg:min-w-[168px]"
+              className="order-2 inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-7 text-[15px] font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-1 lg:min-w-42"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               <span>Retour</span>
@@ -349,10 +349,10 @@ export function ProfileCreatePage() {
 
             <Link
               to="/"
-              className="order-3 flex flex-1 flex-col items-center justify-center rounded-full bg-[#CFE9CA] px-5 py-2.5 text-center transition-colors hover:bg-[#C0E2B9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-2 lg:mx-2 lg:max-w-[540px]"
+              className="order-3 flex flex-1 flex-col items-center justify-center rounded-full bg-[#CFE9CA] px-5 py-2.5 text-center transition-colors hover:bg-[#C0E2B9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-2 lg:mx-2 lg:max-w-135"
             >
               <span className="inline-flex items-center gap-2 text-[15px] font-extrabold text-[#064B1F] sm:text-[16px]">
-                <History className="h-[18px] w-[18px] shrink-0" strokeWidth={2.4} aria-hidden="true" />
+                <History className="h-4.5 w-4.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
                 <span>Choisir mon profil plus tard</span>
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.6} aria-hidden="true" />
               </span>
@@ -365,7 +365,7 @@ export function ProfileCreatePage() {
               type="button"
               disabled={!selectedType || isSelectedTypeUnavailable}
               onClick={handleContinueToForm}
-              className="order-1 inline-flex h-[48px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0B7D1A] px-8 text-[15px] font-bold text-white shadow-[0_6px_18px_-4px_rgba(11,125,26,0.45)] transition-colors hover:bg-[#086314] disabled:cursor-not-allowed disabled:bg-[#8DA592] disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-3 lg:min-w-[178px]"
+              className="order-1 inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0B7D1A] px-8 text-[15px] font-bold text-white shadow-[0_6px_18px_-4px_rgba(11,125,26,0.45)] transition-colors hover:bg-[#086314] disabled:cursor-not-allowed disabled:bg-[#8DA592] disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-3 lg:min-w-44.5"
             >
               <span>Continuer</span>
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
@@ -395,7 +395,7 @@ export function ProfileCreatePage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr]">
             <aside className="self-start overflow-hidden rounded-2xl border border-[#DCE8DF] bg-white shadow-[0_8px_24px_-14px_rgba(4,61,22,0.2)]">
-              <div className="aspect-[16/11] w-full overflow-hidden bg-[#DDECE0]">
+              <div className="aspect-16/11 w-full overflow-hidden bg-[#DDECE0]">
                 <img
                   src={getProfileImage(selectedType)}
                   alt={selectedMeta?.label ?? ''}
@@ -434,7 +434,7 @@ export function ProfileCreatePage() {
                         className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
                           selectedType === meta.id
                             ? 'border-[#0B7D1A] bg-[#0B7D1A] text-white'
-                            : 'border-[#C6D8C7] bg-[#F2F7F2] text-[#064B1F] hover:bg-[#DFEEE0]'
+                            : 'border-[#C6D8C7] bg-[#F2F7F2] text-[#064B1F] hover:bg-agro-100'
                         }`}
                       >
                         {meta.label}

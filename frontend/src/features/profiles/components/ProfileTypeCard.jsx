@@ -48,14 +48,14 @@ export function ProfileTypeCard({
       }`}
     >
       {/* Photo réaliste plein cadre en haut de carte */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDECE0] xl:aspect-auto xl:h-[192px]">
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-[#DDECE0] xl:aspect-auto xl:h-48">
         <img
           src={imageSrc}
           alt={meta.label}
           referrerPolicy="no-referrer"
           className={`h-full w-full object-cover ${imagePosition} transition-transform duration-200 ${
             disabled
-              ? 'grayscale-[30%]'
+              ? 'grayscale-30'
               : 'group-hover:scale-[1.03]'
           }`}
         />
@@ -110,7 +110,7 @@ export function ProfileTypeCard({
               onSelect(meta.id);
             }
           }}
-          className={`mt-4 inline-flex h-[38px] w-full max-w-[176px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-[13.5px] font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 ${
+          className={`mt-4 inline-flex h-9.5 w-full max-w-44 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-[13.5px] font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 ${
             disabled
               ? 'cursor-not-allowed border-[#CBD5CD] bg-[#EDF2EE] text-[#5B6E61]'
               : selected

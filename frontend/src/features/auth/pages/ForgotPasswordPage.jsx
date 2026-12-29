@@ -135,7 +135,7 @@ export function ForgotPasswordPage() {
             }`}
           >
             <Mail
-              className="mr-3 h-[19px] w-[19px] shrink-0 text-[#15803D]"
+              className="mr-3 h-4.75 w-4.75 shrink-0 text-[#15803D]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -170,16 +170,16 @@ export function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4.75 w-4.75 animate-spin" aria-hidden="true" />
               <span>Envoi de la demande...</span>
             </>
           ) : (
             <>
-              <Send className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />
+              <Send className="h-4.5 w-4.5" strokeWidth={2.1} aria-hidden="true" />
               <span>Demander la réinitialisation</span>
             </>
           )}
@@ -190,7 +190,7 @@ export function ForgotPasswordPage() {
         <p className="font-semibold text-slate-800">État d&apos;intégration backend</p>
         <p className="mt-1">
           Cette interface transmet la demande à{' '}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[12px] text-[#0B4D22] border border-[#DCE5DF]">
+          <code className="rounded bg-white px-1.5 py-0.5 text-[12px] text-agro-900 border border-[#DCE5DF]">
             POST /api/auth/forgot-password
           </code>
           . Tant que cette route n&apos;est pas déployée sur le backend, aucune
@@ -201,7 +201,7 @@ export function ForgotPasswordPage() {
       <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 sm:flex-row sm:items-center sm:justify-between text-[13.5px]">
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#0B4D22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Retour à la connexion
@@ -209,7 +209,7 @@ export function ForgotPasswordPage() {
 
         <Link
           to="/reset-password"
-          className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] hover:text-[#0B4D22] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] hover:text-agro-900 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
         >
           <KeyRound className="h-4 w-4" aria-hidden="true" />
           J&apos;ai déjà un jeton

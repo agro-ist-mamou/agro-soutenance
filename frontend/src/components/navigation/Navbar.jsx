@@ -6,9 +6,9 @@ import { ICONS, NAV_ITEMS, SERVICES } from './navItems.js';
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A1E] focus-visible:ring-offset-2';
 const TAB = `relative inline-flex items-center gap-1.5 min-[1520px]:gap-2 min-[1600px]:gap-2.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer ${FOCUS}`;
 const DESKTOP = 'h-12 px-1.5 text-[13px] min-[1366px]:text-[14px] min-[1520px]:px-1.5 min-[1520px]:text-[16px]';
-const MOBILE = 'w-full min-h-[52px] gap-3 px-4 text-[16px]';
+const MOBILE = 'w-full min-h-13 gap-3 px-4 text-[16px]';
 
-function Icon({ name, className = 'h-4 w-4 min-[1520px]:h-[19px] min-[1520px]:w-[19px]' }) {
+function Icon({ name, className = 'h-4 w-4 min-[1520px]:h-4.75 min-[1520px]:w-4.75' }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fillRule="evenodd" className={`shrink-0 ${className}`}>
       <path d={ICONS[name]} />
@@ -30,11 +30,11 @@ function ServiceList({ id, className, onSelect }) {
               src={service.image}
               alt=""
               referrerPolicy="no-referrer"
-              className="h-[51px] w-16 shrink-0 rounded-md object-cover bg-emerald-900/10"
+              className="h-12.75 w-16 shrink-0 rounded-md object-cover bg-emerald-900/10"
             />
             <span>
               <span className="block text-[15px] font-semibold text-[#10261A]">{service.title}</span>
-              <span className="block mt-0.5 text-[13px] leading-[17px] text-slate-600">{service.text}</span>
+              <span className="block mt-0.5 text-[13px] leading-4.25 text-slate-600">{service.text}</span>
             </span>
           </Link>
         </li>
@@ -113,7 +113,7 @@ function NavbarContent({ pathname, hash }) {
         <Link to={item.to} onClick={() => handleNavClick(item.to)} aria-current={active ? 'page' : undefined}
           className={`${TAB} ${size} shrink-0 ${isHashLink ? 'text-[#10261A]' : 'text-[#0E4D22]'} ${active ? 'bg-[#DFF0DA] text-[#0E4D22]' : 'hover:bg-[#EAF6E6]'}`}>
           {content}
-          {active && <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-[2px] w-10 -translate-x-1/2 rounded-full bg-[#0B6B19]" />}
+          {active && <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full bg-[#0B6B19]" />}
         </Link>
       );
     }
@@ -161,25 +161,25 @@ function NavbarContent({ pathname, hash }) {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-[92px] px-2 pt-2">
-      <div className="mx-auto flex h-[84px] max-w-[1680px] items-center justify-between rounded-full bg-white/90 pl-4 pr-3 shadow-[0_4px_18px_rgba(0,0,0,0.10)] backdrop-blur-md sm:pl-5 min-[1520px]:pl-6">
+    <header className="fixed inset-x-0 top-0 z-40 h-23 px-2 pt-2">
+      <div className="mx-auto flex h-21 max-w-[1680px] items-center justify-between rounded-full bg-white/90 pl-4 pr-3 shadow-[0_4px_18px_rgba(0,0,0,0.10)] backdrop-blur-md sm:pl-5 min-[1520px]:pl-6">
         <div className="flex shrink-0 items-center gap-2.5 min-[1520px]:gap-3 min-[1640px]:gap-5">
           <Link to="/" onClick={closeAll} className={`rounded ${FOCUS}`}>
-            <img src={logoUrl} alt="AGRO — Accueil" className="h-14 w-auto min-[1280px]:h-[52px] min-[1366px]:h-[58px] min-[1520px]:h-[62px]" />
+            <img src={logoUrl} alt="AGRO — Accueil" className="h-14 w-auto xl:h-13 min-[1366px]:h-14.5 min-[1520px]:h-15.5" />
           </Link>
           <span aria-hidden="true" className="hidden h-10 w-px bg-[#0B6B19] sm:block" />
-          <p className="hidden text-[14px] font-medium italic leading-5 min-[1280px]:text-[12px] min-[1280px]:leading-[18px] min-[1366px]:text-[13px] min-[1520px]:text-[14px] min-[1520px]:leading-5 text-[#0E541E] sm:block">
+          <p className="hidden text-[14px] font-medium italic leading-5 xl:text-[12px] xl:leading-4.5 min-[1366px]:text-[13px] min-[1520px]:text-[14px] min-[1520px]:leading-5 text-[#0E541E] sm:block">
             Ensemble pour une<br />agriculture durable
           </p>
         </div>
 
         <nav aria-label="Navigation principale" className="hidden xl:block">
-          <ul className="flex items-center gap-0 min-[1366px]:gap-[clamp(0px,calc((100vw_-_1366px)/7),10px)] min-[1520px]:gap-[clamp(0px,calc((100vw_-_1520px)/6),16px)]">
+          <ul className="flex items-center gap-0 min-[1366px]:gap-[clamp(0px,calc((100vw-1366px)/7),10px)] min-[1520px]:gap-[clamp(0px,calc((100vw-1520px)/6),16px)]">
             {NAV_ITEMS.map((item) => (
               <li key={item.label} className="relative" data-services={item.hasMenu || undefined}>
                 {renderItem(item, false)}
                 {item.hasMenu && servicesOpen && (
-                  <ServiceList id="services-desktop" onSelect={handleNavClick} className="absolute -left-3 top-[62px] w-[360px] max-h-[calc(100dvh-104px)] overflow-y-auto rounded-2xl bg-white px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)]" />
+                  <ServiceList id="services-desktop" onSelect={handleNavClick} className="absolute -left-3 top-15.5 w-90 max-h-[calc(100dvh-104px)] overflow-y-auto rounded-2xl bg-white px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)]" />
                 )}
               </li>
             ))}
@@ -202,7 +202,7 @@ function NavbarContent({ pathname, hash }) {
       </div>
 
       {menuOpen && (
-        <nav id="menu-mobile" data-mobile aria-label="Navigation mobile" className="mx-auto mt-2 max-h-[calc(100dvh-104px)] max-w-[560px] overflow-y-auto rounded-3xl bg-white p-3 shadow-[0_12px_32px_rgba(0,0,0,0.2)] xl:hidden">
+        <nav id="menu-mobile" data-mobile aria-label="Navigation mobile" className="mx-auto mt-2 max-h-[calc(100dvh-104px)] max-w-140 overflow-y-auto rounded-3xl bg-white p-3 shadow-[0_12px_32px_rgba(0,0,0,0.2)] xl:hidden">
           <ul className="space-y-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>

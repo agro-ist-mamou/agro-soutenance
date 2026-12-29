@@ -92,7 +92,7 @@ export function ProfileSelectionPage() {
                     : 'border-[#DCE8DF] hover:border-[#8BC19B]'
                 }`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F7F2]">
+                <div className="relative aspect-16/10 w-full overflow-hidden bg-[#F0F7F2]">
                   <img
                     src={getProfileImage(profile.type)}
                     alt={meta?.label ?? profile.type}
@@ -168,7 +168,7 @@ export function ProfileSelectionPage() {
           ) : null}
           <Link
             to="/compte"
-            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-[#C6D8C7] bg-[#FBF9F2] px-4 text-xs font-semibold text-[#0B4D26] hover:bg-[#EFF7F1]"
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-[#C6D8C7] bg-agro-cream px-4 text-xs font-semibold text-[#0B4D26] hover:bg-[#EFF7F1]"
           >
             Accéder à mon compte général
           </Link>
