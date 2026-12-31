@@ -8,7 +8,8 @@ import {
   Mail,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { SocialAuthBar } from '../components/SocialAuthBar.jsx';
@@ -22,9 +23,24 @@ import {
   validateLoginForm,
 } from '../validations/authValidation.js';
 
+const GOOGLE_STATUS_MESSAGES = {
+  suspendu: 'Ce compte est suspendu. Contactez le support AGRO.',
+  banni: 'Ce compte est banni.',
+  'compte-existant':
+    "Cette adresse e-mail est déjà associée à un compte AGRO. Connectez-vous avec votre identifiant habituel pour lier Google depuis votre compte.",
+  annule: "La connexion avec Google a été annulée.",
+  erreur:
+    "La connexion avec Google n'a pas pu aboutir. Veuillez réessayer ou utiliser votre identifiant AGRO.",
+};
+
 export function LoginPage() {
   const { login, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const googleStatus = searchParams.get('google');
+  const googleMessage = googleStatus
+    ? GOOGLE_STATUS_MESSAGES[googleStatus] ?? GOOGLE_STATUS_MESSAGES.erreur
+    : null;
 
   const [initialEmail] = useState(() => loadRememberedEmail());
   const [form, setForm] = useState({
@@ -55,6 +71,11 @@ export function LoginPage() {
     setGlobalError(null);
     if (authNotice) {
       clearAuthNotice();
+    }
+    if (googleStatus) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('google');
+      setSearchParams(nextParams, { replace: true });
     }
     if (touched[key] || fieldErrors[key]) {
       setFieldErrors(computeVisibleErrors(nextForm, touched));
@@ -121,7 +142,7 @@ export function LoginPage() {
     }
   }
 
-  const displayedBanner = globalError ?? authNotice;
+  const displayedBanner = globalError ?? googleMessage ?? authNotice;
 
   return (
     <AuthLayout variant="login">
@@ -147,9 +168,9 @@ export function LoginPage() {
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {/* Email ou numéro de téléphone */}
         <div>
-          <label htmlFor="login-identifiant" className="sr-only">
-            Email ou numéro de téléphone
-          </label>
+          <FieldLabel htmlFor="login-identifiant" required>
+            Adresse e-mail ou numéro de téléphone
+          </FieldLabel>
           <div
             className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.identifiant
@@ -196,9 +217,9 @@ export function LoginPage() {
 
         {/* Mot de passe (sans trim(), sans contrainte de 8 caractères au login) */}
         <div>
-          <label htmlFor="login-password" className="sr-only">
+          <FieldLabel htmlFor="login-password" required>
             Mot de passe
-          </label>
+          </FieldLabel>
           <div
             className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse

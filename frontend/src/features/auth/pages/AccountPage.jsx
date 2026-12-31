@@ -18,7 +18,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import fieldReferenceBg from '@/assets/images/field-reference-bg.jpg';
 import { Footer } from '@/components/navigation/Footer.jsx';
 import { UnifiedNavbar } from '@/components/navigation/UnifiedNavbar.jsx';
@@ -63,6 +63,26 @@ export function AccountPage() {
     clearWorkingProfile,
   } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const googleLinkStatus = searchParams.get('google');
+  const googleLinkBanner =
+    googleLinkStatus === 'lie'
+      ? {
+          tone: 'success',
+          message: 'Votre compte Google a bien été lié à votre compte AGRO.',
+        }
+      : googleLinkStatus === 'deja-lie'
+        ? {
+            tone: 'warning',
+            message: 'Ce compte Google est déjà lié à un autre compte AGRO.',
+          }
+        : googleLinkStatus === 'erreur'
+          ? {
+              tone: 'warning',
+              message:
+                "La liaison avec Google n'a pas pu aboutir. Veuillez réessayer plus tard.",
+            }
+          : null;
   const [logoutError, setLogoutError] = useState(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -185,6 +205,24 @@ export function AccountPage() {
               <span>{isLoggingOut ? 'Déconnexion...' : 'Déconnexion'}</span>
             </button>
           </div>
+
+          {googleLinkBanner ? (
+            <div
+              role={googleLinkBanner.tone === 'success' ? 'status' : 'alert'}
+              className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium shadow-sm ${
+                googleLinkBanner.tone === 'success'
+                  ? 'border-emerald-200 bg-emerald-50 text-[#14532D]'
+                  : 'border-amber-200 bg-amber-50 text-amber-900'
+              }`}
+            >
+              {googleLinkBanner.tone === 'success' ? (
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#138A4B]" aria-hidden="true" />
+              ) : (
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+              )}
+              <span>{googleLinkBanner.message}</span>
+            </div>
+          ) : null}
 
           {logoutError ? (
             <div

@@ -16,6 +16,7 @@ import {
   User,
 } from 'lucide-react';
 import fieldReferenceBg from '@/assets/images/field-reference-bg.jpg';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 
 const MAX_MESSAGE_LENGTH = 1000;
 const SUPPORT_EMAIL = 'support@agro.gn';
@@ -380,13 +381,15 @@ export function ContactSection({ id = 'contact' }) {
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label
+                      <FieldLabel
                         htmlFor="contact-nom"
-                        className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                        required
+                        icon={User}
+                        className="mb-1.5"
+                        labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                       >
-                        <User className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
-                        <span>Nom</span>
-                      </label>
+                        Nom
+                      </FieldLabel>
                       <input
                         id="contact-nom"
                         name="nom"
@@ -425,13 +428,15 @@ export function ContactSection({ id = 'contact' }) {
                     </div>
 
                     <div>
-                      <label
+                      <FieldLabel
                         htmlFor="contact-email"
-                        className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                        required
+                        icon={Mail}
+                        className="mb-1.5"
+                        labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                       >
-                        <Mail className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
-                        <span>Email</span>
-                      </label>
+                        Email
+                      </FieldLabel>
                       <input
                         id="contact-email"
                         name="email"
@@ -471,13 +476,15 @@ export function ContactSection({ id = 'contact' }) {
                   </div>
 
                   <div>
-                    <label
+                    <FieldLabel
                       htmlFor="contact-sujet"
-                      className="mb-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                      required
+                      icon={Tag}
+                      className="mb-1.5"
+                      labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
                     >
-                      <Tag className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
-                      <span>Sujet</span>
-                    </label>
+                      Sujet
+                    </FieldLabel>
                     <input
                       id="contact-sujet"
                       name="sujet"
@@ -515,18 +522,20 @@ export function ContactSection({ id = 'contact' }) {
                   </div>
 
                   <div>
-                    <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                      <label
-                        htmlFor="contact-message"
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
-                      >
-                        <MessageSquare className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
-                        <span>Message</span>
-                      </label>
-                      <span className="text-[12px] tabular-nums text-[#536659]">
-                        {values.message.length} / {MAX_MESSAGE_LENGTH}
-                      </span>
-                    </div>
+                    <FieldLabel
+                      htmlFor="contact-message"
+                      required
+                      icon={MessageSquare}
+                      className="mb-1.5"
+                      labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                      rightSlot={
+                        <span className="text-[12px] tabular-nums text-[#536659]">
+                          {values.message.length} / {MAX_MESSAGE_LENGTH}
+                        </span>
+                      }
+                    >
+                      Message
+                    </FieldLabel>
                     <textarea
                       id="contact-message"
                       name="message"

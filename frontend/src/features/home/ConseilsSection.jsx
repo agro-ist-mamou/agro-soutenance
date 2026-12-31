@@ -393,10 +393,10 @@ export function ConseilsSection({ id = 'conseils' }) {
           <path d="M0 32 C220 14 540 26 880 42 C1140 54 1320 42 1440 28 L1440 54 L0 54 Z" fill="#064B2E" />
         </svg>
 
-        <div className="relative z-10 mx-auto flex max-w-330 items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
+        {/* <div className="relative z-10 mx-auto flex max-w-330 items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
           <Sprout className="h-5 w-5 shrink-0 text-[#7EE844]" aria-hidden="true" />
           <span>AGRO — Ensemble pour une agriculture innovante et durable</span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

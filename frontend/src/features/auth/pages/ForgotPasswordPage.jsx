@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { authApi } from '../api/authApi.js';
@@ -19,18 +20,18 @@ import {
 
 export function ForgotPasswordPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState(() => loadRememberedEmail());
+  const [identifiant, setIdentifiant] = useState(() => loadRememberedEmail());
   const [touched, setTouched] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [globalError, setGlobalError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(value) {
-    setEmail(value);
+    setIdentifiant(value);
     setGlobalError(null);
-    if (touched || fieldErrors.email) {
+    if (touched || fieldErrors.identifiant) {
       const { fieldErrors: nextErrors } = validateForgotPasswordForm({
-        email: value,
+        identifiant: value,
       });
       setFieldErrors(nextErrors);
     }
@@ -38,7 +39,9 @@ export function ForgotPasswordPage() {
 
   function handleBlur() {
     setTouched(true);
-    const { fieldErrors: nextErrors } = validateForgotPasswordForm({ email });
+    const { fieldErrors: nextErrors } = validateForgotPasswordForm({
+      identifiant,
+    });
     setFieldErrors(nextErrors);
   }
 
@@ -48,7 +51,7 @@ export function ForgotPasswordPage() {
     setTouched(true);
 
     const { payload, fieldErrors: validationErrors } =
-      validateForgotPasswordForm({ email });
+      validateForgotPasswordForm({ identifiant });
     if (!payload || Object.keys(validationErrors).length > 0) {
       setFieldErrors(validationErrors);
       return;
@@ -59,11 +62,13 @@ export function ForgotPasswordPage() {
 
     try {
       const response = await authApi.requestPasswordReset(payload);
+      // Transmission de l'identifiant uniquement en mémoire React (jamais dans l'URL ni localStorage)
       await navigate('/reset-password', {
         state: {
+          identifiant: payload.identifiant,
           resetNotice:
             response?.message ||
-            'Si un compte correspond à cette adresse e-mail, les instructions de réinitialisation ont été transmises par le serveur.',
+            'Si un compte existe, un code a été envoyé.',
           noticeTone: 'success',
         },
       });
@@ -73,13 +78,9 @@ export function ForgotPasswordPage() {
           setFieldErrors(mapServerFieldErrors(error.errors));
         }
         if (error.statusCode === 404 || error.statusCode === 501) {
-          await navigate('/reset-password', {
-            state: {
-              resetNotice:
-                "La route POST /api/auth/forgot-password n'est pas encore déployée sur le backend : aucune demande n'a été envoyée ni simulée. Vous pouvez saisir un jeton ci-dessous dès qu'il est disponible.",
-              noticeTone: 'warning',
-            },
-          });
+          setGlobalError(
+            "Le service de récupération du mot de passe n'est pas encore disponible pour le moment. Veuillez réessayer plus tard.",
+          );
         } else if (error.statusCode === 429) {
           setGlobalError(
             'Trop de tentatives récentes. Veuillez patienter avant de réessayer.',
@@ -104,8 +105,8 @@ export function ForgotPasswordPage() {
           Mot de passe oublié ?
         </h1>
         <p className="mt-1.5 text-[14px] sm:text-[14.5px] leading-relaxed text-[#0B3219]">
-          Saisissez l&apos;adresse e-mail liée à votre compte AGRO pour demander
-          un jeton de réinitialisation.
+          Saisissez votre adresse e-mail ou votre numéro de téléphone associé à
+          votre compte AGRO pour recevoir un code de vérification.
         </p>
       </div>
 
@@ -114,22 +115,23 @@ export function ForgotPasswordPage() {
           role="alert"
           className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-amber-900"
         >
-          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
           <span>{globalError}</span>
         </div>
       ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         <div>
-          <label
-            htmlFor="forgot-email"
-            className="mb-1.5 block text-[13.5px] font-semibold text-slate-800"
+          <FieldLabel
+            htmlFor="forgot-identifiant"
+            required
+            labelClassName="text-[13.5px] font-semibold text-slate-800"
           >
-            Adresse e-mail
-          </label>
+            Adresse e-mail ou numéro de téléphone
+          </FieldLabel>
           <div
             className={`flex h-12 items-center rounded-xl border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#15803D]/20 ${
-              fieldErrors.email
+              fieldErrors.identifiant
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CBD8CE] hover:border-[#A8BFAF] focus-within:border-[#15803D]'
             }`}
@@ -140,37 +142,48 @@ export function ForgotPasswordPage() {
               aria-hidden="true"
             />
             <input
-              id="forgot-email"
-              name="email"
-              type="email"
-              autoComplete="email"
+              id="forgot-identifiant"
+              name="identifiant"
+              type="text"
+              autoComplete="username"
               required
               maxLength={150}
-              value={email}
+              value={identifiant}
               disabled={isSubmitting}
               onChange={(event) => handleChange(event.target.value)}
               onBlur={handleBlur}
-              placeholder="ex. moussa@exemple.com"
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? 'forgot-email-error' : undefined}
+              placeholder="moussa@agro.gn ou +224620000000"
+              aria-invalid={Boolean(fieldErrors.identifiant)}
+              aria-describedby={
+                fieldErrors.identifiant
+                  ? 'forgot-identifiant-error'
+                  : 'forgot-identifiant-hint'
+              }
               className="w-full min-w-0 bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
           </div>
-          {fieldErrors.email ? (
+          {fieldErrors.identifiant ? (
             <p
-              id="forgot-email-error"
+              id="forgot-identifiant-error"
               role="alert"
               className="mt-1.5 text-[12.5px] font-medium text-red-600"
             >
-              {fieldErrors.email}
+              {fieldErrors.identifiant}
             </p>
-          ) : null}
+          ) : (
+            <p
+              id="forgot-identifiant-hint"
+              className="mt-1.5 text-[12px] text-slate-500"
+            >
+              Renseignez l&apos;un ou l&apos;autre de vos identifiants.
+            </p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
@@ -186,22 +199,10 @@ export function ForgotPasswordPage() {
         </button>
       </form>
 
-      <div className="mt-6 rounded-xl border border-[#E2EAE4] bg-[#F6F8F7] p-4 text-[13px] leading-relaxed text-slate-600">
-        <p className="font-semibold text-slate-800">État d&apos;intégration backend</p>
-        <p className="mt-1">
-          Cette interface transmet la demande à{' '}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[12px] text-agro-900 border border-[#DCE5DF]">
-            POST /api/auth/forgot-password
-          </code>
-          . Tant que cette route n&apos;est pas déployée sur le backend, aucune
-          réinitialisation n&apos;est simulée.
-        </p>
-      </div>
-
-      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 sm:flex-row sm:items-center sm:justify-between text-[13.5px]">
+      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 text-[13.5px] sm:flex-row sm:items-center sm:justify-between">
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Retour à la connexion
@@ -209,10 +210,10 @@ export function ForgotPasswordPage() {
 
         <Link
           to="/reset-password"
-          className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] hover:text-agro-900 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
+          className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-[#15803D] underline-offset-4 hover:text-agro-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
         >
           <KeyRound className="h-4 w-4" aria-hidden="true" />
-          J&apos;ai déjà un jeton
+          J&apos;ai déjà un code
         </Link>
       </div>
     </AuthLayout>

@@ -1,5 +1,6 @@
 import { AlertCircle, ChevronLeft, ChevronRight, Info, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { shouldShowProfileGlobalError } from '../api/profilesApi.js';
 import { getProfileTypeMeta } from '../constants/profileTypes.js';
 import { buildProfileFormValues } from '../utils/profileDiff.js';
@@ -124,17 +125,14 @@ export function ProfileForm({
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="profile-org-nom"
-                  className="text-xs font-bold text-[#0D2E1B]"
-                >
-                  Nom de l&apos;organisation
-                </label>
-                <span className="text-[11px] font-semibold text-amber-700">
-                  Obligatoire
-                </span>
-              </div>
+              <FieldLabel
+                htmlFor="profile-org-nom"
+                required
+                className="mb-1.5"
+                labelClassName="text-xs font-bold text-[#0D2E1B]"
+              >
+                Nom de l&apos;organisation
+              </FieldLabel>
               <input
                 id="profile-org-nom"
                 name="organisation.nom"
@@ -160,17 +158,14 @@ export function ProfileForm({
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="profile-org-localisation"
-                  className="text-xs font-bold text-[#0D2E1B]"
-                >
-                  Localisation
-                </label>
-                <span className="text-[11px] font-semibold text-amber-700">
-                  Obligatoire
-                </span>
-              </div>
+              <FieldLabel
+                htmlFor="profile-org-localisation"
+                required
+                className="mb-1.5"
+                labelClassName="text-xs font-bold text-[#0D2E1B]"
+              >
+                Localisation
+              </FieldLabel>
               <input
                 id="profile-org-localisation"
                 name="organisation.localisation"
@@ -196,17 +191,14 @@ export function ProfileForm({
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="profile-org-latitude"
-                  className="text-xs font-bold text-[#0D2E1B]"
-                >
-                  Latitude
-                </label>
-                <span className="text-[11px] font-medium text-slate-500">
-                  Facultatif
-                </span>
-              </div>
+              <FieldLabel
+                htmlFor="profile-org-latitude"
+                optional
+                className="mb-1.5"
+                labelClassName="text-xs font-bold text-[#0D2E1B]"
+              >
+                Latitude
+              </FieldLabel>
               <input
                 id="profile-org-latitude"
                 name="organisation.latitude"
@@ -231,17 +223,14 @@ export function ProfileForm({
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="profile-org-longitude"
-                  className="text-xs font-bold text-[#0D2E1B]"
-                >
-                  Longitude
-                </label>
-                <span className="text-[11px] font-medium text-slate-500">
-                  Facultatif
-                </span>
-              </div>
+              <FieldLabel
+                htmlFor="profile-org-longitude"
+                optional
+                className="mb-1.5"
+                labelClassName="text-xs font-bold text-[#0D2E1B]"
+              >
+                Longitude
+              </FieldLabel>
               <input
                 id="profile-org-longitude"
                 name="organisation.longitude"
@@ -303,17 +292,14 @@ export function ProfileForm({
                 key={field.name}
                 className={isTextarea ? 'sm:col-span-2' : ''}
               >
-                <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                  <label
-                    htmlFor={fieldId}
-                    className="text-xs font-bold text-[#0D2E1B]"
-                  >
-                    {field.label}
-                  </label>
-                  <span className="text-[11px] font-medium text-slate-500">
-                    Facultatif
-                  </span>
-                </div>
+                <FieldLabel
+                  htmlFor={fieldId}
+                  optional
+                  className="mb-1.5"
+                  labelClassName="text-xs font-bold text-[#0D2E1B]"
+                >
+                  {field.label}
+                </FieldLabel>
 
                 {isTextarea ? (
                   <textarea

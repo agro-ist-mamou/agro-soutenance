@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { PhoneInput } from '@/components/forms/PhoneInput.jsx';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
@@ -164,13 +165,13 @@ export function RegisterPage() {
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-1.5">
         {/* Nom et Prénom */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="register-nom" className="sr-only">
+            <FieldLabel htmlFor="register-nom" required>
               Nom
-            </label>
+            </FieldLabel>
             <div
               className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
                 fieldErrors.nom
@@ -214,9 +215,9 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="register-prenom" className="sr-only">
+            <FieldLabel htmlFor="register-prenom" required>
               Prénom
-            </label>
+            </FieldLabel>
             <div
               className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
                 fieldErrors.prenom
@@ -262,9 +263,9 @@ export function RegisterPage() {
 
         {/* Adresse e-mail (facultatif) */}
         <div>
-          <label htmlFor="register-email" className="sr-only">
-            Adresse e-mail (facultatif)
-          </label>
+          <FieldLabel htmlFor="register-email" optional>
+            Adresse e-mail
+          </FieldLabel>
           <div
             className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.email || fieldErrors.identifiant
@@ -287,7 +288,7 @@ export function RegisterPage() {
               disabled={isSubmitting}
               onChange={(event) => updateField('email', event.target.value)}
               onBlur={() => handleBlur('email')}
-              placeholder="Adresse e-mail (facultatif)"
+              placeholder="Adresse e-mail"
               aria-invalid={Boolean(fieldErrors.email || fieldErrors.identifiant)}
               aria-describedby={
                 fieldErrors.email ? 'register-email-error' : undefined
@@ -308,9 +309,9 @@ export function RegisterPage() {
 
         {/* Téléphone avec sélecteur 245 pays et drapeaux SVG (+224 épinglé en premier) */}
         <div>
-          <label htmlFor="register-telephone" className="sr-only">
-            Téléphone (facultatif)
-          </label>
+          <FieldLabel htmlFor="register-telephone" optional>
+            Téléphone
+          </FieldLabel>
           <PhoneInput
             id="register-telephone"
             dialCode={form.dialCode}
@@ -319,7 +320,7 @@ export function RegisterPage() {
             onPhoneChange={(telephone) => updateField('telephone', telephone)}
             onBlur={() => handleBlur('telephone')}
             error={fieldErrors.telephone}
-            placeholder="Téléphone (facultatif)"
+            placeholder="Numéro de téléphone"
             disabled={isSubmitting}
           />
         </div>
@@ -349,9 +350,9 @@ export function RegisterPage() {
 
         {/* Mot de passe (sans jamais appliquer trim()) */}
         <div>
-          <label htmlFor="register-password" className="sr-only">
+          <FieldLabel htmlFor="register-password" required>
             Mot de passe
-          </label>
+          </FieldLabel>
           <div
             className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse
@@ -422,9 +423,9 @@ export function RegisterPage() {
 
         {/* Localisation */}
         <div>
-          <label htmlFor="register-localisation" className="sr-only">
-            Localisation (ex. : Mamou, Guinée)
-          </label>
+          <FieldLabel htmlFor="register-localisation" required>
+            Localisation
+          </FieldLabel>
           <div
             className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.localisation
@@ -473,9 +474,9 @@ export function RegisterPage() {
 
         {/* Langue */}
         <div>
-          <label htmlFor="register-langue" className="sr-only">
+          <FieldLabel htmlFor="register-langue" optional>
             Langue
-          </label>
+          </FieldLabel>
           <div
             className={`relative flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.codeLangue

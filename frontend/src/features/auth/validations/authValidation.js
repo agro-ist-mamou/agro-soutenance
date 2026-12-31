@@ -1,11 +1,38 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const OTP_PATTERN = /^\d{6}$/;
 
 export function stripOuterSpaces(value) {
   return value.trim();
 }
 
+export function normalizeRecoveryIdentifier(rawValue) {
+  const trimmed = stripOuterSpaces(rawValue ?? '');
+  if (!trimmed) {
+    return '';
+  }
+  if (trimmed.includes('@')) {
+    return trimmed.toLowerCase();
+  }
+  return trimmed.replace(/\s+/g, '');
+}
+
+export function isValidRecoveryIdentifier(value) {
+  if (!value || value.length > 150) {
+    return false;
+  }
+  if (value.includes('@')) {
+    return EMAIL_PATTERN.test(value);
+  }
+  // Validation locale basique d'un numéro de téléphone (chiffres, + ou 00 en tête, 8 à 15 chiffres)
+  if (!/^(?:\+|00)?\d+$/.test(value)) {
+    return false;
+  }
+  const digitsCount = value.replace(/\D/g, '').length;
+  return digitsCount >= 8 && digitsCount <= 15;
+}
+
 export function buildPhoneWithDialCode(dialCode, rawPhone) {
-  const cleaned = stripOuterSpaces(rawPhone);
+  const cleaned = stripOuterSpaces(rawPhone ?? '');
   if (!cleaned) {
     return undefined;
   }
@@ -138,7 +165,7 @@ export function mapServerFieldErrors(errors) {
 }
 
 export function resolveSupportedLanguage(codeLangue) {
-  // Lot 1 : le français est l'unique langue active ; toute autre valeur bascule sur 'fr'
+  // Le français est l'unique langue active ; toute autre valeur bascule sur 'fr'
   if (codeLangue === 'fr') {
     return 'fr';
   }
@@ -147,13 +174,14 @@ export function resolveSupportedLanguage(codeLangue) {
 
 export function validateForgotPasswordForm(input) {
   const fieldErrors = {};
-  const email = stripOuterSpaces(input.email ?? '').toLowerCase();
+  const identifiant = normalizeRecoveryIdentifier(input?.identifiant);
 
-  if (email.length === 0) {
-    fieldErrors.email = "L'adresse e-mail est obligatoire.";
-  } else if (email.length > 150 || !EMAIL_PATTERN.test(email)) {
-    fieldErrors.email =
-      'Veuillez saisir une adresse e-mail valide (150 caractères maximum).';
+  if (identifiant.length === 0) {
+    fieldErrors.identifiant =
+      "L'adresse e-mail ou le numéro de téléphone est obligatoire.";
+  } else if (!isValidRecoveryIdentifier(identifiant)) {
+    fieldErrors.identifiant =
+      'Veuillez saisir une adresse e-mail ou un numéro de téléphone valide.';
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -161,24 +189,62 @@ export function validateForgotPasswordForm(input) {
   }
 
   return {
-    payload: { email },
+    payload: { identifiant },
+    fieldErrors,
+  };
+}
+
+export function validateVerifyOtpForm(input) {
+  const fieldErrors = {};
+  const identifiant = normalizeRecoveryIdentifier(input?.identifiant);
+  const code = stripOuterSpaces(input?.code ?? '');
+
+  if (identifiant.length === 0) {
+    fieldErrors.identifiant =
+      "L'adresse e-mail ou le numéro de téléphone est obligatoire.";
+  } else if (!isValidRecoveryIdentifier(identifiant)) {
+    fieldErrors.identifiant =
+      'Veuillez saisir une adresse e-mail ou un numéro de téléphone valide.';
+  }
+
+  if (code.length === 0) {
+    fieldErrors.code = 'Le code de vérification est obligatoire.';
+  } else if (!OTP_PATTERN.test(code)) {
+    fieldErrors.code =
+      'Le code de vérification doit contenir exactement 6 chiffres.';
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  return {
+    payload: { identifiant, code },
     fieldErrors,
   };
 }
 
 export function validateResetPasswordForm(input) {
   const fieldErrors = {};
-  const token = stripOuterSpaces(input.token ?? '');
-  // Règle impérative : ne jamais appliquer trim() au mot de passe
-  const nouveauMotDePasse = input.nouveauMotDePasse ?? '';
-  const confirmationMotDePasse = input.confirmationMotDePasse ?? '';
+  const identifiant = normalizeRecoveryIdentifier(input?.identifiant);
+  const code = stripOuterSpaces(input?.code ?? '');
+  // Règle impérative du contrat : ne jamais appliquer trim() au mot de passe
+  const nouveauMotDePasse = input?.nouveauMotDePasse ?? '';
+  const confirmationMotDePasse = input?.confirmationMotDePasse ?? '';
 
-  if (token.length === 0) {
-    fieldErrors.token =
-      'Le code ou jeton de réinitialisation est obligatoire.';
-  } else if (token.length < 16 || token.length > 256) {
-    fieldErrors.token =
-      'Le format du jeton de réinitialisation semble invalide.';
+  if (identifiant.length === 0) {
+    fieldErrors.identifiant =
+      "L'adresse e-mail ou le numéro de téléphone est obligatoire.";
+  } else if (!isValidRecoveryIdentifier(identifiant)) {
+    fieldErrors.identifiant =
+      'Veuillez saisir une adresse e-mail ou un numéro de téléphone valide.';
+  }
+
+  if (code.length === 0) {
+    fieldErrors.code = 'Le code de vérification est obligatoire.';
+  } else if (!OTP_PATTERN.test(code)) {
+    fieldErrors.code =
+      'Le code de vérification doit contenir exactement 6 chiffres.';
   }
 
   if (nouveauMotDePasse.length < 8 || nouveauMotDePasse.length > 128) {
@@ -199,7 +265,105 @@ export function validateResetPasswordForm(input) {
   }
 
   return {
-    payload: { token, nouveauMotDePasse },
+    payload: { identifiant, code, nouveauMotDePasse },
     fieldErrors,
   };
+}
+
+function parseOptionalCoordinate(value) {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : Number.NaN;
+  }
+  const normalized = String(value ?? '').trim().replace(',', '.');
+  if (!normalized) {
+    return Number.NaN;
+  }
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : Number.NaN;
+}
+
+export function validateGoogleCompleteForm(input) {
+  const fieldErrors = {};
+
+  const prenom = stripOuterSpaces(input?.prenom ?? '');
+  const nom = stripOuterSpaces(input?.nom ?? '');
+  const localisation = stripOuterSpaces(input?.localisation ?? '');
+  const phoneRaw = stripOuterSpaces(input?.telephone ?? '');
+  const latRaw = stripOuterSpaces(String(input?.latitude ?? ''));
+  const lngRaw = stripOuterSpaces(String(input?.longitude ?? ''));
+
+  if (prenom.length < 1 || prenom.length > 100) {
+    fieldErrors.prenom =
+      prenom.length === 0
+        ? 'Le prénom est obligatoire.'
+        : 'Le prénom ne doit pas dépasser 100 caractères.';
+  }
+
+  if (nom.length < 1 || nom.length > 100) {
+    fieldErrors.nom =
+      nom.length === 0
+        ? 'Le nom est obligatoire.'
+        : 'Le nom ne doit pas dépasser 100 caractères.';
+  }
+
+  if (localisation.length < 1 || localisation.length > 200) {
+    fieldErrors.localisation =
+      localisation.length === 0
+        ? 'La localisation est obligatoire.'
+        : 'La localisation ne doit pas dépasser 200 caractères.';
+  }
+
+  const telephone = buildPhoneWithDialCode(input?.dialCode ?? '+224', phoneRaw);
+  if (telephone !== undefined) {
+    const digitsCount = telephone.replace(/\D/g, '').length;
+    if (digitsCount < 8 || digitsCount > 15) {
+      fieldErrors.telephone =
+        'Veuillez saisir un numéro de téléphone valide.';
+    }
+  }
+
+  let latitude;
+  let longitude;
+  const hasLat = latRaw.length > 0;
+  const hasLng = lngRaw.length > 0;
+  if (hasLat !== hasLng) {
+    const msg =
+      'La latitude et la longitude doivent être renseignées ensemble.';
+    fieldErrors.latitude = msg;
+    fieldErrors.longitude = msg;
+  } else if (hasLat && hasLng) {
+    const parsedLat = parseOptionalCoordinate(latRaw);
+    const parsedLng = parseOptionalCoordinate(lngRaw);
+    if (!Number.isFinite(parsedLat) || parsedLat < -90 || parsedLat > 90) {
+      fieldErrors.latitude = 'La latitude doit être un nombre entre -90 et 90.';
+    } else {
+      latitude = parsedLat;
+    }
+    if (!Number.isFinite(parsedLng) || parsedLng < -180 || parsedLng > 180) {
+      fieldErrors.longitude =
+        'La longitude doit être un nombre entre -180 et 180.';
+    } else {
+      longitude = parsedLng;
+    }
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  const payload = {
+    prenom,
+    nom,
+    localisation,
+    codeLangue: resolveSupportedLanguage(input?.codeLangue),
+  };
+  if (telephone !== undefined) {
+    payload.telephone = telephone;
+  }
+  if (latitude !== undefined && longitude !== undefined) {
+    payload.latitude = latitude;
+    payload.longitude = longitude;
+  }
+
+  return { payload, fieldErrors };
 }
