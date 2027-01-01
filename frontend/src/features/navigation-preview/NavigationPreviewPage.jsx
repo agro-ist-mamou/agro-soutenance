@@ -92,7 +92,7 @@ function PhoneFrame({ title, subtitle, children }) {
         <h3 className="text-[15.5px] font-bold text-[#10261A]">{title}</h3>
         <p className="mt-0.5 text-[12.5px] text-slate-600">{subtitle}</p>
       </div>
-      <div className="w-full max-w-[340px] overflow-hidden rounded-[2.2rem] border-[6px] border-[#0E2819] bg-[#F4F9F5] shadow-[0_22px_50px_-24px_rgba(20,83,45,0.45)]">
+      <div className="w-full max-w-85 overflow-hidden rounded-[2.2rem] border-[6px] border-[#0E2819] bg-[#F4F9F5] shadow-[0_22px_50px_-24px_rgba(20,83,45,0.45)]">
         <div
           aria-hidden="true"
           className="flex h-6 items-center justify-center bg-[#0E2819]"
@@ -114,8 +114,8 @@ function PublicMobileFrame() {
       title="Mobile public"
       subtitle="Menu hamburger et rubriques en accordéon"
     >
-      <div className="flex h-[620px] flex-col bg-[#F4F9F5]">
-        <div className="flex h-[60px] shrink-0 items-center justify-between border-b border-[#DCE8DF] bg-white px-4">
+      <div className="flex h-155 flex-col bg-[#F4F9F5]">
+        <div className="flex h-15 shrink-0 items-center justify-between border-b border-[#DCE8DF] bg-white px-4">
           <img
             src={logoUrl}
             alt="AGRO"
@@ -152,7 +152,7 @@ function PublicMobileFrame() {
                   if (!hasChildren) {
                     return (
                       <li key={item.id}>
-                        <div className="flex min-h-[42px] items-center gap-2.5 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A]">
+                        <div className="flex min-h-10.5 items-center gap-2.5 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A]">
                           <Icon
                             className="h-4 w-4 text-[#14532D]"
                             aria-hidden="true"
@@ -176,7 +176,7 @@ function PublicMobileFrame() {
                             current === item.id ? null : item.id,
                           )
                         }
-                        className={`flex min-h-[42px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
+                        className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
                       >
                         <span className="flex items-center gap-2.5">
                           <Icon
@@ -228,14 +228,14 @@ function PublicMobileFrame() {
               <div className="mt-3 grid gap-2 border-t border-slate-100 pt-3">
                 <Link
                   to="/login"
-                  className={`flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#14532D] text-[13px] font-semibold text-[#14532D] hover:bg-[#ECF7EE] ${FOCUS}`}
+                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full border border-[#14532D] text-[13px] font-semibold text-[#14532D] hover:bg-[#ECF7EE] ${FOCUS}`}
                 >
                   <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Connexion</span>
                 </Link>
                 <Link
                   to="/register"
-                  className={`flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#14532D] text-[13px] font-semibold text-white hover:bg-[#166534] ${FOCUS}`}
+                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full bg-[#14532D] text-[13px] font-semibold text-white hover:bg-[#166534] ${FOCUS}`}
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Créer un compte</span>
@@ -243,7 +243,7 @@ function PublicMobileFrame() {
               </div>
             </div>
           ) : (
-            <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#CBE0CF] bg-white/70 p-6 text-center">
+            <div className="flex h-full min-h-95 flex-col items-center justify-center rounded-2xl border border-dashed border-[#CBE0CF] bg-white/70 p-6 text-center">
               <p className="text-[13.5px] font-semibold text-[#14532D]">
                 Menu replié
               </p>
@@ -267,7 +267,7 @@ function ConnectedAccordionFrame() {
       title="Menu mobile connecté"
       subtitle="Accordéon complet des 13 rubriques"
     >
-      <div className="flex h-[620px] flex-col bg-[#F4F9F5]">
+      <div className="flex h-155 flex-col bg-[#F4F9F5]">
         <div className="flex shrink-0 items-center justify-between bg-[#14532D] px-4 py-3 text-white">
           <div>
             <p className="text-[13.5px] font-bold">Membre AGRO (aperçu)</p>
@@ -287,7 +287,7 @@ function ConnectedAccordionFrame() {
               if (!hasDropdown) {
                 return (
                   <li key={group.id}>
-                    <div className="flex min-h-[42px] items-center justify-between rounded-xl bg-[#E6F4E8] px-3 text-[13px] font-semibold text-[#14532D]">
+                    <div className="flex min-h-10.5 items-center justify-between rounded-xl bg-[#E6F4E8] px-3 text-[13px] font-semibold text-[#14532D]">
                       <span>{group.label}</span>
                       <span className="text-[10.5px] font-medium text-[#166534]">
                         Bientôt
@@ -310,7 +310,7 @@ function ConnectedAccordionFrame() {
                         current === group.id ? null : group.id,
                       )
                     }
-                    className={`flex min-h-[42px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
+                    className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
                   >
                     <span>{group.label}</span>
                     <ChevronDown
@@ -340,11 +340,11 @@ function ConnectedAccordionFrame() {
               );
             })}
 
-            <li className="flex min-h-[40px] items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
+            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
               <span>Paramètres (Langue, Vocal, 2FA)</span>
               <span className="text-[10.5px] text-slate-400">Bientôt</span>
             </li>
-            <li className="flex min-h-[40px] items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
+            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
               <span>Aide &amp; Support</span>
               <span className="text-[10.5px] text-slate-400">Bientôt</span>
             </li>
@@ -368,8 +368,8 @@ function QuickAccessMobileFrame() {
       title="Accès rapide connecté"
       subtitle="Raccourcis tactiles et barre de navigation basse"
     >
-      <div className="flex h-[620px] flex-col bg-[#F4F9F5]">
-        <div className="flex h-[58px] shrink-0 items-center justify-between border-b border-[#DCE8DF] bg-white px-4">
+      <div className="flex h-155 flex-col bg-[#F4F9F5]">
+        <div className="flex h-14.5 shrink-0 items-center justify-between border-b border-[#DCE8DF] bg-white px-4">
           <img
             src={logoUrl}
             alt="AGRO"
@@ -458,14 +458,14 @@ function QuickAccessMobileFrame() {
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex min-h-[56px] w-full cursor-pointer flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors ${FOCUS} ${
+                    className={`relative flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors ${FOCUS} ${
                       isActive ? 'text-[#14532D]' : 'text-slate-500'
                     }`}
                   >
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-3 top-0 h-[2.5px] rounded-b-full bg-[#16A34A]"
+                        className="absolute inset-x-3 top-0 h-[2.5px] rounded-b-full bg-agro-600"
                       />
                     ) : null}
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -491,8 +491,8 @@ export function NavigationPreviewPage() {
   return (
     <div className="min-h-screen bg-[#F3EFE2] text-[#16261B]">
       {/* Barre de contexte de la revue d'équipe */}
-      <div className="border-b border-[#C6D8C7] bg-[#FBF9F2]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="border-b border-[#C6D8C7] bg-agro-cream">
+        <div className="mx-auto flex max-w-350 flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <img
               src={logoUrl}
@@ -517,7 +517,7 @@ export function NavigationPreviewPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1400px] space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <main className="mx-auto max-w-350 space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {/* Bandeau de présentation et filtres */}
         <section aria-labelledby="preview-heading" className="space-y-6">
           <div className="max-w-3xl space-y-2.5">
@@ -588,7 +588,7 @@ export function NavigationPreviewPage() {
               </span>
             </div>
 
-            <div className="relative rounded-3xl border border-[#C6D8C7] bg-[#E4EFE5] p-4 sm:p-6 lg:min-h-[530px]">
+            <div className="relative rounded-3xl border border-[#C6D8C7] bg-agro-sage p-4 sm:p-6 lg:min-h-132.5">
               <PublicNavbar embedded initialOpenMenu="services" />
             </div>
           </section>
@@ -616,7 +616,7 @@ export function NavigationPreviewPage() {
               </span>
             </div>
 
-            <div className="relative rounded-3xl border border-[#C6D8C7] bg-[#E4EFE5] p-4 sm:p-6 xl:min-h-[520px]">
+            <div className="relative rounded-3xl border border-[#C6D8C7] bg-agro-sage p-4 sm:p-6 xl:min-h-130">
               <AuthenticatedNavbar embedded initialOpenPanel="activites" />
             </div>
           </section>
@@ -643,7 +643,7 @@ export function NavigationPreviewPage() {
               {ARCHITECTURE_COLUMNS.map((column) => (
                 <article
                   key={column.id}
-                  className="flex flex-col rounded-2xl border border-[#D8D1BD] bg-[#FBF9F2] p-5"
+                  className="flex flex-col rounded-2xl border border-[#D8D1BD] bg-agro-cream p-5"
                 >
                   <h3 className="border-b border-[#E6F1E8] pb-3 text-[16px] font-bold text-[#14532D]">
                     {column.title}
@@ -659,7 +659,7 @@ export function NavigationPreviewPage() {
                             <li key={item} className="flex items-start gap-2">
                               <span
                                 aria-hidden="true"
-                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-agro-600"
                               />
                               <span>{item}</span>
                             </li>
@@ -690,7 +690,7 @@ export function NavigationPreviewPage() {
               <span className="inline-flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[#16A34A]"
+                  className="h-2 w-2 rounded-full bg-agro-600"
                 />
                 Obligatoire (Docs 1, 2, 3)
               </span>

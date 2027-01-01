@@ -99,7 +99,7 @@ test('resolveApiErrorMessage preserves backend 404 messages and scopes fallback 
     resolveApiErrorMessage({
       statusCode: 404,
       bodyMessage: undefined,
-      path: '/auth/forgot-password',
+      path: '/auth/password/forgot',
     }),
     "Service d'authentification introuvable sur le serveur backend.",
   );

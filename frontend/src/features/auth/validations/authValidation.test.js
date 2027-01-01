@@ -2,12 +2,16 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildPhoneWithDialCode,
+  isValidRecoveryIdentifier,
   mapServerFieldErrors,
+  normalizeRecoveryIdentifier,
   resolveSupportedLanguage,
   validateForgotPasswordForm,
+  validateGoogleCompleteForm,
   validateLoginForm,
   validateRegisterForm,
   validateResetPasswordForm,
+  validateVerifyOtpForm,
 } from './authValidation.js';
 
 test('register: trims outer spaces on text fields, lowercases email, and never trims password', () => {
@@ -103,7 +107,7 @@ test('phone builder prefixes default dial code when omitted and preserves intern
   assert.equal(buildPhoneWithDialCode('+224', '   '), undefined);
 });
 
-test('language fallback always resolves to fr in lot 1', () => {
+test('language fallback always resolves to fr', () => {
   assert.equal(resolveSupportedLanguage('fr'), 'fr');
   assert.equal(resolveSupportedLanguage('en'), 'fr');
   assert.equal(resolveSupportedLanguage(null), 'fr');
@@ -121,45 +125,152 @@ test('mapServerFieldErrors keeps first error per field', () => {
   });
 });
 
-test('forgotPassword: validates email and normalizes case and outer spaces', () => {
-  const valid = validateForgotPasswordForm({ email: '  Moussa@AGRO.gn  ' });
-  assert.equal(Object.keys(valid.fieldErrors).length, 0);
-  assert.deepEqual(valid.payload, { email: 'moussa@agro.gn' });
-
-  const invalid = validateForgotPasswordForm({ email: '+224622000000' });
-  assert.equal(invalid.payload, undefined);
-  assert.ok(invalid.fieldErrors.email);
-
-  const empty = validateForgotPasswordForm({ email: '   ' });
-  assert.equal(empty.payload, undefined);
-  assert.ok(empty.fieldErrors.email);
+test('recovery identifier helper normalizes and validates email or phone', () => {
+  assert.equal(
+    normalizeRecoveryIdentifier('  Moussa@AGRO.gn  '),
+    'moussa@agro.gn',
+  );
+  assert.equal(normalizeRecoveryIdentifier(' +224 622 00 00 00 '), '+224622000000');
+  assert.equal(isValidRecoveryIdentifier('moussa@agro.gn'), true);
+  assert.equal(isValidRecoveryIdentifier('+224622000000'), true);
+  assert.equal(isValidRecoveryIdentifier('622000000'), true);
+  assert.equal(isValidRecoveryIdentifier('00224622000000'), true);
+  assert.equal(isValidRecoveryIdentifier('abc'), false);
+  assert.equal(isValidRecoveryIdentifier('1234'), false);
 });
 
-test('resetPassword: validates token length, password length without trim, and confirmation match', () => {
+test('forgotPassword: accepts email or phone under identifiant and rejects invalid values', () => {
+  const validEmail = validateForgotPasswordForm({
+    identifiant: '  Moussa@AGRO.gn  ',
+  });
+  assert.equal(Object.keys(validEmail.fieldErrors).length, 0);
+  assert.deepEqual(validEmail.payload, { identifiant: 'moussa@agro.gn' });
+
+  const validPhone = validateForgotPasswordForm({
+    identifiant: ' +224 622 00 00 00 ',
+  });
+  assert.equal(Object.keys(validPhone.fieldErrors).length, 0);
+  assert.deepEqual(validPhone.payload, { identifiant: '+224622000000' });
+
+  const invalid = validateForgotPasswordForm({ identifiant: 'pas-un-id' });
+  assert.equal(invalid.payload, undefined);
+  assert.ok(invalid.fieldErrors.identifiant);
+
+  const empty = validateForgotPasswordForm({ identifiant: '   ' });
+  assert.equal(empty.payload, undefined);
+  assert.ok(empty.fieldErrors.identifiant);
+});
+
+test('verifyOtp: requires valid identifiant and exactly 6 digits code', () => {
+  const valid = validateVerifyOtpForm({
+    identifiant: ' +224 622 00 00 00 ',
+    code: ' 482910 ',
+  });
+  assert.equal(Object.keys(valid.fieldErrors).length, 0);
+  assert.deepEqual(valid.payload, {
+    identifiant: '+224622000000',
+    code: '482910',
+  });
+
+  const shortCode = validateVerifyOtpForm({
+    identifiant: 'moussa@agro.gn',
+    code: '12345',
+  });
+  assert.equal(shortCode.payload, undefined);
+  assert.ok(shortCode.fieldErrors.code);
+
+  const alphaCode = validateVerifyOtpForm({
+    identifiant: 'moussa@agro.gn',
+    code: '12a456',
+  });
+  assert.equal(alphaCode.payload, undefined);
+  assert.ok(alphaCode.fieldErrors.code);
+});
+
+test('resetPassword: validates identifiant, 6-digit OTP, password length without trim, and confirmation match', () => {
   const valid = validateResetPasswordForm({
-    token: '  tok_1234567890abcdef  ',
+    identifiant: '  Moussa@AGRO.gn ',
+    code: ' 019283 ',
     nouveauMotDePasse: ' secret ',
     confirmationMotDePasse: ' secret ',
   });
   assert.equal(Object.keys(valid.fieldErrors).length, 0);
   assert.deepEqual(valid.payload, {
-    token: 'tok_1234567890abcdef',
+    identifiant: 'moussa@agro.gn',
+    code: '019283',
     nouveauMotDePasse: ' secret ',
   });
 
   const mismatch = validateResetPasswordForm({
-    token: 'tok_1234567890abcdef',
+    identifiant: 'moussa@agro.gn',
+    code: '019283',
     nouveauMotDePasse: 'motdepasse1',
     confirmationMotDePasse: 'motdepasse2',
   });
   assert.equal(mismatch.payload, undefined);
   assert.ok(mismatch.fieldErrors.confirmationMotDePasse);
 
-  const badToken = validateResetPasswordForm({
-    token: 'court',
+  const badCode = validateResetPasswordForm({
+    identifiant: 'moussa@agro.gn',
+    code: '1234',
     nouveauMotDePasse: 'motdepasse1',
     confirmationMotDePasse: 'motdepasse1',
   });
-  assert.equal(badToken.payload, undefined);
-  assert.ok(badToken.fieldErrors.token);
+  assert.equal(badCode.payload, undefined);
+  assert.ok(badCode.fieldErrors.code);
+});
+
+test('googleComplete: validates required fields, optional phone, paired GPS, and defaults language to fr', () => {
+  const minimal = validateGoogleCompleteForm({
+    prenom: ' Mamadou ',
+    nom: ' Diallo ',
+    localisation: ' Mamou ',
+    dialCode: '+224',
+    telephone: '',
+    latitude: '',
+    longitude: '',
+    codeLangue: '',
+  });
+  assert.equal(Object.keys(minimal.fieldErrors).length, 0);
+  assert.deepEqual(minimal.payload, {
+    prenom: 'Mamadou',
+    nom: 'Diallo',
+    localisation: 'Mamou',
+    codeLangue: 'fr',
+  });
+
+  const withGpsAndPhone = validateGoogleCompleteForm({
+    prenom: 'Mamadou',
+    nom: 'Diallo',
+    localisation: 'Mamou',
+    dialCode: '+224',
+    telephone: '622 10 20 30',
+    latitude: '10,37',
+    longitude: '-12.09',
+    codeLangue: 'fr',
+  });
+  assert.equal(Object.keys(withGpsAndPhone.fieldErrors).length, 0);
+  assert.deepEqual(withGpsAndPhone.payload, {
+    prenom: 'Mamadou',
+    nom: 'Diallo',
+    localisation: 'Mamou',
+    telephone: '+224622102030',
+    latitude: 10.37,
+    longitude: -12.09,
+    codeLangue: 'fr',
+  });
+
+  const halfGps = validateGoogleCompleteForm({
+    prenom: 'Mamadou',
+    nom: 'Diallo',
+    localisation: 'Mamou',
+    dialCode: '+224',
+    telephone: '',
+    latitude: '10.37',
+    longitude: '',
+    codeLangue: 'fr',
+  });
+  assert.equal(halfGps.payload, undefined);
+  assert.ok(halfGps.fieldErrors.latitude);
+  assert.ok(halfGps.fieldErrors.longitude);
 });

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/config/env.js';
 import { apiRequest } from '@/services/api/apiClient.js';
 import { API_ENDPOINTS } from '@/services/api/endpoints.js';
 
@@ -28,7 +29,7 @@ export const authApi = {
     });
   },
 
-  // Routes documentées pour l'équipe backend (non présentes dans le backend local actuel)
+  // Lot 3a — Récupération du mot de passe (OTP géré exclusivement par le backend)
   requestPasswordReset(payload) {
     return apiRequest(API_ENDPOINTS.AUTH.FORGOT_PASSWORD, {
       method: 'POST',
@@ -36,9 +37,8 @@ export const authApi = {
     });
   },
 
-  // Transmission volontaire du jeton dans le corps POST (jamais en paramètre GET d'URL)
-  verifyResetToken(payload) {
-    return apiRequest(API_ENDPOINTS.AUTH.VERIFY_RESET_TOKEN, {
+  verifyResetOtp(payload) {
+    return apiRequest(API_ENDPOINTS.AUTH.VERIFY_OTP, {
       method: 'POST',
       body: JSON.stringify(payload),
     });
@@ -46,6 +46,28 @@ export const authApi = {
 
   confirmPasswordReset(payload) {
     return apiRequest(API_ENDPOINTS.AUTH.RESET_PASSWORD, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // Lot 3b — Authentification Google OAuth 2.0 / OIDC + PKCE (backend)
+  getGoogleStartUrl({ action } = {}) {
+    const base = `${API_BASE_URL}${API_ENDPOINTS.AUTH.GOOGLE_START}`;
+    if (action === 'link') {
+      return `${base}?action=link`;
+    }
+    return base;
+  },
+
+  getGooglePending() {
+    return apiRequest(API_ENDPOINTS.AUTH.GOOGLE_PENDING, {
+      method: 'GET',
+    });
+  },
+
+  completeGoogleSignup(payload) {
+    return apiRequest(API_ENDPOINTS.AUTH.GOOGLE_COMPLETE, {
       method: 'POST',
       body: JSON.stringify(payload),
     });

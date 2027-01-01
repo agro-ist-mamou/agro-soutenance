@@ -44,7 +44,7 @@ function CornerLeavesSvg() {
     <svg
       viewBox="0 0 140 160"
       aria-hidden="true"
-      className="pointer-events-none absolute -left-5 -top-4 z-20 hidden w-[96px] select-none drop-shadow-[0_6px_12px_rgba(4,61,22,0.28)] md:block lg:w-[118px]"
+      className="pointer-events-none absolute -left-5 -top-4 z-20 hidden w-24 select-none drop-shadow-[0_6px_12px_rgba(4,61,22,0.28)] md:block lg:w-29.5"
     >
       <path
         d="M8 6C34 10 56 26 68 50C42 46 20 30 8 6Z"
@@ -176,17 +176,17 @@ export function ProfileChoiceShell({ children }) {
           />
         </svg>
 
-        <div className="relative mx-auto flex h-[62px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[66px] sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-15.5 w-full max-w-360 items-center justify-between gap-3 px-4 sm:h-16.5 sm:px-6 lg:px-8">
           {/* Logo officiel AGRO présenté sur pastille claire + devise */}
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <Link
               to="/"
-              className="inline-flex shrink-0 items-center rounded-xl bg-[#FBF9F2] px-2.5 py-1 shadow-[0_2px_10px_rgba(0,0,0,0.2)] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#043D16]"
+              className="inline-flex shrink-0 items-center rounded-xl bg-agro-cream px-2.5 py-1 shadow-[0_2px_10px_rgba(0,0,0,0.2)] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#043D16]"
             >
               <img
                 src={logoUrl}
                 alt="AGRO — Accueil"
-                className="h-[34px] w-auto object-contain sm:h-[40px]"
+                className="h-8.5 w-auto object-contain sm:h-10"
               />
             </Link>
 
@@ -234,7 +234,7 @@ export function ProfileChoiceShell({ children }) {
                 }
                 className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] sm:px-3 sm:text-[14.5px]"
               >
-                <HelpCircle className="h-[19px] w-[19px] shrink-0" aria-hidden="true" />
+                <HelpCircle className="h-4.75 w-4.75 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Aide</span>
               </button>
 
@@ -243,7 +243,7 @@ export function ProfileChoiceShell({ children }) {
                   id="profile-choice-help-popover"
                   role="dialog"
                   aria-label="Aide sur le choix des profils"
-                  className="absolute right-0 top-[50px] z-50 w-[300px] rounded-2xl border border-[#C6D8C7] bg-[#FBF9F2] p-4 text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)] sm:w-[330px]"
+                  className="absolute right-0 top-12.5 z-50 w-75 rounded-2xl border border-[#C6D8C7] bg-agro-cream p-4 text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)] sm:w-82.5"
                 >
                   <div className="flex items-start justify-between gap-2 border-b border-[#DDD6C2] pb-2.5">
                     <h2 className="text-[14px] font-extrabold text-[#064B1F]">
@@ -253,7 +253,7 @@ export function ProfileChoiceShell({ children }) {
                       type="button"
                       onClick={() => setOpenMenu(null)}
                       aria-label="Fermer l'aide"
-                      className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-[#E4EFE5] hover:text-[#064B1F]"
+                      className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-agro-sage hover:text-[#064B1F]"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -304,7 +304,7 @@ export function ProfileChoiceShell({ children }) {
                 }
                 className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D]"
               >
-                <User className="h-[22px] w-[22px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <User className="h-5.5 w-5.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <ChevronDown
                   className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
                     openMenu === 'account' ? 'rotate-180 text-[#E5F13D]' : ''
@@ -316,7 +316,7 @@ export function ProfileChoiceShell({ children }) {
               {openMenu === 'account' ? (
                 <div
                   id="profile-choice-account-menu"
-                  className="absolute right-0 top-[50px] z-50 w-[260px] overflow-hidden rounded-2xl border border-[#C6D8C7] bg-[#FBF9F2] text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)]"
+                  className="absolute right-0 top-12.5 z-50 w-65 overflow-hidden rounded-2xl border border-[#C6D8C7] bg-agro-cream text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)]"
                 >
                   <div className="border-b border-[#DDD6C2] bg-[#EDF5EE] px-4 py-3">
                     <p className="truncate text-[13.5px] font-bold text-[#064B1F]">
@@ -333,7 +333,7 @@ export function ProfileChoiceShell({ children }) {
                     <Link
                       to="/compte"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-[#E4EFE5]"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
                     >
                       <User className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                       <span>Mon compte</span>
@@ -343,7 +343,7 @@ export function ProfileChoiceShell({ children }) {
                       <Link
                         to="/profils/selection"
                         onClick={() => setOpenMenu(null)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-[#E4EFE5]"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
                       >
                         <Users className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                         <span>Mes profils ({profiles.length})</span>
@@ -358,7 +358,7 @@ export function ProfileChoiceShell({ children }) {
                           setOpenMenu(null);
                           void navigate('/compte');
                         }}
-                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-semibold text-[#064B1F] transition-colors hover:bg-[#E4EFE5]"
+                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-semibold text-[#064B1F] transition-colors hover:bg-agro-sage"
                       >
                         <Sprout className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                         <span>Naviguer sans profil actif</span>
@@ -403,9 +403,9 @@ export function ProfileChoiceShell({ children }) {
           backgroundPosition: 'center center',
         }}
       >
-        <div className="relative z-10 w-full max-w-[1360px]">
+        <div className="relative z-10 w-full max-w-340">
           <CornerLeavesSvg />
-          <div className="rounded-[24px] border border-white/80 bg-[#FAFBF9]/95 px-4 pb-5 pt-4 shadow-[0_24px_60px_-14px_rgba(4,48,18,0.34)] backdrop-blur-[2px] sm:rounded-[28px] sm:px-7 sm:pb-6 sm:pt-5 lg:px-9">
+          <div className="rounded-3xl border border-white/80 bg-[#FAFBF9]/95 px-4 pb-5 pt-4 shadow-[0_24px_60px_-14px_rgba(4,48,18,0.34)] backdrop-blur-[2px] sm:rounded-[28px] sm:px-7 sm:pb-6 sm:pt-5 lg:px-9">
             {children}
           </div>
         </div>
@@ -418,7 +418,7 @@ export function ProfileChoiceShell({ children }) {
           viewBox="0 0 1440 54"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="block h-[26px] w-full sm:h-[34px]"
+          className="block h-6.5 w-full sm:h-8.5"
         >
           <path
             d="M0 30 C160 4, 340 4, 520 26 C720 50, 960 52, 1180 24 C1290 10, 1380 8, 1440 16 L1440 54 L0 54 Z"
@@ -431,7 +431,7 @@ export function ProfileChoiceShell({ children }) {
         </svg>
 
         <div className="bg-[#043D16] px-4 pb-3.5 pt-1 text-white sm:px-6 lg:px-8">
-          <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 lg:flex-row lg:gap-6">
+          <div className="mx-auto flex w-full max-w-360 flex-col items-center justify-between gap-4 lg:flex-row lg:gap-6">
             {/* Trois engagements clés */}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-[13.5px] font-semibold sm:text-[14.5px] lg:justify-start">
               <span className="inline-flex items-center gap-2.5">

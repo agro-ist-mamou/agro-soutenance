@@ -86,7 +86,7 @@ function NavIcon({ name, className = 'h-4 w-4 shrink-0' }) {
 
 function ProfileActionRow({ item, onNavigate, isMobile = false }) {
   const rowClasses = isMobile
-    ? `flex min-h-[48px] items-center gap-3 rounded-lg px-3 transition-colors duration-150 ${FOCUS}`
+    ? `flex min-h-12 items-center gap-3 rounded-lg px-3 transition-colors duration-150 ${FOCUS}`
     : `flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors duration-150 ${FOCUS}`;
 
   if (item.to) {
@@ -100,7 +100,7 @@ function ProfileActionRow({ item, onNavigate, isMobile = false }) {
           name={item.icon}
           className={
             isMobile
-              ? 'h-[18px] w-[18px] shrink-0 text-[#15803D]'
+              ? 'h-4.5 w-4.5 shrink-0 text-[#15803D]'
               : 'mt-0.5 h-4 w-4 shrink-0 text-[#15803D]'
           }
         />
@@ -129,7 +129,7 @@ function ProfileActionRow({ item, onNavigate, isMobile = false }) {
       aria-disabled="true"
       className={
         isMobile
-          ? 'flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]'
+          ? 'flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]'
           : 'flex items-start gap-2.5 rounded-lg px-2.5 py-2 opacity-80'
       }
     >
@@ -313,8 +313,8 @@ export function AuthenticatedNavbar({
     : 'fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-5 sm:pt-3';
 
   const headerClass = embedded
-    ? 'mx-auto w-full rounded-full border border-[#C6D8C7] bg-[#FBF9F2]'
-    : `mx-auto w-full max-w-[1440px] rounded-full border bg-[#FBF9F2]/96 backdrop-blur-md transition-all duration-200 ${
+    ? 'mx-auto w-full rounded-full border border-[#C6D8C7] bg-agro-cream'
+    : `mx-auto w-full max-w-360 rounded-full border bg-agro-cream/96 backdrop-blur-md transition-all duration-200 ${
         scrolled
           ? 'border-[#AEC8B0] shadow-[0_14px_34px_-10px_rgba(7,59,26,0.34)]'
           : 'border-[#C6D8C7] shadow-[0_10px_28px_-10px_rgba(11,77,34,0.24)]'
@@ -323,7 +323,7 @@ export function AuthenticatedNavbar({
   return (
     <div ref={rootRef} className={wrapperClass}>
       <header className={headerClass}>
-        <div className="flex h-[64px] items-center justify-between gap-2 px-4 sm:h-[68px] sm:px-5 xl:px-6">
+        <div className="flex h-16 items-center justify-between gap-2 px-4 sm:h-17 sm:px-5 xl:px-6">
           {/* Logo AGRO officiel conservé tel quel */}
           <div className="flex shrink-0 items-center">
             <Link
@@ -337,7 +337,7 @@ export function AuthenticatedNavbar({
               <img
                 src={logoUrl}
                 alt="AGRO — Accueil"
-                className="h-[40px] w-auto object-contain sm:h-[44px]"
+                className="h-10 w-auto object-contain sm:h-11"
               />
             </Link>
           </div>
@@ -361,7 +361,7 @@ export function AuthenticatedNavbar({
                 {pathname === '/' ? (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-1 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-[#0B6B19]"
+                    className="absolute bottom-1 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-[#0B6B19]"
                   />
                 ) : null}
               </Link>
@@ -397,7 +397,7 @@ export function AuthenticatedNavbar({
                     {isOpen ? (
                       <div
                         id={`simple-menu-${section.id}`}
-                        className="absolute left-0 top-[56px] z-50 w-[340px] rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]"
+                        className="absolute left-0 top-14 z-50 w-85 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]"
                       >
                         <ul className="space-y-1">
                           {section.items.map((sub) => (
@@ -427,6 +427,30 @@ export function AuthenticatedNavbar({
                             </li>
                           ))}
                         </ul>
+                        <div className="mt-2.5 border-t border-[#E2E8F0] pt-2.5">
+                          <p className="px-2 text-[11.5px] leading-snug text-[#475569]">
+                            La consultation publique reste libre. Les actions métier
+                            réservées nécessitent un profil validé.
+                          </p>
+                          <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
+                            {section.id === 'services' || section.id === 'communaute' ? (
+                              <Link
+                                to={`/#${section.id}`}
+                                onClick={() => setOpenPanel(null)}
+                                className={`inline-flex h-8 items-center rounded-full border border-[#C6D8C7] px-3 text-[12px] font-semibold text-agro-900 transition-colors hover:bg-[#EAF6E6] ${FOCUS}`}
+                              >
+                                Voir la rubrique publique
+                              </Link>
+                            ) : null}
+                            <Link
+                              to="/profils/ajouter"
+                              onClick={() => setOpenPanel(null)}
+                              className={`inline-flex h-8 items-center rounded-full bg-[#0B6B19] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#095514] ${FOCUS}`}
+                            >
+                              Compléter mon profil métier
+                            </Link>
+                          </div>
+                        </div>
                       </div>
                     ) : null}
                   </div>
@@ -494,13 +518,13 @@ export function AuthenticatedNavbar({
                       key={group.id}
                       type="button"
                       aria-disabled="true"
-                      className={`relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13.5px] font-semibold text-[#0B4D22] ${FOCUS}`}
+                      className={`relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13.5px] font-semibold text-agro-900 ${FOCUS}`}
                     >
                       <NavIcon name={group.icon} className="h-4 w-4 text-[#15803D]" />
                       <span>{group.label}</span>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-3 -bottom-[16px] h-[2px] rounded-full bg-[#15803D]"
+                        className="absolute inset-x-3 -bottom-4 h-0.5 rounded-full bg-[#15803D]"
                       />
                     </button>
                   );
@@ -534,8 +558,8 @@ export function AuthenticatedNavbar({
                     {isOpen ? (
                       <div
                         id={`auth-menu-${group.id}`}
-                        className={`absolute left-0 top-[56px] z-50 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)] ${
-                          group.sections.length > 1 ? 'w-[500px]' : 'w-[300px]'
+                        className={`absolute left-0 top-14 z-50 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)] ${
+                          group.sections.length > 1 ? 'w-125' : 'w-75'
                         }`}
                       >
                         <div
@@ -605,7 +629,7 @@ export function AuthenticatedNavbar({
                   title="Notifications — Bientôt disponible"
                   className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-[#94A3B8]"
                 >
-                  <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <Bell className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -615,7 +639,7 @@ export function AuthenticatedNavbar({
                   title="Messagerie — Bientôt disponible"
                   className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-[#94A3B8]"
                 >
-                  <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -625,7 +649,7 @@ export function AuthenticatedNavbar({
                   title="Aide — Bientôt disponible"
                   className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-[#94A3B8]"
                 >
-                  <HelpCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <HelpCircle className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
               </>
             ) : (
@@ -642,14 +666,14 @@ export function AuthenticatedNavbar({
                     onClick={() => toggle('notifications')}
                     className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#172B20] ${FOCUS} ${
                       openPanel === 'notifications'
-                        ? 'bg-[#F8FAFC] text-[#0B4D22]'
+                        ? 'bg-[#F8FAFC] text-agro-900'
                         : ''
                     }`}
                   >
-                    <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <Bell className="h-4.5 w-4.5" aria-hidden="true" />
                   </button>
                   {openPanel === 'notifications' ? (
-                    <div className="absolute right-0 top-[54px] z-50 w-[300px] rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
+                    <div className="absolute right-0 top-13.5 z-50 w-75 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
                       <div className="flex items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-2">
                         <h3 className="text-[13.5px] font-semibold text-[#172B20]">
                           {NOTIFICATIONS_MENU.title}
@@ -680,14 +704,14 @@ export function AuthenticatedNavbar({
                     onClick={() => toggle('messagerie')}
                     className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#172B20] ${FOCUS} ${
                       openPanel === 'messagerie'
-                        ? 'bg-[#F8FAFC] text-[#0B4D22]'
+                        ? 'bg-[#F8FAFC] text-agro-900'
                         : ''
                     }`}
                   >
-                    <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
                   </button>
                   {openPanel === 'messagerie' ? (
-                    <div className="absolute right-0 top-[54px] z-50 w-[290px] rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
+                    <div className="absolute right-0 top-13.5 z-50 w-72.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
                       <div className="flex items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-2">
                         <h3 className="text-[13.5px] font-semibold text-[#172B20]">
                           {MESSAGES_MENU.title}
@@ -716,14 +740,14 @@ export function AuthenticatedNavbar({
                     aria-expanded={openPanel === 'aide'}
                     onClick={() => toggle('aide')}
                     className={`inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13px] font-medium text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#172B20] ${FOCUS} ${
-                      openPanel === 'aide' ? 'bg-[#F8FAFC] text-[#0B4D22]' : ''
+                      openPanel === 'aide' ? 'bg-[#F8FAFC] text-agro-900' : ''
                     }`}
                   >
-                    <HelpCircle className="h-[17px] w-[17px]" aria-hidden="true" />
+                    <HelpCircle className="h-4.25 w-4.25" aria-hidden="true" />
                     <span>Aide</span>
                   </button>
                   {openPanel === 'aide' ? (
-                    <div className="absolute right-0 top-[54px] z-50 w-[270px] rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
+                    <div className="absolute right-0 top-13.5 z-50 w-67.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]">
                       <h3 className="border-b border-[#E2E8F0] pb-2 text-[13.5px] font-semibold text-[#172B20]">
                         {HELP_MENU.title}
                       </h3>
@@ -779,24 +803,24 @@ export function AuthenticatedNavbar({
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B4D22] text-[12px] font-semibold text-white"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-agro-900 text-[12px] font-semibold text-white"
                 >
                   {summary ? summary.initial : 'M'}
                 </span>
                 {summary ? (
                   <span className="min-w-0 text-left leading-tight">
                     <span className="flex items-center gap-1">
-                      <span className="max-w-[112px] truncate text-[13px] font-semibold text-[#172B20]">
+                      <span className="max-w-28 truncate text-[13px] font-semibold text-[#172B20]">
                         {summary.shortName}
                       </span>
                       {summary.isAdmin ? (
                         <ShieldCheck
-                          className="h-3.5 w-3.5 shrink-0 text-[#0B4D22]"
+                          className="h-3.5 w-3.5 shrink-0 text-agro-900"
                           aria-hidden="true"
                         />
                       ) : null}
                     </span>
-                    <span className="block max-w-[120px] truncate text-[11px] font-medium text-[#64748B]">
+                    <span className="block max-w-30 truncate text-[11px] font-medium text-[#64748B]">
                       {summary.compactProfileLabel}
                     </span>
                   </span>
@@ -817,7 +841,7 @@ export function AuthenticatedNavbar({
                 <div
                   ref={profilePanelRef}
                   id="auth-menu-profil"
-                  className="absolute right-0 top-[56px] z-50 w-[320px] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]"
+                  className="absolute right-0 top-14 z-50 w-[320px] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_16px_38px_-14px_rgba(11,77,34,0.16)]"
                 >
                   {isLive && summary && groupedProfileItems ? (
                     <>
@@ -826,7 +850,7 @@ export function AuthenticatedNavbar({
                         <div className="flex items-start gap-3">
                           <span
                             aria-hidden="true"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B4D22] text-[14px] font-semibold text-white"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-agro-900 text-[14px] font-semibold text-white"
                           >
                             {summary.initial}
                           </span>
@@ -853,7 +877,7 @@ export function AuthenticatedNavbar({
                         {summary.isAdmin ? (
                           <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2">
                             <ShieldCheck
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0B4D22]"
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-agro-900"
                               aria-hidden="true"
                             />
                             <div className="min-w-0">
@@ -1051,7 +1075,7 @@ export function AuthenticatedNavbar({
           className={
             embedded
               ? 'mt-2 rounded-xl border border-[#E2E8F0] bg-white p-3 xl:hidden'
-              : 'fixed inset-0 top-[86px] z-40 flex justify-end sm:top-[92px] xl:hidden'
+              : 'fixed inset-0 top-21.5 z-40 flex justify-end sm:top-23 xl:hidden'
           }
         >
           {!embedded ? (
@@ -1074,7 +1098,7 @@ export function AuthenticatedNavbar({
             className={
               embedded
                 ? 'w-full'
-                : 'relative z-10 flex h-full w-full max-w-[420px] flex-col border-l border-[#E2E8F0] bg-white shadow-xl'
+                : 'relative z-10 flex h-full w-full max-w-105 flex-col border-l border-[#E2E8F0] bg-white shadow-xl'
             }
           >
             {/* En-tête identité utilisateur */}
@@ -1082,7 +1106,7 @@ export function AuthenticatedNavbar({
               <div className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B4D22] text-[14px] font-semibold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-agro-900 text-[14px] font-semibold text-white"
                 >
                   {summary ? summary.initial : 'M'}
                 </span>
@@ -1111,7 +1135,7 @@ export function AuthenticatedNavbar({
               {summary?.isAdmin ? (
                 <div className="mt-3 flex items-start gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2">
                   <ShieldCheck
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0B4D22]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-agro-900"
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
@@ -1145,10 +1169,10 @@ export function AuthenticatedNavbar({
                         <Link
                           to="/"
                           onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-[48px] items-center gap-3 rounded-lg px-3 text-[14.5px] font-semibold text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
+                          className={`flex min-h-12 items-center gap-3 rounded-lg px-3 text-[14.5px] font-semibold text-[#172B20] transition-colors hover:bg-[#F8FAFC] ${FOCUS}`}
                         >
                           <Home
-                            className="h-[18px] w-[18px] text-[#15803D]"
+                            className="h-4.5 w-4.5 text-[#15803D]"
                             aria-hidden="true"
                           />
                           <span>Accueil</span>
@@ -1216,12 +1240,12 @@ export function AuthenticatedNavbar({
                                   current === section.id ? null : section.id,
                                 )
                               }
-                              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-[14.5px] font-medium text-[#172B20] hover:bg-[#F8FAFC] ${FOCUS}`}
+                              className={`flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-[14.5px] font-medium text-[#172B20] hover:bg-[#F8FAFC] ${FOCUS}`}
                             >
                               <span className="flex items-center gap-3">
                                 <NavIcon
                                   name={section.icon}
-                                  className="h-[18px] w-[18px] text-[#64748B]"
+                                  className="h-4.5 w-4.5 text-[#64748B]"
                                 />
                                 <span>{section.label}</span>
                               </span>
@@ -1246,6 +1270,29 @@ export function AuthenticatedNavbar({
                                     </span>
                                   </li>
                                 ))}
+                                <li className="mt-1.5 border-t border-[#E2E8F0] pt-2">
+                                  <p className="text-[11.5px] leading-snug text-[#475569]">
+                                    Consultation publique libre. Actions métier réservées à un profil.
+                                  </p>
+                                  <div className="mt-2 flex flex-wrap gap-2">
+                                    {section.id === 'services' || section.id === 'communaute' ? (
+                                      <Link
+                                        to={`/#${section.id}`}
+                                        onClick={() => setMobileOpen(false)}
+                                        className={`inline-flex h-8 items-center rounded-full border border-[#C6D8C7] px-3 text-[12px] font-semibold text-agro-900 ${FOCUS}`}
+                                      >
+                                        Voir sur l&apos;accueil
+                                      </Link>
+                                    ) : null}
+                                    <Link
+                                      to="/profils/ajouter"
+                                      onClick={() => setMobileOpen(false)}
+                                      className={`inline-flex h-8 items-center rounded-full bg-[#0B6B19] px-3 text-[12px] font-semibold text-white ${FOCUS}`}
+                                    >
+                                      Compléter mon profil
+                                    </Link>
+                                  </div>
+                                </li>
                               </ul>
                             ) : null}
                           </li>
@@ -1260,12 +1307,12 @@ export function AuthenticatedNavbar({
                             <li key={group.id}>
                               <div
                                 aria-disabled="true"
-                                className="flex min-h-[46px] items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[14px] font-medium text-[#64748B]"
+                                className="flex min-h-11.5 items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[14px] font-medium text-[#64748B]"
                               >
                                 <span className="flex items-center gap-3">
                                   <NavIcon
                                     name={group.icon}
-                                    className="h-[18px] w-[18px] text-[#94A3B8]"
+                                    className="h-4.5 w-4.5 text-[#94A3B8]"
                                   />
                                   <span>{group.label}</span>
                                 </span>
@@ -1292,12 +1339,12 @@ export function AuthenticatedNavbar({
                                   current === group.id ? null : group.id,
                                 )
                               }
-                              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-[14.5px] font-medium text-[#172B20] hover:bg-[#F8FAFC] ${FOCUS}`}
+                              className={`flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-[14.5px] font-medium text-[#172B20] hover:bg-[#F8FAFC] ${FOCUS}`}
                             >
                               <span className="flex items-center gap-3">
                                 <NavIcon
                                   name={group.icon}
-                                  className="h-[18px] w-[18px] text-[#15803D]"
+                                  className="h-4.5 w-4.5 text-[#15803D]"
                                 />
                                 <span>{group.label}</span>
                               </span>
@@ -1353,7 +1400,7 @@ export function AuthenticatedNavbar({
                     ))}
                     <li
                       aria-disabled="true"
-                      className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]"
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]"
                     >
                       <span>Notifications &amp; Messagerie</span>
                       <span className="shrink-0 text-[11px] font-medium text-[#94A3B8]">
@@ -1362,7 +1409,7 @@ export function AuthenticatedNavbar({
                     </li>
                     <li
                       aria-disabled="true"
-                      className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]"
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-[#64748B]"
                     >
                       <span>Aide &amp; Support</span>
                       <span className="shrink-0 text-[11px] font-medium text-[#94A3B8]">
@@ -1373,13 +1420,13 @@ export function AuthenticatedNavbar({
                 </section>
               ) : (
                 <ul className="space-y-1 border-t border-[#E2E8F0] pt-2">
-                  <li className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 text-[13.5px] text-[#64748B]">
+                  <li className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 text-[13.5px] text-[#64748B]">
                     <span>Paramètres (Langue, Vocal, Hors ligne, 2FA)</span>
                     <span className="shrink-0 text-[11px] text-[#94A3B8]">
                       Bientôt
                     </span>
                   </li>
-                  <li className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-3 text-[13.5px] text-[#64748B]">
+                  <li className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 text-[13.5px] text-[#64748B]">
                     <span>Aide &amp; Support</span>
                     <span className="shrink-0 text-[11px] text-[#94A3B8]">
                       Bientôt
@@ -1414,7 +1461,7 @@ export function AuthenticatedNavbar({
                   type="button"
                   disabled={authState.isLoggingOut}
                   onClick={() => void handleLogoutClick()}
-                  className={`flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 text-[14.5px] font-semibold text-[#B91C1C] transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`}
+                  className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 text-[14.5px] font-semibold text-[#B91C1C] transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`}
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   <span>
@@ -1452,16 +1499,16 @@ export function AuthenticatedNavbar({
                       <Link
                         to={targetTo}
                         aria-current={isCurrent ? 'page' : undefined}
-                        className={`relative flex min-h-[60px] w-full flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${FOCUS} ${
+                        className={`relative flex min-h-15 w-full flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${FOCUS} ${
                           isCurrent
-                            ? 'text-[#0B4D22]'
+                            ? 'text-agro-900'
                             : 'text-[#64748B] hover:text-[#172B20]'
                         }`}
                       >
                         {isCurrent ? (
                           <span
                             aria-hidden="true"
-                            className="absolute inset-x-4 top-0 h-[2px] rounded-b-full bg-[#15803D]"
+                            className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-[#15803D]"
                           />
                         ) : null}
                         <NavIcon name={tab.icon} className="h-5 w-5" />
@@ -1476,7 +1523,7 @@ export function AuthenticatedNavbar({
                     <div
                       aria-disabled="true"
                       title={`${tab.label} — Bientôt disponible`}
-                      className="flex min-h-[60px] w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-[#94A3B8]"
+                      className="flex min-h-15 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-[#94A3B8]"
                     >
                       <NavIcon name={tab.icon} className="h-5 w-5" />
                       <span>{tab.label}</span>
@@ -1493,14 +1540,14 @@ export function AuthenticatedNavbar({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setActiveBottomTab(tab.id)}
-                    className={`relative flex min-h-[60px] w-full cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${FOCUS} ${
-                      active ? 'text-[#0B4D22]' : 'text-[#64748B]'
+                    className={`relative flex min-h-15 w-full cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${FOCUS} ${
+                      active ? 'text-agro-900' : 'text-[#64748B]'
                     }`}
                   >
                     {active ? (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-4 top-0 h-[2px] rounded-b-full bg-[#15803D]"
+                        className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-[#15803D]"
                       />
                     ) : null}
                     <NavIcon name={tab.icon} className="h-5 w-5" />

@@ -8,7 +8,8 @@ import {
   Mail,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
 import { SocialAuthBar } from '../components/SocialAuthBar.jsx';
@@ -22,9 +23,24 @@ import {
   validateLoginForm,
 } from '../validations/authValidation.js';
 
+const GOOGLE_STATUS_MESSAGES = {
+  suspendu: 'Ce compte est suspendu. Contactez le support AGRO.',
+  banni: 'Ce compte est banni.',
+  'compte-existant':
+    "Cette adresse e-mail est déjà associée à un compte AGRO. Connectez-vous avec votre identifiant habituel pour lier Google depuis votre compte.",
+  annule: "La connexion avec Google a été annulée.",
+  erreur:
+    "La connexion avec Google n'a pas pu aboutir. Veuillez réessayer ou utiliser votre identifiant AGRO.",
+};
+
 export function LoginPage() {
   const { login, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const googleStatus = searchParams.get('google');
+  const googleMessage = googleStatus
+    ? GOOGLE_STATUS_MESSAGES[googleStatus] ?? GOOGLE_STATUS_MESSAGES.erreur
+    : null;
 
   const [initialEmail] = useState(() => loadRememberedEmail());
   const [form, setForm] = useState({
@@ -55,6 +71,11 @@ export function LoginPage() {
     setGlobalError(null);
     if (authNotice) {
       clearAuthNotice();
+    }
+    if (googleStatus) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('google');
+      setSearchParams(nextParams, { replace: true });
     }
     if (touched[key] || fieldErrors[key]) {
       setFieldErrors(computeVisibleErrors(nextForm, touched));
@@ -104,7 +125,7 @@ export function LoginPage() {
 
     try {
       await login(payload);
-      await navigate('/compte', { replace: true });
+      await navigate('/profils/ajouter', { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError) {
         if (error.errors.length > 0) {
@@ -121,7 +142,7 @@ export function LoginPage() {
     }
   }
 
-  const displayedBanner = globalError ?? authNotice;
+  const displayedBanner = globalError ?? googleMessage ?? authNotice;
 
   return (
     <AuthLayout variant="login">
@@ -147,18 +168,18 @@ export function LoginPage() {
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {/* Email ou numéro de téléphone */}
         <div>
-          <label htmlFor="login-identifiant" className="sr-only">
-            Email ou numéro de téléphone
-          </label>
+          <FieldLabel htmlFor="login-identifiant" required>
+            Adresse e-mail ou numéro de téléphone
+          </FieldLabel>
           <div
-            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.identifiant
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Mail
-              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.75 w-4.75 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -196,18 +217,18 @@ export function LoginPage() {
 
         {/* Mot de passe (sans trim(), sans contrainte de 8 caractères au login) */}
         <div>
-          <label htmlFor="login-password" className="sr-only">
+          <FieldLabel htmlFor="login-password" required>
             Mot de passe
-          </label>
+          </FieldLabel>
           <div
-            className={`flex h-[46px] items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11.5 items-center rounded-[10px] border bg-white px-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Lock
-              className="mr-2.5 h-[19px] w-[19px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.75 w-4.75 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -243,9 +264,9 @@ export function LoginPage() {
               className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0B6B2C] transition-colors hover:bg-[#F0FDF4] hover:text-[#075B31] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
             >
               {showPassword ? (
-                <Eye className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <Eye className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+                <EyeOff className="h-4.75 w-4.75" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -260,12 +281,11 @@ export function LoginPage() {
           ) : null}
         </div>
 
-        {/* Se souvenir de moi (e-mail uniquement) + Mot de passe oublié ? */}
+        {/* Se souvenir de moi + Mot de passe oublié ? */}
         <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
           <label
             htmlFor="login-remember"
-            className="inline-flex items-start gap-2 cursor-pointer select-none"
-            title="Mémorise uniquement l'adresse e-mail dans localStorage (jamais le mot de passe ni le numéro de téléphone)."
+            className="inline-flex items-center gap-2 cursor-pointer select-none"
           >
             <input
               id="login-remember"
@@ -274,13 +294,10 @@ export function LoginPage() {
               checked={rememberEmail}
               disabled={isSubmitting}
               onChange={handleRememberChange}
-              className="mt-0.5 h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
+              className="h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
             />
-            <span className="text-[13px] leading-snug text-[#0B2D17]">
-              <span className="font-semibold">Se souvenir de moi</span>
-              <span className="block text-[11px] font-normal text-slate-500">
-                E-mail uniquement (localStorage)
-              </span>
+            <span className="text-[13.5px] font-semibold text-[#0B2D17]">
+              Se souvenir de moi
             </span>
           </label>
 
@@ -295,16 +312,16 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-1 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4.75 w-4.75 animate-spin" aria-hidden="true" />
               <span>Connexion en cours...</span>
             </>
           ) : (
             <>
-              <LogIn className="h-[19px] w-[19px]" strokeWidth={2.2} aria-hidden="true" />
+              <LogIn className="h-4.75 w-4.75" strokeWidth={2.2} aria-hidden="true" />
               <span>Se connecter</span>
             </>
           )}

@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router';
 import { useAuth } from '@/features/auth/hooks/useAuth.js';
 
-export function PublicRoute({ children }) {
+export function PublicRoute({ children, redirectTo = '/' }) {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -21,7 +21,7 @@ export function PublicRoute({ children }) {
   }
 
   if (user) {
-    return <Navigate to="/compte" replace />;
+    return <Navigate to={redirectTo} replace />;
   }
 
   return <>{children}</>;

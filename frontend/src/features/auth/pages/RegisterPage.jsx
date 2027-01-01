@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { FieldLabel } from '@/components/forms/FieldLabel.jsx';
 import { PhoneInput } from '@/components/forms/PhoneInput.jsx';
 import { AuthLayout } from '@/layouts/AuthLayout.jsx';
 import { ApiRequestError } from '@/services/api/apiClient.js';
@@ -107,7 +108,7 @@ export function RegisterPage() {
 
     try {
       await register(payload);
-      await navigate('/compte', { replace: true });
+      await navigate('/profils/ajouter', { replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError) {
         const knownFields = new Set([
@@ -164,22 +165,22 @@ export function RegisterPage() {
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-1.5">
         {/* Nom et Prénom */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="register-nom" className="sr-only">
+            <FieldLabel htmlFor="register-nom" required>
               Nom
-            </label>
+            </FieldLabel>
             <div
-              className={`flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+              className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
                 fieldErrors.nom
                   ? 'border-red-500 focus-within:border-red-600'
                   : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
               }`}
             >
               <User
-                className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+                className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -214,18 +215,18 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="register-prenom" className="sr-only">
+            <FieldLabel htmlFor="register-prenom" required>
               Prénom
-            </label>
+            </FieldLabel>
             <div
-              className={`flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+              className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
                 fieldErrors.prenom
                   ? 'border-red-500 focus-within:border-red-600'
                   : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
               }`}
             >
               <User
-                className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+                className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -262,18 +263,18 @@ export function RegisterPage() {
 
         {/* Adresse e-mail (facultatif) */}
         <div>
-          <label htmlFor="register-email" className="sr-only">
-            Adresse e-mail (facultatif)
-          </label>
+          <FieldLabel htmlFor="register-email" optional>
+            Adresse e-mail
+          </FieldLabel>
           <div
-            className={`flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.email || fieldErrors.identifiant
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Mail
-              className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -287,7 +288,7 @@ export function RegisterPage() {
               disabled={isSubmitting}
               onChange={(event) => updateField('email', event.target.value)}
               onBlur={() => handleBlur('email')}
-              placeholder="Adresse e-mail (facultatif)"
+              placeholder="Adresse e-mail"
               aria-invalid={Boolean(fieldErrors.email || fieldErrors.identifiant)}
               aria-describedby={
                 fieldErrors.email ? 'register-email-error' : undefined
@@ -308,9 +309,9 @@ export function RegisterPage() {
 
         {/* Téléphone avec sélecteur 245 pays et drapeaux SVG (+224 épinglé en premier) */}
         <div>
-          <label htmlFor="register-telephone" className="sr-only">
-            Téléphone (facultatif)
-          </label>
+          <FieldLabel htmlFor="register-telephone" optional>
+            Téléphone
+          </FieldLabel>
           <PhoneInput
             id="register-telephone"
             dialCode={form.dialCode}
@@ -319,7 +320,7 @@ export function RegisterPage() {
             onPhoneChange={(telephone) => updateField('telephone', telephone)}
             onBlur={() => handleBlur('telephone')}
             error={fieldErrors.telephone}
-            placeholder="Téléphone (facultatif)"
+            placeholder="Numéro de téléphone"
             disabled={isSubmitting}
           />
         </div>
@@ -337,7 +338,7 @@ export function RegisterPage() {
           <p className="flex items-center gap-2 py-0.5 text-[12.5px] sm:text-[13px] font-semibold text-[#0B2D17]">
             <span
               aria-hidden="true"
-              className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#008A2A] font-serif text-[12px] font-bold italic leading-none text-white"
+              className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#008A2A] font-serif text-[12px] font-bold italic leading-none text-white"
             >
               i
             </span>
@@ -349,18 +350,18 @@ export function RegisterPage() {
 
         {/* Mot de passe (sans jamais appliquer trim()) */}
         <div>
-          <label htmlFor="register-password" className="sr-only">
+          <FieldLabel htmlFor="register-password" required>
             Mot de passe
-          </label>
+          </FieldLabel>
           <div
-            className={`flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.motDePasse
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Lock
-              className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -396,9 +397,9 @@ export function RegisterPage() {
               className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0B6B2C] transition-colors hover:bg-[#F0FDF4] hover:text-[#075B31] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A]"
             >
               {showPassword ? (
-                <Eye className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                <Eye className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <EyeOff className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                <EyeOff className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -422,18 +423,18 @@ export function RegisterPage() {
 
         {/* Localisation */}
         <div>
-          <label htmlFor="register-localisation" className="sr-only">
-            Localisation (ex. : Mamou, Guinée)
-          </label>
+          <FieldLabel htmlFor="register-localisation" required>
+            Localisation
+          </FieldLabel>
           <div
-            className={`flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.localisation
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <MapPin
-              className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -473,18 +474,18 @@ export function RegisterPage() {
 
         {/* Langue */}
         <div>
-          <label htmlFor="register-langue" className="sr-only">
+          <FieldLabel htmlFor="register-langue" optional>
             Langue
-          </label>
+          </FieldLabel>
           <div
-            className={`relative flex h-[44px] items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
+            className={`relative flex h-11 items-center rounded-[10px] border bg-white px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[#008A2A]/20 ${
               fieldErrors.codeLangue
                 ? 'border-red-500 focus-within:border-red-600'
                 : 'border-[#CFD8D2] hover:border-[#A8BFAF] focus-within:border-[#008A2A]'
             }`}
           >
             <Globe
-              className="mr-2.5 h-[18px] w-[18px] shrink-0 text-[#0B6B2C]"
+              className="mr-2.5 h-4.5 w-4.5 shrink-0 text-[#0B6B2C]"
               strokeWidth={1.9}
               aria-hidden="true"
             />
@@ -523,16 +524,16 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1.5 flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-1.5 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-[19px] w-[19px] animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4.75 w-4.75 animate-spin" aria-hidden="true" />
               <span>Création du compte...</span>
             </>
           ) : (
             <>
-              <UserPlus className="h-[19px] w-[19px]" strokeWidth={2.2} aria-hidden="true" />
+              <UserPlus className="h-4.75 w-4.75" strokeWidth={2.2} aria-hidden="true" />
               <span>Créer mon compte</span>
             </>
           )}

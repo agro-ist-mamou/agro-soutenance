@@ -179,7 +179,7 @@ export const FIELD_CAPABILITIES = [
     iconName: 'ShieldCheck',
     title: 'Authentification sécurisée active',
     description:
-      'Le lot 1 déjà opérationnel protège les comptes avec hachage Argon2, session JWT par cookie HttpOnly et validation stricte des profils.',
+      'Vos données personnelles et vos transactions sont protégées par un système de sécurité avancé, garantissant un accès fiable et confidentiel à votre espace.',
   },
 ];
 

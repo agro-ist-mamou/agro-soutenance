@@ -21,15 +21,15 @@ export function ServiceCard({ service }) {
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-[20px] border border-[#C6D8C7] bg-[#FBF9F2] shadow-[0_10px_28px_-18px_rgba(7,59,26,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EAB308] hover:shadow-[0_16px_36px_-18px_rgba(7,59,26,0.3)] ${
+      className={`group flex flex-col overflow-hidden rounded-[20px] border border-[#C6D8C7] bg-agro-cream shadow-[0_10px_28px_-18px_rgba(7,59,26,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-agro-gold hover:shadow-[0_16px_36px_-18px_rgba(7,59,26,0.3)] ${
         service.featured ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : ''
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-gradient-to-br from-[#0B4D22] via-[#0D6E23] to-[#65A30D] ${
+        className={`relative overflow-hidden bg-linear-to-br from-[#0B4D22] via-[#0D6E23] to-[#65A30D] ${
           service.featured
-            ? 'aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:h-full'
-            : 'aspect-[4/3] lg:h-[210px] lg:aspect-auto'
+            ? 'aspect-16/10 lg:col-span-7 lg:aspect-auto lg:h-full'
+            : 'aspect-16/11 lg:h-62.5 lg:aspect-auto'
         }`}
       >
         {!imageError ? (
@@ -39,12 +39,14 @@ export function ServiceCard({ service }) {
             loading={service.featured ? 'eager' : 'lazy'}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+              service.id === 'conseils-agricoles' ? 'object-[50%_18%]' : 'object-center'
+            }`}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-[#FBF9F2]">
-            <Icon className="h-10 w-10 text-[#FBF9F2]/90" aria-hidden="true" />
-            <span className="text-sm font-medium text-[#FBF9F2]/95">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-agro-cream">
+            <Icon className="h-10 w-10 text-agro-cream/90" aria-hidden="true" />
+            <span className="text-sm font-medium text-agro-cream/95">
               {service.title}
             </span>
           </div>
@@ -57,7 +59,7 @@ export function ServiceCard({ service }) {
         }`}
       >
         <div>
-          <p className="text-xs font-semibold text-[#0D6E23]">
+          <p className="text-xs font-semibold text-agro-700">
             <span className="tabular-nums">{service.number.replace(/\.$/, '')}</span>
             <span className="mx-2 text-[#B8CAB9]" aria-hidden="true">
               ·
@@ -66,7 +68,7 @@ export function ServiceCard({ service }) {
           </p>
 
           <h3
-            className={`mt-2 font-bold tracking-tight text-[#0B4D22] ${
+            className={`mt-2 font-bold tracking-tight text-agro-900 ${
               service.featured ? 'text-2xl lg:text-[26px] lg:leading-tight' : 'text-[19px] leading-snug'
             }`}
           >
