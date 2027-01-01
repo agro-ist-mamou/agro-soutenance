@@ -34,10 +34,22 @@ class Limite implements CanActivate {
   }
 }
 
-export const limiteInscription = new Limite('REGISTER', 20, 60, (req) => `${req.ip}`);
-
-export const limiteConnexion = new Limite('LOGIN', 10, 15, (req) => {
+// Identifiant normalisé : email en minuscules, téléphone en E.164, sinon valeur brute en minuscules
+function identifiantNormalise(req: Request) {
   const saisi = String(req.body?.identifiant ?? '').trim();
-  const id = saisi.includes('@') ? saisi.toLowerCase() : (normaliserTelephone(saisi) ?? saisi.toLowerCase());
-  return `${req.ip}|${id}`;
-});
+  return saisi.includes('@') ? saisi.toLowerCase() : (normaliserTelephone(saisi) ?? saisi.toLowerCase());
+}
+
+const parIp = (req: Request) => `${req.ip}`;
+const parIpEtIdentifiant = (req: Request) => `${req.ip}|${identifiantNormalise(req)}`;
+
+// Lot 1
+export const limiteInscription = new Limite('REGISTER', 20, 60, parIp);
+export const limiteConnexion = new Limite('LOGIN', 10, 15, parIpEtIdentifiant);
+
+// Lot 3a (contrat, section 4)
+export const limiteForgotIpIdentifiant = new Limite('FORGOT', 5, 15, parIpEtIdentifiant);
+export const limiteForgotIdentifiant = new Limite('FORGOT_ID', 10, 60, identifiantNormalise);
+export const limiteForgotIp = new Limite('FORGOT_IP', 20, 60, parIp);
+export const limiteVerifyOtp = new Limite('VERIFY', 10, 15, parIpEtIdentifiant);
+export const limiteReset = new Limite('RESET', 10, 15, parIpEtIdentifiant);

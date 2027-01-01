@@ -4,7 +4,9 @@ import { JwtModule } from '@nestjs/jwt';
 import { PrismaModule } from '../prisma/prisma.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { AuthGuard } from './auth.guard';
+import { ENVOI_CODE, choisirEnvoiCode } from './password/envoi-code';
+import { PasswordController } from './password/password.controller';
+import { PasswordService } from './password/password.service';
 
 @Module({
   imports: [
@@ -17,8 +19,13 @@ import { AuthGuard } from './auth.guard';
       }),
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, AuthGuard],
+  controllers: [AuthController, PasswordController],
+  providers: [
+    AuthService,
+    PasswordService,
+    // Faux envoi en développement ; démarrage refusé en production sans fournisseur réel
+    { provide: ENVOI_CODE, useFactory: choisirEnvoiCode },
+  ],
   exports: [JwtModule],
 })
 export class AuthModule {}

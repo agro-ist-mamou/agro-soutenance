@@ -51,8 +51,10 @@ model Utilisateur {
   dateInscription DateTime     @default(now()) @map("date_inscription") @db.Date
   photoProfil     String?      @map("photo_profil") @db.VarChar(255)
 
-  langue  Langue   @relation(fields: [idLangue], references: [idLangue], onDelete: Restrict)
-  profils Profil[]
+  langue              Langue    @relation(fields: [idLangue], references: [idLangue], onDelete: Restrict)
+  profils             Profil[]
+  motDePasseModifieLe DateTime? @map("mot_de_passe_modifie_le") @db.Timestamptz(3)
+  codesOtp            CodeOtp[]
 
   @@map("utilisateur")
 }
@@ -159,4 +161,26 @@ model Ong {
   organisation Organisation @relation(fields: [idProfil], references: [idProfil], onDelete: Restrict)
 
   @@map("ong")
+}
+
+enum CanalOtp {
+  EMAIL
+  SMS
+
+  @@map("canal_otp")
+}
+
+model CodeOtp {
+  idCodeOtp      Int      @id @default(autoincrement()) @map("id_code_otp")
+  idUtilisateur  Int      @map("id_utilisateur")
+  codeHash       String   @map("code_hash") @db.VarChar(255)
+  canal          CanalOtp
+  dateCreation   DateTime @default(now()) @map("date_creation") @db.Timestamptz(3)
+  dateExpiration DateTime @map("date_expiration") @db.Timestamptz(3)
+  tentatives     Int      @default(0)
+  utilise        Boolean  @default(false)
+
+  utilisateur Utilisateur @relation(fields: [idUtilisateur], references: [idUtilisateur], onDelete: Restrict)
+
+  @@map("code_otp")
 }

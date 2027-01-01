@@ -19,12 +19,29 @@ export class AuthGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext) {
     const req = context.switchToHttp().getRequest<RequeteConnectee>();
+    const res = context.switchToHttp().getResponse<Response>();
 
-    let sub: string;
-    try {
-      ({ sub } = await this.jwt.verifyAsync<{ sub: string }>(req.cookies?.[NOM_COOKIE]));
-    } catch {
-      throw nonConnecte(); // cookie absent, invalide ou expiré
+   const token = req.cookies?.[NOM_COOKIE];
+
+if (typeof token !== 'string') {
+  throw nonConnecte();
+}
+
+let payload: Record<string, unknown>;
+
+try {
+  payload = await this.jwt.verifyAsync<Record<string, unknown>>(token);
+} catch {
+  throw nonConnecte();
+}
+
+if (Array.isArray(payload)) {
+  throw nonConnecte();
+}
+
+const { sub, iat } = payload;
+    if (typeof sub !== 'string' || typeof iat !== 'number' || !Number.isSafeInteger(iat) || iat <= 0) {
+      throw nonConnecte();
     }
 
     const id = Number(sub);
@@ -37,8 +54,14 @@ export class AuthGuard implements CanActivate {
     });
     if (!u) throw nonConnecte();
 
+    // Session émise avant (ou pendant la même seconde que) le dernier changement de mot de passe : refusée
+    if (u.motDePasseModifieLe && iat <= Math.floor(u.motDePasseModifieLe.getTime() / 1000)) {
+      res.clearCookie(NOM_COOKIE, optionsCookie);
+      throw nonConnecte();
+    }
+
     if (u.statutCompte !== 'ACTIF') {
-      context.switchToHttp().getResponse<Response>().clearCookie(NOM_COOKIE, optionsCookie);
+      res.clearCookie(NOM_COOKIE, optionsCookie);
       const etat = u.statutCompte === 'BANNI' ? 'banni' : 'suspendu';
       throw new ForbiddenException({ statusCode: 403, message: `Ce compte est ${etat}` });
     }
