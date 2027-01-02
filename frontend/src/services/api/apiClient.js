@@ -81,6 +81,9 @@ export function resolveApiErrorMessage({ statusCode, bodyMessage, path = '' }) {
     if (path.startsWith('/profils')) {
       return 'Profil introuvable';
     }
+    if (path.startsWith('/engins')) {
+      return 'Engin introuvable';
+    }
     if (path.startsWith('/auth/')) {
       return "Service d'authentification introuvable sur le serveur backend.";
     }
@@ -95,7 +98,9 @@ export async function apiRequest(path, options = {}) {
 
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
-  if (options.body !== undefined && !headers.has('Content-Type')) {
+  const isFormData =
+    typeof FormData !== 'undefined' && options.body instanceof FormData;
+  if (options.body !== undefined && !isFormData && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 

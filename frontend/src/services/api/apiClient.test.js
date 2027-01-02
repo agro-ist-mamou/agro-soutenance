@@ -107,6 +107,14 @@ test('resolveApiErrorMessage preserves backend 404 messages and scopes fallback 
     resolveApiErrorMessage({
       statusCode: 404,
       bodyMessage: undefined,
+      path: '/engins/42',
+    }),
+    'Engin introuvable',
+  );
+  assert.equal(
+    resolveApiErrorMessage({
+      statusCode: 404,
+      bodyMessage: undefined,
       path: '/autre-ressource',
     }),
     'Ressource introuvable.',

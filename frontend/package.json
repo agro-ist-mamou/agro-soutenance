@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/features/auth/validations/authValidation.test.js src/features/auth/utils/rememberMeStorage.test.js src/services/api/apiClient.test.js src/components/navigation/navigationSchema.test.js src/components/navigation/navigationState.test.js src/features/profiles/utils/activeProfileStorage.test.js src/features/profiles/validations/profileValidation.test.js src/features/profiles/api/profilesApi.test.js src/features/profiles/utils/profileDiff.test.js",
+    "test": "node --test src/features/auth/validations/authValidation.test.js src/features/auth/utils/rememberMeStorage.test.js src/services/api/apiClient.test.js src/components/navigation/navigationSchema.test.js src/components/navigation/navigationState.test.js src/features/profiles/utils/activeProfileStorage.test.js src/features/profiles/validations/profileValidation.test.js src/features/profiles/api/profilesApi.test.js src/features/profiles/utils/profileDiff.test.js src/features/engins/validations/enginValidation.test.js src/features/engins/utils/enginPermissions.test.js src/features/engins/api/enginsApi.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

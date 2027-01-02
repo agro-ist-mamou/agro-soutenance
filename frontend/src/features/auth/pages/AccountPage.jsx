@@ -15,6 +15,7 @@ import {
   Plus,
   ShieldCheck,
   SlidersHorizontal,
+  Tractor,
   UserCheck,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -244,24 +245,24 @@ export function AccountPage() {
               <div className="flex items-center gap-4 sm:gap-5">
                 <div
                   aria-hidden="true"
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-xl font-extrabold text-[#F7F8F1] shadow-[0_10px_24px_-10px_rgba(6,75,46,0.65)] ring-4 ring-white sm:h-18 sm:w-18 sm:text-2xl"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-xl font-bold text-[#F7F8F1] shadow-[0_10px_24px_-10px_rgba(6,75,46,0.65)] ring-4 ring-white sm:h-18 sm:w-18 sm:text-2xl"
                 >
                   {initials}
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-2.5 py-0.5 text-[11.5px] font-bold text-white shadow-xs">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-2.5 py-0.5 text-agro-caption font-bold text-white shadow-xs">
                       <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                       <span>Compte actif</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#C6D8C7] bg-white/90 px-2.5 py-0.5 text-[11.5px] font-semibold tabular-nums text-[#064B2E]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#C6D8C7] bg-white/90 px-2.5 py-0.5 text-agro-caption font-semibold tabular-nums text-[#064B2E]">
                       <Hash className="h-3 w-3 text-[#138A4B]" aria-hidden="true" />
                       <span>ID #{user.id}</span>
                     </span>
                   </div>
 
-                  <h1 className="mt-1.5 truncate text-[clamp(1.45rem,2.6vw,2rem)] font-extrabold tracking-tight text-[#064B2E]">
+                  <h1 className="mt-1.5 truncate text-agro-page font-bold tracking-tight text-[#064B2E]">
                     {user.prenom} {user.nom}
                   </h1>
                   <p className="mt-0.5 text-xs font-medium text-[#45534B] sm:text-sm">
@@ -307,7 +308,7 @@ export function AccountPage() {
                           {item.label}
                         </dt>
                         <dd
-                          className={`mt-1 wrap-break-word text-[14.5px] leading-snug ${
+                          className={`mt-1 wrap-break-word text-agro-body leading-snug ${
                             item.isEmpty
                               ? 'font-medium italic text-[#6B7A6F]'
                               : 'font-bold text-[#064B2E]'
@@ -342,7 +343,7 @@ export function AccountPage() {
                   <Briefcase className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
                   <span>Mes profils métier</span>
                 </span>
-                <h2 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#064B2E]">
+                <h2 className="mt-2.5 text-xl font-bold tracking-tight text-[#064B2E]">
                   Gérer vos espaces d&apos;activité
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#45534B]">
@@ -432,16 +433,16 @@ export function AccountPage() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-[16px] font-extrabold text-[#064B2E]">
+                          <h3 className="text-base font-bold text-[#064B2E]">
                             {meta?.label ?? profile.type}
                           </h3>
                           {isActive ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-0.5 text-agro-caption font-bold text-white">
                               <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                               Actif
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-full bg-[#E6EDE5] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#45534B]">
+                            <span className="inline-flex items-center rounded-full bg-[#E6EDE5] px-2.5 py-0.5 text-agro-caption font-semibold text-[#45534B]">
                               Inactif
                             </span>
                           )}
@@ -490,6 +491,52 @@ export function AccountPage() {
                 </p>
               </div>
             )}
+          </section>
+
+          {/* Accès rapide Lot 4 : Engins agricoles */}
+          <section className="rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 p-6 shadow-[0_20px_50px_-24px_rgba(2,61,37,0.28)] sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#064B2E] to-[#138A4B] text-white shadow-xs">
+                  <Tractor className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="text-lg font-bold tracking-tight text-[#064B2E]">
+                    Engins agricoles
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-[#45534B]">
+                    Parcourez le catalogue de location, gérez vos engins, leurs disponibilités et leurs photos.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  to="/engins"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#064B2E]/30 bg-[#E7F4E4] px-4 text-xs font-bold text-[#064B2E] transition-colors hover:bg-[#D4EED0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                >
+                  <span>Catalogue d&apos;engins</span>
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  to="/engins/mes"
+                  className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-[#C6D8C7] bg-white px-4 text-xs font-semibold text-[#064B2E] transition-colors hover:bg-[#EFF7F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                >
+                  Mes engins
+                </Link>
+
+                {profiles.some((p) => p.type === 'PROPRIETAIRE') ? (
+                  <Link
+                    to="/engins/nouveau"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-5 text-xs font-bold text-white shadow-xs transition-colors hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B]"
+                  >
+                    <Plus className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
+                    <span>Publier un engin</span>
+                  </Link>
+                ) : null}
+              </div>
+            </div>
           </section>
         </main>
 

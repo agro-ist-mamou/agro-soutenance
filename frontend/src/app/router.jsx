@@ -8,6 +8,13 @@ import {
   RegisterPage,
   ResetPasswordPage,
 } from '@/features/auth';
+import {
+  EnginCreatePage,
+  EnginDetailPage,
+  EnginEditPage,
+  EnginsCatalogPage,
+  MyEnginsPage,
+} from '@/features/engins';
 import { HomePage } from '@/features/home';
 import { NavigationPreviewPage } from '@/features/navigation-preview/NavigationPreviewPage.jsx';
 import {
@@ -63,6 +70,46 @@ export function AppRouter() {
           element={
             <ProtectedRoute>
               <ProfileDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/engins"
+          element={
+            <ProtectedRoute>
+              <EnginsCatalogPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/engins/mes"
+          element={
+            <ProtectedRoute>
+              <MyEnginsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/engins/nouveau"
+          element={
+            <ProtectedRoute>
+              <EnginCreatePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/engins/:id/modifier"
+          element={
+            <ProtectedRoute>
+              <EnginEditPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/engins/:id"
+          element={
+            <ProtectedRoute>
+              <EnginDetailPage />
             </ProtectedRoute>
           }
         />
