@@ -4,7 +4,7 @@ import type { Response } from 'express';
 import { AuthGuard } from './auth.guard';
 import type { RequeteConnectee } from './auth.guard';
 import { AuthService } from './auth.service';
-import { NOM_COOKIE, optionsCookie } from './cookie';
+import { effacerSessionCookie, ouvrirSessionCookie } from './cookie';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { versReponse } from './utilisateur-reponse';
@@ -21,7 +21,7 @@ export class AuthController {
   @UseGuards(limiteInscription)
   async inscrire(@Body() dto: RegisterDto, @Res({ passthrough: true }) res: Response) {
     const user = await this.auth.inscrire(dto);
-    await this.ouvrirSession(res, user.id);
+    await ouvrirSessionCookie(res, this.jwt, user.id);
     return { user };
   }
 
@@ -30,7 +30,7 @@ export class AuthController {
   @HttpCode(200)
   async connecter(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const user = await this.auth.connecter(dto);
-    await this.ouvrirSession(res, user.id);
+    await ouvrirSessionCookie(res, this.jwt, user.id);
     return { user };
   }
 
@@ -43,15 +43,6 @@ export class AuthController {
   @Post('logout')
   @HttpCode(204)
   deconnecter(@Res({ passthrough: true }) res: Response) {
-    res.clearCookie(NOM_COOKIE, optionsCookie);
-  }
-
-  private async ouvrirSession(res: Response, id: number) {
-    const jeton = await this.jwt.signAsync({ sub: String(id) });
-    res.cookie(NOM_COOKIE, jeton, {
-      ...optionsCookie,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    effacerSessionCookie(res);
   }
 }

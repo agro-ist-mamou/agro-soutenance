@@ -42,7 +42,7 @@ model Utilisateur {
   prenom          String       @db.VarChar(100)
   email           String?      @unique @db.VarChar(150)
   telephone       String?      @unique @db.VarChar(20)
-  motDePasseHash  String       @map("mot_de_passe_hash") @db.VarChar(255)
+  motDePasseHash  String?      @map("mot_de_passe_hash") @db.VarChar(255)
   localisation    String       @db.VarChar(200)
   latitude        Decimal?     @db.Decimal(10, 7)
   longitude       Decimal?     @db.Decimal(10, 7)
@@ -55,6 +55,7 @@ model Utilisateur {
   profils             Profil[]
   motDePasseModifieLe DateTime? @map("mot_de_passe_modifie_le") @db.Timestamptz(3)
   codesOtp            CodeOtp[]
+  comptesExternes     CompteExterne[]
 
   @@map("utilisateur")
 }
@@ -183,4 +184,25 @@ model CodeOtp {
   utilisateur Utilisateur @relation(fields: [idUtilisateur], references: [idUtilisateur], onDelete: Restrict)
 
   @@map("code_otp")
+}
+
+enum FournisseurExterne {
+  GOOGLE
+
+  @@map("fournisseur_externe")
+}
+
+model CompteExterne {
+  idCompteExterne    Int         @id @default(autoincrement()) @map("id_compte_externe")
+  idUtilisateur      Int         @map("id_utilisateur")
+  fournisseur        FournisseurExterne
+  identifiantExterne String      @map("identifiant_externe") @db.VarChar(255)
+  emailExterne       String?     @map("email_externe") @db.VarChar(150)
+  dateLiaison        DateTime    @default(now()) @map("date_liaison") @db.Timestamptz(3)
+
+  utilisateur Utilisateur @relation(fields: [idUtilisateur], references: [idUtilisateur], onDelete: Restrict)
+
+  @@unique([fournisseur, identifiantExterne])
+  @@unique([idUtilisateur, fournisseur])
+  @@map("compte_externe")
 }

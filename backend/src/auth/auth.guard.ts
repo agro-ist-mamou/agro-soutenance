@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable, Unauthor
 import { JwtService } from '@nestjs/jwt';
 import type { Request, Response } from 'express';
 import { PrismaService } from '../prisma/prisma.service';
-import { NOM_COOKIE, optionsCookie } from './cookie';
+import { effacerSessionCookie, NOM_COOKIE } from './cookie';
 import { INCLURE_UTILISATEUR } from './utilisateur-reponse';
 import type { UtilisateurComplet } from './utilisateur-reponse';
 
@@ -20,26 +20,29 @@ export class AuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext) {
     const req = context.switchToHttp().getRequest<RequeteConnectee>();
     const res = context.switchToHttp().getResponse<Response>();
+    const u = await this.verifierEtChargerUtilisateur(req, res);
+    req.utilisateur = u;
+    return true;
+  }
 
-   const token = req.cookies?.[NOM_COOKIE];
+  async verifierEtChargerUtilisateur(req: Request, res: Response): Promise<UtilisateurComplet> {
+    const token = req.cookies?.[NOM_COOKIE];
+    if (typeof token !== 'string') {
+      throw nonConnecte();
+    }
 
-if (typeof token !== 'string') {
-  throw nonConnecte();
-}
+    let payload: Record<string, unknown>;
+    try {
+      payload = await this.jwt.verifyAsync<Record<string, unknown>>(token);
+    } catch {
+      throw nonConnecte();
+    }
 
-let payload: Record<string, unknown>;
+    if (Array.isArray(payload) || payload.type !== undefined) {
+      throw nonConnecte();
+    }
 
-try {
-  payload = await this.jwt.verifyAsync<Record<string, unknown>>(token);
-} catch {
-  throw nonConnecte();
-}
-
-if (Array.isArray(payload)) {
-  throw nonConnecte();
-}
-
-const { sub, iat } = payload;
+    const { sub, iat } = payload;
     if (typeof sub !== 'string' || typeof iat !== 'number' || !Number.isSafeInteger(iat) || iat <= 0) {
       throw nonConnecte();
     }
@@ -56,17 +59,16 @@ const { sub, iat } = payload;
 
     // Session émise avant (ou pendant la même seconde que) le dernier changement de mot de passe : refusée
     if (u.motDePasseModifieLe && iat <= Math.floor(u.motDePasseModifieLe.getTime() / 1000)) {
-      res.clearCookie(NOM_COOKIE, optionsCookie);
+      effacerSessionCookie(res);
       throw nonConnecte();
     }
 
     if (u.statutCompte !== 'ACTIF') {
-      res.clearCookie(NOM_COOKIE, optionsCookie);
+      effacerSessionCookie(res);
       const etat = u.statutCompte === 'BANNI' ? 'banni' : 'suspendu';
       throw new ForbiddenException({ statusCode: 403, message: `Ce compte est ${etat}` });
     }
 
-    req.utilisateur = u;
-    return true;
+    return u;
   }
 }

@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, HttpException } from '@nestjs/common';
 import type { Request } from 'express';
 import { normaliserTelephone } from './utils/phone.util';
 
-class Limite implements CanActivate {
+export class Limite implements CanActivate {
   private compteurs = new Map<string, { nombre: number; fin: number }>();
 
   constructor(
@@ -16,21 +16,22 @@ class Limite implements CanActivate {
     // Lues ici : le .env est alors chargé
     const max = Number(process.env[`LIMITE_${this.nom}_MAX`]) || this.max;
     const minutes = Number(process.env[`LIMITE_${this.nom}_MINUTES`]) || this.minutes;
-
     const cle = this.cle(context.switchToHttp().getRequest<Request>());
     const maintenant = Date.now();
     let compteur = this.compteurs.get(cle);
-
     if (!compteur || compteur.fin <= maintenant) {
       for (const [k, c] of this.compteurs) if (c.fin <= maintenant) this.compteurs.delete(k);
       compteur = { nombre: 0, fin: maintenant + minutes * 60_000 };
       this.compteurs.set(cle, compteur);
     }
-
     if (++compteur.nombre > max) {
       throw new HttpException({ statusCode: 429, message: 'Trop de tentatives, réessayez plus tard.' }, 429);
     }
     return true;
+  }
+
+  reinitialiser() {
+    this.compteurs.clear();
   }
 }
 
@@ -53,3 +54,8 @@ export const limiteForgotIdentifiant = new Limite('FORGOT_ID', 10, 60, identifia
 export const limiteForgotIp = new Limite('FORGOT_IP', 20, 60, parIp);
 export const limiteVerifyOtp = new Limite('VERIFY', 10, 15, parIpEtIdentifiant);
 export const limiteReset = new Limite('RESET', 10, 15, parIpEtIdentifiant);
+
+// Lot 3b (contrat, section 6)
+export const limiteGoogleStart = new Limite('GOOGLE_START', 30, 15, parIp);
+export const limiteGoogleCallback = new Limite('GOOGLE_CALLBACK', 30, 15, parIp);
+export const limiteGoogleComplete = new Limite('GOOGLE_COMPLETE', 10, 15, parIp);

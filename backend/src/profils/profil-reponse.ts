@@ -15,7 +15,7 @@ export function versProfil(p: ProfilComplet) {
 
   if (p.typeProfil === 'AGRICULTEUR') {
     if (p.agriculteur) {
-      const { idProfil, tailleExploitation, ...reste } = p.agriculteur;
+      const { idProfil: _idProfil, tailleExploitation, ...reste } = p.agriculteur;
       details = { ...reste, tailleExploitation: tailleExploitation?.toNumber() ?? null };
     }
   } else {
@@ -27,7 +27,7 @@ export function versProfil(p: ProfilComplet) {
     }[p.typeProfil];
 
     if (fiche) {
-      const { idProfil, ...reste } = fiche;
+      const { idProfil: _idProfil, ...reste } = fiche;
       details = reste;
     }
   }
