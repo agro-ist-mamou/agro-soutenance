@@ -147,10 +147,10 @@ export function RegisterPage() {
   return (
     <AuthLayout variant="register">
       <div className="mb-3 text-center">
-        <h1 className="text-[28px] sm:text-[34px] font-extrabold text-[#075B31] tracking-[-0.015em] leading-[1.1]">
+        <h1 className="text-agro-page font-bold text-[#075B31] tracking-tight leading-tight">
           Rejoignez AGRO
         </h1>
-        <p className="mt-1 text-[14px] sm:text-[15px] font-medium text-[#0B3219]">
+        <p className="mt-1 text-agro-ui sm:text-agro-body font-medium text-[#0B3219]">
           Créez votre compte pour accéder aux services agricoles
         </p>
       </div>
@@ -158,7 +158,7 @@ export function RegisterPage() {
       {displayedBanner ? (
         <div
           role="alert"
-          className="mb-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2 text-[13px] text-red-700"
+          className="mb-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2 text-agro-meta text-red-700"
         >
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{displayedBanner}</span>
@@ -200,7 +200,7 @@ export function RegisterPage() {
                 aria-describedby={
                   fieldErrors.nom ? 'register-nom-error' : undefined
                 }
-                className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
               />
             </div>
             {fieldErrors.nom ? (
@@ -246,7 +246,7 @@ export function RegisterPage() {
                 aria-describedby={
                   fieldErrors.prenom ? 'register-prenom-error' : undefined
                 }
-                className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
               />
             </div>
             {fieldErrors.prenom ? (
@@ -293,7 +293,7 @@ export function RegisterPage() {
               aria-describedby={
                 fieldErrors.email ? 'register-email-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
           </div>
           {fieldErrors.email ? (
@@ -335,10 +335,10 @@ export function RegisterPage() {
             <span>{fieldErrors.identifiant}</span>
           </p>
         ) : (
-          <p className="flex items-center gap-2 py-0.5 text-[12.5px] sm:text-[13px] font-semibold text-[#0B2D17]">
+          <p className="flex items-center gap-2 py-0.5 text-agro-meta font-semibold text-[#0B2D17]">
             <span
               aria-hidden="true"
-              className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#008A2A] font-serif text-[12px] font-bold italic leading-none text-white"
+              className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#008A2A] text-agro-caption font-bold italic leading-none text-white"
             >
               i
             </span>
@@ -383,7 +383,7 @@ export function RegisterPage() {
               aria-describedby={
                 fieldErrors.motDePasse ? 'register-password-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
             <button
               type="button"
@@ -412,7 +412,7 @@ export function RegisterPage() {
               {fieldErrors.motDePasse}
             </p>
           ) : form.motDePasse.length > 0 ? (
-            <p className="mt-1 text-[11.5px] tabular-nums text-slate-500">
+            <p className="mt-1 text-agro-caption tabular-nums text-slate-500">
               {form.motDePasse.length} / 128 caractères
               {form.motDePasse.length < 8
                 ? ` · minimum 8 requis`
@@ -458,7 +458,7 @@ export function RegisterPage() {
                   ? 'register-localisation-error'
                   : undefined
               }
-              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
           </div>
           {fieldErrors.localisation ? (
@@ -499,7 +499,7 @@ export function RegisterPage() {
               aria-describedby={
                 fieldErrors.codeLangue ? 'register-langue-error' : undefined
               }
-              className="w-full min-w-0 appearance-none bg-transparent pr-6 text-[14.5px] font-medium text-[#4E5A53] focus:outline-none cursor-pointer"
+              className="w-full min-w-0 appearance-none bg-transparent pr-6 text-agro-body font-medium text-[#4E5A53] focus:outline-none cursor-pointer"
             >
               <option value="fr">Français</option>
             </select>
@@ -524,7 +524,7 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1.5 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-1.5 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-base font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
@@ -542,7 +542,7 @@ export function RegisterPage() {
 
       <SocialAuthBar compact />
 
-      <p className="mt-3 text-center text-[14px] sm:text-[14.5px] font-semibold text-[#0B2D17]">
+      <p className="mt-3 text-center text-agro-ui sm:text-agro-body font-semibold text-[#0B2D17]">
         Déjà inscrit ?{' '}
         <Link
           to="/login"

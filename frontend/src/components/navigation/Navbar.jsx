@@ -5,8 +5,8 @@ import { ICONS, NAV_ITEMS, SERVICES } from './navItems.js';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A1E] focus-visible:ring-offset-2';
 const TAB = `relative inline-flex items-center gap-1.5 min-[1520px]:gap-2 min-[1600px]:gap-2.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer ${FOCUS}`;
-const DESKTOP = 'h-12 px-1.5 text-[13px] min-[1366px]:text-[14px] min-[1520px]:px-1.5 min-[1520px]:text-[16px]';
-const MOBILE = 'w-full min-h-13 gap-3 px-4 text-[16px]';
+const DESKTOP = 'h-12 px-1.5 text-agro-meta min-[1366px]:text-agro-ui min-[1520px]:px-1.5 min-[1520px]:text-base';
+const MOBILE = 'w-full min-h-13 gap-3 px-4 text-base';
 
 function Icon({ name, className = 'h-4 w-4 min-[1520px]:h-4.75 min-[1520px]:w-4.75' }) {
   return (
@@ -33,8 +33,8 @@ function ServiceList({ id, className, onSelect }) {
               className="h-12.75 w-16 shrink-0 rounded-md object-cover bg-emerald-900/10"
             />
             <span>
-              <span className="block text-[15px] font-semibold text-[#10261A]">{service.title}</span>
-              <span className="block mt-0.5 text-[13px] leading-4.25 text-slate-600">{service.text}</span>
+              <span className="block text-agro-body font-semibold text-[#10261A]">{service.title}</span>
+              <span className="block mt-0.5 text-agro-meta leading-4.25 text-slate-600">{service.text}</span>
             </span>
           </Link>
         </li>
@@ -141,7 +141,7 @@ function NavbarContent({ pathname, hash }) {
   }
 
   function renderActions(mobile) {
-    const size = mobile ? MOBILE + ' justify-center' : 'h-12 px-3 text-[13px] min-[1366px]:text-[14px] min-[1520px]:px-3 min-[1520px]:text-[15px]';
+    const size = mobile ? MOBILE + ' justify-center' : 'h-12 px-3 text-agro-meta min-[1366px]:text-agro-ui min-[1520px]:px-3 min-[1520px]:text-agro-body';
     const login = pathname === '/login';
     const register = pathname === '/register';
     return (
@@ -168,7 +168,7 @@ function NavbarContent({ pathname, hash }) {
             <img src={logoUrl} alt="AGRO — Accueil" className="h-14 w-auto xl:h-13 min-[1366px]:h-14.5 min-[1520px]:h-15.5" />
           </Link>
           <span aria-hidden="true" className="hidden h-10 w-px bg-[#0B6B19] sm:block" />
-          <p className="hidden text-[14px] font-medium italic leading-5 xl:text-[12px] xl:leading-4.5 min-[1366px]:text-[13px] min-[1520px]:text-[14px] min-[1520px]:leading-5 text-[#0E541E] sm:block">
+          <p className="hidden text-agro-ui font-medium italic leading-5 xl:text-agro-caption xl:leading-4.5 min-[1366px]:text-agro-meta min-[1520px]:text-agro-ui min-[1520px]:leading-5 text-[#0E541E] sm:block">
             Ensemble pour une<br />agriculture durable
           </p>
         </div>

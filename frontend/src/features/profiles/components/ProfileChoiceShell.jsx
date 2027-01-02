@@ -195,7 +195,7 @@ export function ProfileChoiceShell({ children }) {
               className="hidden h-9 w-px shrink-0 bg-white/30 md:block"
             />
 
-            <p className="hidden text-[13.5px] leading-[1.22] md:block lg:text-[14.5px]">
+            <p className="hidden text-agro-ui leading-snug md:block lg:text-agro-body">
               <span className="block font-semibold text-white">
                 Une agriculture connectée,
               </span>
@@ -212,7 +212,7 @@ export function ProfileChoiceShell({ children }) {
           >
             <Link
               to="/"
-              className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#4DD92E] bg-[#0B661B]/65 px-3.5 text-[13.5px] font-bold text-white transition-colors duration-150 hover:bg-[#108222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] sm:px-5 sm:text-[14.5px]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#4DD92E] bg-[#0B661B]/65 px-3.5 text-agro-ui font-bold text-white transition-colors duration-150 hover:bg-[#108222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] sm:px-5 sm:text-agro-body"
             >
               <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Accueil</span>
@@ -232,7 +232,7 @@ export function ProfileChoiceShell({ children }) {
                 onClick={() =>
                   setOpenMenu((current) => (current === 'help' ? null : 'help'))
                 }
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] sm:px-3 sm:text-[14.5px]"
+                className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-agro-ui font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5F13D] sm:px-3 sm:text-agro-body"
               >
                 <HelpCircle className="h-4.75 w-4.75 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Aide</span>
@@ -246,7 +246,7 @@ export function ProfileChoiceShell({ children }) {
                   className="absolute right-0 top-12.5 z-50 w-75 rounded-2xl border border-[#C6D8C7] bg-agro-cream p-4 text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)] sm:w-82.5"
                 >
                   <div className="flex items-start justify-between gap-2 border-b border-[#DDD6C2] pb-2.5">
-                    <h2 className="text-[14px] font-extrabold text-[#064B1F]">
+                    <h2 className="text-agro-ui font-bold text-[#064B1F]">
                       Comment choisir un profil ?
                     </h2>
                     <button
@@ -258,7 +258,7 @@ export function ProfileChoiceShell({ children }) {
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
-                  <ul className="mt-3 space-y-2 text-[12.5px] leading-relaxed text-[#2F4336]">
+                  <ul className="mt-3 space-y-2 text-agro-meta leading-relaxed text-[#2F4336]">
                     <li>
                       <strong className="text-[#064B1F]">1. Étape facultative :</strong>{' '}
                       vous pouvez naviguer librement sur AGRO sans profil métier.
@@ -319,10 +319,10 @@ export function ProfileChoiceShell({ children }) {
                   className="absolute right-0 top-12.5 z-50 w-65 overflow-hidden rounded-2xl border border-[#C6D8C7] bg-agro-cream text-left text-[#16261B] shadow-[0_18px_40px_-10px_rgba(3,40,15,0.45)]"
                 >
                   <div className="border-b border-[#DDD6C2] bg-[#EDF5EE] px-4 py-3">
-                    <p className="truncate text-[13.5px] font-bold text-[#064B1F]">
+                    <p className="truncate text-agro-ui font-bold text-[#064B1F]">
                       {displayName}
                     </p>
-                    <p className="mt-0.5 truncate text-[12px] text-[#3F5345]">
+                    <p className="mt-0.5 truncate text-agro-caption text-[#3F5345]">
                       {activeProfile
                         ? `Profil actif : ${activeProfile.type}`
                         : 'Navigation sans profil actif'}
@@ -333,7 +333,7 @@ export function ProfileChoiceShell({ children }) {
                     <Link
                       to="/compte"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-agro-ui font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
                     >
                       <User className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                       <span>Mon compte</span>
@@ -343,7 +343,7 @@ export function ProfileChoiceShell({ children }) {
                       <Link
                         to="/profils/selection"
                         onClick={() => setOpenMenu(null)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-agro-ui font-semibold text-[#16261B] transition-colors hover:bg-agro-sage"
                       >
                         <Users className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                         <span>Mes profils ({profiles.length})</span>
@@ -358,7 +358,7 @@ export function ProfileChoiceShell({ children }) {
                           setOpenMenu(null);
                           void navigate('/compte');
                         }}
-                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-semibold text-[#064B1F] transition-colors hover:bg-agro-sage"
+                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-agro-meta font-semibold text-[#064B1F] transition-colors hover:bg-agro-sage"
                       >
                         <Sprout className="h-4 w-4 text-[#0B7D1A]" aria-hidden="true" />
                         <span>Naviguer sans profil actif</span>
@@ -370,7 +370,7 @@ export function ProfileChoiceShell({ children }) {
                     {logoutError ? (
                       <p
                         role="alert"
-                        className="mb-1.5 rounded-lg bg-red-50 px-2.5 py-1.5 text-[11.5px] text-red-700"
+                        className="mb-1.5 rounded-lg bg-red-50 px-2.5 py-1.5 text-agro-caption text-red-700"
                       >
                         {logoutError}
                       </p>
@@ -379,7 +379,7 @@ export function ProfileChoiceShell({ children }) {
                       type="button"
                       disabled={isLoggingOut}
                       onClick={() => void handleLogout()}
-                      className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60"
+                      className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-agro-ui font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60"
                     >
                       <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>
@@ -433,7 +433,7 @@ export function ProfileChoiceShell({ children }) {
         <div className="bg-[#043D16] px-4 pb-3.5 pt-1 text-white sm:px-6 lg:px-8">
           <div className="mx-auto flex w-full max-w-360 flex-col items-center justify-between gap-4 lg:flex-row lg:gap-6">
             {/* Trois engagements clés */}
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-[13.5px] font-semibold sm:text-[14.5px] lg:justify-start">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-agro-ui font-semibold sm:text-agro-body lg:justify-start">
               <span className="inline-flex items-center gap-2.5">
                 <TrendingUp className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
                 <span>Développer l&apos;agriculture</span>
@@ -463,7 +463,7 @@ export function ProfileChoiceShell({ children }) {
             {/* Silhouette tricolore de la Guinée + devise */}
             <div className="flex shrink-0 items-center gap-3">
               <GuineaTricolorMap />
-              <p className="text-[13.5px] italic leading-[1.2] sm:text-[14.5px]">
+              <p className="text-agro-ui italic leading-snug sm:text-agro-body">
                 <span className="block font-medium text-white">Ensemble pour</span>
                 <span className="block font-bold text-[#E5F13D]">
                   une agriculture durable

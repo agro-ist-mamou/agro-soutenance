@@ -43,8 +43,8 @@ const ICON_MAP = {
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F1]';
 const TAB = `relative inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${FOCUS}`;
-const DESKTOP = 'h-10 px-2.5 text-[13.5px] min-[1400px]:px-3 min-[1400px]:text-[14px]';
-const MOBILE = 'w-full min-h-12 gap-3 px-4 text-[15px] rounded-xl';
+const DESKTOP = 'h-10 px-2.5 text-agro-ui min-[1400px]:px-3 min-[1400px]:text-agro-ui';
+const MOBILE = 'w-full min-h-12 gap-3 px-4 text-agro-body rounded-xl';
 
 function SolidIcon({
   name,
@@ -85,10 +85,10 @@ function ServiceImageList({ id, className, onSelect }) {
               className="h-12.5 w-16 shrink-0 rounded-lg bg-emerald-950/10 object-cover ring-1 ring-[#C6D8C7]"
             />
             <span>
-              <span className="block text-[14.5px] font-bold text-[#064B2E]">
+              <span className="block text-agro-body font-bold text-[#064B2E]">
                 {service.title}
               </span>
-              <span className="mt-0.5 block text-[12.5px] leading-4.25 text-[#45534B]">
+              <span className="mt-0.5 block text-agro-meta leading-4.25 text-[#45534B]">
                 {service.text}
               </span>
             </span>
@@ -211,7 +211,7 @@ export function PublicNavbar({
   const renderActions = (mobile) => {
     const size = mobile
       ? `${MOBILE} justify-center rounded-full border`
-      : 'h-10 rounded-full px-3.5 text-[13px] min-[1400px]:px-4 min-[1400px]:text-[13.5px]';
+      : 'h-10 rounded-full px-3.5 text-agro-meta min-[1400px]:px-4 min-[1400px]:text-agro-ui';
     const isLogin = pathname === '/login';
     const isRegister = pathname === '/register';
 
@@ -273,7 +273,7 @@ export function PublicNavbar({
                       <Link
                         to={item.to}
                         onClick={closeAll}
-                        className={`${TAB} h-11 rounded-full px-3.5 text-[14px] text-[#1E3325] hover:bg-agro-sage hover:text-[#064B2E]`}
+                        className={`${TAB} h-11 rounded-full px-3.5 text-agro-ui text-[#1E3325] hover:bg-agro-sage hover:text-[#064B2E]`}
                       >
                         <LucideNavIcon name={item.icon} />
                         <span>{item.label}</span>
@@ -295,7 +295,7 @@ export function PublicNavbar({
                           current === item.id ? null : item.id,
                         )
                       }
-                      className={`${TAB} h-11 rounded-full px-3.5 text-[14px] ${
+                      className={`${TAB} h-11 rounded-full px-3.5 text-agro-ui ${
                         isOpen
                           ? 'bg-[#064B2E] text-[#F7F8F1]'
                           : 'text-[#1E3325] hover:bg-agro-sage hover:text-[#064B2E]'
@@ -326,14 +326,14 @@ export function PublicNavbar({
                                 className="mt-0.5 h-4 w-4 text-[#138A4B]"
                               />
                               <div className="min-w-0 flex-1">
-                                <p className="text-[13.5px] font-semibold text-[#10261A]">
+                                <p className="text-agro-ui font-semibold text-[#10261A]">
                                   {sub.label}
                                 </p>
-                                <p className="text-[12px] text-slate-600">
+                                <p className="text-agro-caption text-slate-600">
                                   {sub.description}
                                 </p>
                                 {sub.status === 'soon' ? (
-                                  <span className="text-[11px] font-medium text-slate-400">
+                                  <span className="text-agro-caption font-medium text-slate-400">
                                     Bientôt disponible
                                   </span>
                                 ) : null}
@@ -342,7 +342,7 @@ export function PublicNavbar({
                           ))}
                         </ul>
                         {item.id === 'services' ? (
-                          <div className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2 text-[12px] text-amber-900">
+                          <div className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2 text-agro-caption text-amber-900">
                             <span className="font-semibold">
                               Évolutif (facultatif) :
                             </span>{' '}
@@ -350,7 +350,7 @@ export function PublicNavbar({
                           </div>
                         ) : null}
                         {item.accessNote ? (
-                          <p className="mt-2.5 border-t border-slate-100 pt-2 text-[12px] text-amber-800">
+                          <p className="mt-2.5 border-t border-slate-100 pt-2 text-agro-caption text-amber-800">
                             {item.accessNote}
                           </p>
                         ) : null}
@@ -444,11 +444,11 @@ export function PublicNavbar({
                         {item.items.map((sub) => (
                           <li
                             key={sub.id}
-                            className="flex items-center justify-between gap-2 py-1.5 text-[14px] text-slate-600"
+                            className="flex items-center justify-between gap-2 py-1.5 text-agro-ui text-slate-600"
                           >
                             <span>{sub.label}</span>
                             {sub.status === 'soon' ? (
-                              <span className="text-[11px] text-slate-400">
+                              <span className="text-agro-caption text-slate-400">
                                 Bientôt
                               </span>
                             ) : null}
@@ -574,7 +574,7 @@ export function PublicNavbar({
               aria-hidden="true"
               className="hidden h-7 w-px bg-[#C6D8C7] min-[1400px]:block"
             />
-            <span className="hidden text-[11.5px] font-medium italic leading-[1.18] text-[#064B2E] min-[1400px]:block">
+            <span className="hidden text-agro-caption font-medium italic leading-snug text-[#064B2E] min-[1400px]:block">
               Ensemble pour une
               <span className="block">agriculture durable</span>
             </span>

@@ -89,8 +89,8 @@ function PhoneFrame({ title, subtitle, children }) {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-3 text-center">
-        <h3 className="text-[15.5px] font-bold text-[#10261A]">{title}</h3>
-        <p className="mt-0.5 text-[12.5px] text-slate-600">{subtitle}</p>
+        <h3 className="text-agro-body font-bold text-[#10261A]">{title}</h3>
+        <p className="mt-0.5 text-agro-meta text-slate-600">{subtitle}</p>
       </div>
       <div className="w-full max-w-85 overflow-hidden rounded-[2.2rem] border-[6px] border-[#0E2819] bg-[#F4F9F5] shadow-[0_22px_50px_-24px_rgba(20,83,45,0.45)]">
         <div
@@ -152,7 +152,7 @@ function PublicMobileFrame() {
                   if (!hasChildren) {
                     return (
                       <li key={item.id}>
-                        <div className="flex min-h-10.5 items-center gap-2.5 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A]">
+                        <div className="flex min-h-10.5 items-center gap-2.5 rounded-xl px-3 text-agro-ui font-semibold text-[#10261A]">
                           <Icon
                             className="h-4 w-4 text-[#14532D]"
                             aria-hidden="true"
@@ -176,7 +176,7 @@ function PublicMobileFrame() {
                             current === item.id ? null : item.id,
                           )
                         }
-                        className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
+                        className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-agro-ui font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
                       >
                         <span className="flex items-center gap-2.5">
                           <Icon
@@ -197,24 +197,24 @@ function PublicMobileFrame() {
                           {item.items.map((sub) => (
                             <li
                               key={sub.id}
-                              className="flex items-center justify-between gap-2 text-[12px] text-slate-600"
+                              className="flex items-center justify-between gap-2 text-agro-caption text-slate-600"
                             >
                               <span>{sub.label}</span>
                               {sub.status === 'soon' ? (
-                                <span className="shrink-0 text-[10.5px] text-slate-400">
+                                <span className="shrink-0 text-agro-caption text-slate-400">
                                   Bientôt
                                 </span>
                               ) : null}
                             </li>
                           ))}
                           {item.id === 'services' ? (
-                            <li className="mt-1 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-2.5 py-1.5 text-[11px] text-amber-900">
+                            <li className="mt-1 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-2.5 py-1.5 text-agro-caption text-amber-900">
                               Facultatif :{' '}
                               {OPTIONAL_MODULES.map((m) => m.label).join(' · ')}
                             </li>
                           ) : null}
                           {item.accessNote ? (
-                            <li className="pt-1 text-[10.5px] leading-snug text-amber-800">
+                            <li className="pt-1 text-agro-caption leading-snug text-amber-800">
                               {item.accessNote}
                             </li>
                           ) : null}
@@ -228,14 +228,14 @@ function PublicMobileFrame() {
               <div className="mt-3 grid gap-2 border-t border-slate-100 pt-3">
                 <Link
                   to="/login"
-                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full border border-[#14532D] text-[13px] font-semibold text-[#14532D] hover:bg-[#ECF7EE] ${FOCUS}`}
+                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full border border-[#14532D] text-agro-meta font-semibold text-[#14532D] hover:bg-[#ECF7EE] ${FOCUS}`}
                 >
                   <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Connexion</span>
                 </Link>
                 <Link
                   to="/register"
-                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full bg-[#14532D] text-[13px] font-semibold text-white hover:bg-[#166534] ${FOCUS}`}
+                  className={`flex min-h-10.5 items-center justify-center gap-2 rounded-full bg-[#14532D] text-agro-meta font-semibold text-white hover:bg-[#166534] ${FOCUS}`}
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Créer un compte</span>
@@ -244,10 +244,10 @@ function PublicMobileFrame() {
             </div>
           ) : (
             <div className="flex h-full min-h-95 flex-col items-center justify-center rounded-2xl border border-dashed border-[#CBE0CF] bg-white/70 p-6 text-center">
-              <p className="text-[13.5px] font-semibold text-[#14532D]">
+              <p className="text-agro-ui font-semibold text-[#14532D]">
                 Menu replié
               </p>
-              <p className="mt-1 text-[12px] text-slate-600">
+              <p className="mt-1 text-agro-caption text-slate-600">
                 Touchez le bouton vert en haut à droite pour ouvrir la
                 navigation publique en accordéon.
               </p>
@@ -270,8 +270,8 @@ function ConnectedAccordionFrame() {
       <div className="flex h-155 flex-col bg-[#F4F9F5]">
         <div className="flex shrink-0 items-center justify-between bg-[#14532D] px-4 py-3 text-white">
           <div>
-            <p className="text-[13.5px] font-bold">Membre AGRO (aperçu)</p>
-            <p className="text-[11px] text-emerald-100">
+            <p className="text-agro-ui font-bold">Membre AGRO (aperçu)</p>
+            <p className="text-agro-caption text-emerald-100">
               13 rubriques · mode statique
             </p>
           </div>
@@ -287,9 +287,9 @@ function ConnectedAccordionFrame() {
               if (!hasDropdown) {
                 return (
                   <li key={group.id}>
-                    <div className="flex min-h-10.5 items-center justify-between rounded-xl bg-[#E6F4E8] px-3 text-[13px] font-semibold text-[#14532D]">
+                    <div className="flex min-h-10.5 items-center justify-between rounded-xl bg-[#E6F4E8] px-3 text-agro-meta font-semibold text-[#14532D]">
                       <span>{group.label}</span>
-                      <span className="text-[10.5px] font-medium text-[#166534]">
+                      <span className="text-agro-caption font-medium text-[#166534]">
                         Bientôt
                       </span>
                     </div>
@@ -310,7 +310,7 @@ function ConnectedAccordionFrame() {
                         current === group.id ? null : group.id,
                       )
                     }
-                    className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-[13px] font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
+                    className={`flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-agro-meta font-semibold text-[#10261A] hover:bg-[#ECF7EE] ${FOCUS}`}
                   >
                     <span>{group.label}</span>
                     <ChevronDown
@@ -324,10 +324,10 @@ function ConnectedAccordionFrame() {
                     <div className="space-y-2 border-t border-slate-100 px-3 py-2.5">
                       {group.sections.map((section) => (
                         <div key={section.id}>
-                          <p className="text-[12px] font-bold text-[#14532D]">
+                          <p className="text-agro-caption font-bold text-[#14532D]">
                             {section.title}
                           </p>
-                          <ul className="mt-1 space-y-0.5 pl-2 text-[11.5px] text-slate-600">
+                          <ul className="mt-1 space-y-0.5 pl-2 text-agro-caption text-slate-600">
                             {section.items.map((label) => (
                               <li key={label}>{label}</li>
                             ))}
@@ -340,17 +340,17 @@ function ConnectedAccordionFrame() {
               );
             })}
 
-            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
+            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-agro-meta font-medium text-slate-700">
               <span>Paramètres (Langue, Vocal, 2FA)</span>
-              <span className="text-[10.5px] text-slate-400">Bientôt</span>
+              <span className="text-agro-caption text-slate-400">Bientôt</span>
             </li>
-            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-[12.5px] font-medium text-slate-700">
+            <li className="flex min-h-10 items-center justify-between rounded-xl border border-[#DCE8DF] bg-white px-3 text-agro-meta font-medium text-slate-700">
               <span>Aide &amp; Support</span>
-              <span className="text-[10.5px] text-slate-400">Bientôt</span>
+              <span className="text-agro-caption text-slate-400">Bientôt</span>
             </li>
           </ul>
 
-          <div className="mt-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/80 px-3 py-2 text-[11px] text-amber-900">
+          <div className="mt-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/80 px-3 py-2 text-agro-caption text-amber-900">
             <span className="font-semibold">Facultatif :</span>{' '}
             {OPTIONAL_MODULES.map((m) => m.label).join(' · ')}
           </div>
@@ -379,7 +379,7 @@ function QuickAccessMobileFrame() {
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF7F0] text-[#14532D]">
               <Bell className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#14532D] text-[11px] font-bold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#14532D] text-agro-caption font-bold text-white">
               M
             </span>
           </div>
@@ -392,13 +392,13 @@ function QuickAccessMobileFrame() {
                 <CloudSun className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#166534]">
+                <p className="text-agro-caption font-semibold uppercase tracking-wide text-[#166534]">
                   Exemple de présentation
                 </p>
-                <p className="mt-0.5 text-[13px] font-bold text-[#10261A]">
+                <p className="mt-0.5 text-agro-meta font-bold text-[#10261A]">
                   Emplacement d’alerte météo
                 </p>
-                <p className="mt-0.5 text-[11.5px] leading-snug text-slate-600">
+                <p className="mt-0.5 text-agro-caption leading-snug text-slate-600">
                   Affichera les prévisions et recommandations audio selon la
                   zone du membre.
                 </p>
@@ -407,7 +407,7 @@ function QuickAccessMobileFrame() {
           </div>
 
           <div>
-            <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wide text-slate-500">
+            <p className="mb-2 text-agro-caption font-semibold uppercase tracking-wide text-slate-500">
               Accès rapides
             </p>
             <div className="grid grid-cols-2 gap-2.5">
@@ -421,13 +421,13 @@ function QuickAccessMobileFrame() {
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECF7EE] text-[#14532D]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <p className="mt-2.5 text-[12.5px] font-bold leading-tight text-[#10261A]">
+                    <p className="mt-2.5 text-agro-meta font-bold leading-tight text-[#10261A]">
                       {tile.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-agro-caption text-slate-500">
                       {tile.subtitle}
                     </p>
-                    <p className="mt-1.5 text-[10px] font-medium text-slate-400">
+                    <p className="mt-1.5 text-agro-caption font-medium text-slate-400">
                       Bientôt disponible
                     </p>
                   </div>
@@ -436,7 +436,7 @@ function QuickAccessMobileFrame() {
             </div>
           </div>
 
-          <p className="text-center text-[11px] text-slate-500">
+          <p className="text-center text-agro-caption text-slate-500">
             Onglet actif sélectionné :{' '}
             <span className="font-semibold text-[#14532D]">
               {MOBILE_BOTTOM_TABS.find((t) => t.id === activeTab)?.label}
@@ -458,7 +458,7 @@ function QuickAccessMobileFrame() {
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors ${FOCUS} ${
+                    className={`relative flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 text-agro-caption font-semibold transition-colors ${FOCUS} ${
                       isActive ? 'text-[#14532D]' : 'text-slate-500'
                     }`}
                   >
@@ -503,13 +503,13 @@ export function NavigationPreviewPage() {
               aria-hidden="true"
               className="hidden h-5 w-px bg-[#DCE8DF] sm:block"
             />
-            <p className="text-[13.5px] font-semibold text-[#14532D]">
+            <p className="text-agro-ui font-semibold text-[#14532D]">
               Aperçu statique de la nouvelle navigation
             </p>
           </div>
           <Link
             to="/"
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-[#CBE0CF] bg-[#F3F8F4] px-4 text-[13px] font-semibold text-[#14532D] transition-colors hover:bg-[#E4F2E7] ${FOCUS}`}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-[#CBE0CF] bg-[#F3F8F4] px-4 text-agro-meta font-semibold text-[#14532D] transition-colors hover:bg-[#E4F2E7] ${FOCUS}`}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Retour à l’accueil</span>
@@ -521,16 +521,16 @@ export function NavigationPreviewPage() {
         {/* Bandeau de présentation et filtres */}
         <section aria-labelledby="preview-heading" className="space-y-6">
           <div className="max-w-3xl space-y-2.5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#166534]">
+            <p className="text-agro-caption font-bold uppercase tracking-[0.14em] text-[#166534]">
               Proposition soumise à validation collective de l’équipe
             </p>
             <h1
               id="preview-heading"
-              className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-[#0E2819]"
+              className="text-agro-section font-bold leading-tight tracking-tight text-[#0E2819]"
             >
               Nouvelle architecture de navigation AGRO
             </h1>
-            <p className="text-[15.5px] leading-[1.6] text-slate-700">
+            <p className="text-agro-body leading-relaxed text-slate-700">
               Cette page présente de manière entièrement statique la navbar
               publique, la navbar connectée (regroupant les 13 rubriques
               obligatoires) et les déclinaisons mobiles tactiles. Aucune
@@ -553,7 +553,7 @@ export function NavigationPreviewPage() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setView(tab.id)}
-                  className={`inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full px-3 text-[12.5px] font-semibold transition-colors sm:h-10 sm:px-4 sm:text-[13.5px] ${FOCUS} ${
+                  className={`inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full px-3 text-agro-meta font-semibold transition-colors sm:h-10 sm:px-4 sm:text-agro-ui ${FOCUS} ${
                     selected
                       ? 'bg-[#14532D] text-white'
                       : 'border border-[#CBE0CF] bg-white text-[#14532D] hover:bg-[#ECF7EE]'
@@ -573,17 +573,17 @@ export function NavigationPreviewPage() {
               <div>
                 <h2
                   id="section-public"
-                  className="text-[22px] font-bold text-[#0E2819]"
+                  className="text-agro-heading font-bold text-[#0E2819]"
                 >
                   1. Navbar publique (ordinateur)
                 </h2>
-                <p className="mt-1 text-[14px] text-slate-600">
+                <p className="mt-1 text-agro-ui text-slate-600">
                   Accueil, Services, Communauté, Aide &amp; Support, Connexion
                   et Créer un compte — cliquez sur chaque menu pour inspecter
                   les sous-rubriques.
                 </p>
               </div>
-              <span className="text-[12.5px] font-medium text-amber-800">
+              <span className="text-agro-meta font-medium text-amber-800">
                 À valider : accès public aux catalogues et au forum
               </span>
             </div>
@@ -601,17 +601,17 @@ export function NavigationPreviewPage() {
               <div>
                 <h2
                   id="section-auth"
-                  className="text-[22px] font-bold text-[#0E2819]"
+                  className="text-agro-heading font-bold text-[#0E2819]"
                 >
                   2. Navbar connectée (ordinateur)
                 </h2>
-                <p className="mt-1 text-[14px] text-slate-600">
+                <p className="mt-1 text-agro-ui text-slate-600">
                   Les 13 rubriques fonctionnelles obligatoires regroupées en 5
                   entrées principales, complétées par Notifications, Messagerie,
                   Aide et menu Profil.
                 </p>
               </div>
-              <span className="text-[12.5px] font-medium text-slate-500">
+              <span className="text-agro-meta font-medium text-slate-500">
                 Largeur complète affichée dès 1 280 px
               </span>
             </div>
@@ -628,11 +628,11 @@ export function NavigationPreviewPage() {
             <div>
               <h2
                 id="section-arch"
-                className="text-[22px] font-bold text-[#0E2819]"
+                className="text-agro-heading font-bold text-[#0E2819]"
               >
                 3. Répartition des 13 rubriques obligatoires
               </h2>
-              <p className="mt-1 text-[14px] text-slate-600">
+              <p className="mt-1 text-agro-ui text-slate-600">
                 Aucune rubrique obligatoire n’est supprimée lors du
                 regroupement des menus. Les modules facultatifs restent
                 explicitement séparés.
@@ -645,16 +645,16 @@ export function NavigationPreviewPage() {
                   key={column.id}
                   className="flex flex-col rounded-2xl border border-[#D8D1BD] bg-agro-cream p-5"
                 >
-                  <h3 className="border-b border-[#E6F1E8] pb-3 text-[16px] font-bold text-[#14532D]">
+                  <h3 className="border-b border-[#E6F1E8] pb-3 text-base font-bold text-[#14532D]">
                     {column.title}
                   </h3>
                   <div className="mt-4 space-y-4">
                     {column.groups.map((group) => (
                       <div key={group.title}>
-                        <p className="text-[13.5px] font-semibold text-[#10261A]">
+                        <p className="text-agro-ui font-semibold text-[#10261A]">
                           {group.title}
                         </p>
-                        <ul className="mt-1.5 space-y-1 text-[13px] text-slate-600">
+                        <ul className="mt-1.5 space-y-1 text-agro-meta text-slate-600">
                           {group.items.map((item) => (
                             <li key={item} className="flex items-start gap-2">
                               <span
@@ -673,10 +673,10 @@ export function NavigationPreviewPage() {
             </div>
 
             <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/80 px-5 py-4">
-              <p className="text-[13.5px] font-bold text-amber-950">
+              <p className="text-agro-ui font-bold text-amber-950">
                 Modules facultatifs et évolutifs (Document 1, section 3.2)
               </p>
-              <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1.5 text-[13px] text-amber-900">
+              <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1.5 text-agro-meta text-amber-900">
                 {OPTIONAL_MODULES.map((mod) => (
                   <span key={mod.id}>
                     <span className="font-semibold">{mod.label}</span> —{' '}
@@ -686,7 +686,7 @@ export function NavigationPreviewPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] text-slate-600">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-agro-meta text-slate-600">
               <span className="inline-flex items-center gap-2">
                 <span
                   aria-hidden="true"
@@ -725,11 +725,11 @@ export function NavigationPreviewPage() {
             <div>
               <h2
                 id="section-mobile"
-                className="text-[22px] font-bold text-[#0E2819]"
+                className="text-agro-heading font-bold text-[#0E2819]"
               >
                 4. Navigation mobile tactile (3 vues interactives)
               </h2>
-              <p className="mt-1 text-[14px] text-slate-600">
+              <p className="mt-1 text-agro-ui text-slate-600">
                 Testez les menus accordéon et la barre d’accès rapide basse.
                 Les libellés restent alignés avec la version ordinateur.
               </p>

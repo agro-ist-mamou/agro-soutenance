@@ -147,10 +147,10 @@ export function LoginPage() {
   return (
     <AuthLayout variant="login">
       <div className="text-center mb-4">
-        <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#075B31] tracking-[-0.015em] leading-[1.12]">
+        <h1 className="text-agro-page font-bold text-[#075B31] tracking-tight leading-tight">
           Heureux de vous revoir !
         </h1>
-        <p className="mt-1.5 text-[14.5px] sm:text-[15.5px] font-medium text-[#0B3219]">
+        <p className="mt-1.5 text-agro-body font-medium text-[#0B3219]">
           Connectez-vous à votre compte AGRO
         </p>
       </div>
@@ -158,7 +158,7 @@ export function LoginPage() {
       {displayedBanner ? (
         <div
           role="alert"
-          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] leading-snug text-red-700"
+          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-agro-meta leading-snug text-red-700"
         >
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{displayedBanner}</span>
@@ -201,7 +201,7 @@ export function LoginPage() {
               aria-describedby={
                 fieldErrors.identifiant ? 'login-identifiant-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
           </div>
           {fieldErrors.identifiant ? (
@@ -250,7 +250,7 @@ export function LoginPage() {
               aria-describedby={
                 fieldErrors.motDePasse ? 'login-password-error' : undefined
               }
-              className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
             />
             <button
               type="button"
@@ -296,14 +296,14 @@ export function LoginPage() {
               onChange={handleRememberChange}
               className="h-4 w-4 rounded border-[#B7C8BC] accent-[#008A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2 cursor-pointer"
             />
-            <span className="text-[13.5px] font-semibold text-[#0B2D17]">
+            <span className="text-agro-ui font-semibold text-[#0B2D17]">
               Se souvenir de moi
             </span>
           </label>
 
           <Link
             to="/forgot-password"
-            className="self-start sm:self-center text-[13.5px] font-bold text-[#008A2A] underline decoration-[1.5px] underline-offset-[3px] hover:text-[#075B31] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] rounded-sm"
+            className="self-start sm:self-center text-agro-ui font-bold text-[#008A2A] underline decoration-[1.5px] underline-offset-[3px] hover:text-[#075B31] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] rounded-sm"
           >
             Mot de passe oublié ?
           </Link>
@@ -312,7 +312,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[16px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="mt-1 flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-base font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
@@ -330,7 +330,7 @@ export function LoginPage() {
 
       <SocialAuthBar />
 
-      <p className="mt-4 text-center text-[14px] sm:text-[14.5px] font-semibold text-[#0B2D17]">
+      <p className="mt-4 text-center text-agro-ui sm:text-agro-body font-semibold text-[#0B2D17]">
         Pas encore de compte ?{' '}
         <Link
           to="/register"

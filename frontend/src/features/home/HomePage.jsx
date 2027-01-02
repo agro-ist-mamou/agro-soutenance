@@ -172,7 +172,7 @@ export function HomePage() {
                 />
                 <h1
                   id="hero-title"
-                  className="text-[clamp(2.4rem,5.2vw,4.15rem)] font-extrabold leading-[1.05] tracking-tight text-[#F7F8F1] drop-shadow-[0_2px_12px_rgba(2,61,37,0.35)]"
+                  className="text-agro-display font-bold text-[#F7F8F1] drop-shadow-[0_2px_12px_rgba(2,61,37,0.35)]"
                 >
                   Le numérique
                   <br />
@@ -182,7 +182,7 @@ export function HomePage() {
                 </h1>
               </div>
 
-              <p className="mt-5 max-w-[46ch] text-[15.5px] font-medium leading-[1.6] text-[#EEF5EE] sm:mt-6 sm:text-[17.5px]">
+              <p className="mt-5 max-w-[46ch] text-agro-body font-medium leading-relaxed text-[#EEF5EE] sm:mt-6 sm:text-agro-lead">
                 Une plateforme pour découvrir les services agricoles et connecter
                 les acteurs du secteur en Guinée.
               </p>
@@ -190,7 +190,7 @@ export function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
                 <Link
                   to="/register"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-[#138A4B] to-[#34AD3C] px-6.5 text-[15px] font-bold text-[#F7F8F1] shadow-[0_12px_26px_-8px_rgba(19,138,75,0.75)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#0F7640] hover:to-[#2A9932] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25] whitespace-nowrap"
+                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-[#138A4B] to-[#34AD3C] px-6.5 text-agro-body font-bold text-[#F7F8F1] shadow-[0_12px_26px_-8px_rgba(19,138,75,0.75)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#0F7640] hover:to-[#2A9932] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25] whitespace-nowrap"
                 >
                   <Rocket className="h-4 w-4 text-[#E6C84A]" aria-hidden="true" />
                   <span>Rejoindre AGRO</span>
@@ -199,7 +199,7 @@ export function HomePage() {
 
                 <a
                   href="#a-propos"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#F7F8F1]/80 bg-[#023D25]/40 px-6 text-[15px] font-semibold text-[#F7F8F1] backdrop-blur-xs transition-colors duration-150 hover:bg-[#F7F8F1]/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25] whitespace-nowrap"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#F7F8F1]/80 bg-[#023D25]/40 px-6 text-agro-body font-semibold text-[#F7F8F1] backdrop-blur-xs transition-colors duration-150 hover:bg-[#F7F8F1]/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25] whitespace-nowrap"
                 >
                   <PlayCircle className="h-4.5 w-4.5" aria-hidden="true" />
                   <span>En savoir plus</span>
@@ -279,7 +279,7 @@ export function HomePage() {
             <div className="mx-auto mb-5 max-w-2xl text-center sm:mb-6">
               <div className="inline-flex items-center justify-center gap-3">
                 <span aria-hidden="true" className="hidden h-px w-10 bg-[#8BC19B] sm:block" />
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCF2D4] px-4 py-1 text-[13px] font-bold text-[#064B2E]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCF2D4] px-4 py-1 text-agro-meta font-bold text-[#064B2E]">
                   <Leaf className="h-3.5 w-3.5 text-[#138A4B]" aria-hidden="true" />
                   <span>Nos solutions</span>
                 </span>
@@ -288,12 +288,12 @@ export function HomePage() {
 
               <h2
                 id="solutions-title"
-                className="mt-3 text-[clamp(1.65rem,3vw,2.45rem)] font-extrabold leading-[1.15] tracking-tight text-[#064B2E]"
+                className="mt-3 text-agro-section font-bold text-[#064B2E]"
               >
                 Des outils innovants pour une{' '}
                 <span className="text-[#1F9E2E]">agriculture durable</span>
               </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#45534B] sm:text-[15.5px]">
+              <p className="mt-2.5 text-agro-body leading-relaxed text-[#45534B]">
                 Découvrez nos fonctionnalités conçues pour accompagner les
                 agriculteurs et renforcer le secteur agricole en Guinée.
               </p>
@@ -309,7 +309,7 @@ export function HomePage() {
                 aria-live="polite"
                 className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#C6D8C7] bg-agro-cream/95 px-4 py-3 text-[#16261B] shadow-[0_6px_18px_-14px_rgba(11,77,34,0.18)] sm:flex-row sm:items-center sm:justify-between sm:px-5"
               >
-                <p className="text-[13.5px] leading-snug text-[#2F4336]">
+                <p className="text-agro-ui leading-snug text-[#2F4336]">
                   <span className="font-semibold text-agro-900">
                     Navigation libre activée.
                   </span>{' '}
@@ -320,7 +320,7 @@ export function HomePage() {
                 <div className="flex shrink-0 items-center gap-2">
                   <Link
                     to={profiles.length === 0 ? '/profils/ajouter' : '/profils/selection'}
-                    className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-agro-700 px-4 text-[12.5px] font-semibold text-agro-cream transition-colors hover:bg-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2]"
+                    className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-agro-700 px-4 text-agro-meta font-semibold text-agro-cream transition-colors hover:bg-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2]"
                   >
                     <span>
                       {profiles.length === 0
@@ -333,7 +333,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => setReminderDismissed(true)}
                     aria-label="Choisir mon profil plus tard"
-                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-[#C6D8C7] px-3 text-[12.5px] font-medium text-[#3F5345] transition-colors hover:border-agro-700/50 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2]"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-[#C6D8C7] px-3 text-agro-meta font-medium text-[#3F5345] transition-colors hover:border-agro-700/50 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F2]"
                   >
                     <span>Plus tard</span>
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -366,19 +366,19 @@ export function HomePage() {
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-agro-900 px-3.5 py-1.5 text-[13px] font-semibold text-agro-cream">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-agro-900 px-3.5 py-1.5 text-agro-meta font-semibold text-agro-cream">
                   <Sprout className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
                   <span>À propos d&apos;AGRO</span>
                 </span>
 
                 <h2
                   id="about-title"
-                  className="mt-4 text-[clamp(1.75rem,3vw,2.45rem)] font-extrabold leading-[1.15] tracking-tight text-agro-900"
+                  className="mt-4 text-agro-section font-bold text-agro-900"
                 >
                   Une plateforme innovante pour une agriculture prospère
                 </h2>
 
-                <p className="mt-4 text-[15.5px] leading-[1.7] text-[#35463A]">
+                <p className="mt-4 text-agro-body leading-relaxed text-[#35463A]">
                   AGRO est une initiative numérique portée par une équipe de cinq
                   étudiants de l&apos;IST de Mamou. Inspirée du modèle « Uber des
                   tracteurs », elle connecte agriculteurs, fournisseurs,
@@ -389,7 +389,7 @@ export function HomePage() {
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href="#services"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-agro-700 px-6 text-[15px] font-semibold text-agro-cream shadow-[0_10px_22px_-12px_rgba(11,77,34,0.55)] transition-all duration-150 hover:bg-agro-900 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3EFE2] whitespace-nowrap"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-agro-700 px-6 text-agro-body font-semibold text-agro-cream shadow-[0_10px_22px_-12px_rgba(11,77,34,0.55)] transition-all duration-150 hover:bg-agro-900 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3EFE2] whitespace-nowrap"
                   >
                     <span>Découvrir AGRO</span>
                     <ArrowRight className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
@@ -436,7 +436,7 @@ export function HomePage() {
                     aria-hidden="true"
                     className="mb-2.5 block h-1 w-10 rounded-full bg-agro-gold"
                   />
-                  <h3 className="text-[21px] font-extrabold tracking-tight text-agro-900">
+                  <h3 className="text-agro-heading font-bold tracking-tight text-agro-900">
                     Six profils prévus par la plateforme
                   </h3>
                 </div>
@@ -468,12 +468,12 @@ export function HomePage() {
                 </p>
                 <h2
                   id="services-title"
-                  className="mt-3 text-[clamp(1.75rem,3vw,2.45rem)] font-extrabold leading-[1.15] tracking-tight text-agro-900"
+                  className="mt-3 text-agro-section font-bold text-agro-900"
                 >
                   Cinq pôles complémentaires pour accompagner chaque campagne
                 </h2>
               </div>
-              <p className="max-w-md text-[14.5px] leading-relaxed text-[#35463A]">
+              <p className="max-w-md text-agro-body leading-relaxed text-[#35463A]">
                 Ces fonctionnalités décrivent le périmètre documenté dans le
                 cahier des charges et le README du projet. Leur ouverture
                 s&apos;effectue progressivement après le lot 1.
@@ -515,14 +515,14 @@ export function HomePage() {
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
               {/* Zone gauche : badge + titre + description + bouton + photo collaborative */}
               <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#138A4B] to-[#34AD3C] px-4 py-1.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(117,201,67,0.65)] ring-1 ring-white/20">
+                <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#138A4B] to-[#34AD3C] px-4 py-1.5 text-agro-meta font-semibold text-white shadow-[0_8px_20px_-8px_rgba(117,201,67,0.65)] ring-1 ring-white/20">
                   <Users className="h-4 w-4 text-white" aria-hidden="true" />
                   <span>Communauté et entraide</span>
                 </span>
 
                 <h2
                   id="community-title"
-                  className="mt-4 text-[clamp(2rem,3.6vw,2.95rem)] font-extrabold leading-[1.09] tracking-[-0.02em] text-[#F7F8F1]"
+                  className="mt-4 text-agro-section-lg font-bold text-[#F7F8F1]"
                 >
                   Avancer collectivement face aux{' '}
                   <span className="text-[#8CE63C]">défis du terrain</span>
@@ -533,7 +533,7 @@ export function HomePage() {
                   className="mt-4 block h-[3.5px] w-14 rounded-full bg-[#E6C84A]"
                 />
 
-                <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#E4F2E7]">
+                <p className="mt-4 max-w-[46ch] text-agro-body leading-relaxed text-[#E4F2E7]">
                   Au-delà des transactions, AGRO structure la collaboration
                   entre exploitants, coopératives et ONG afin de rompre
                   l&apos;isolement rural et partager les bonnes pratiques.
@@ -541,7 +541,7 @@ export function HomePage() {
 
                 <Link
                   to="/register"
-                  className="mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-6 text-[15px] font-bold text-white shadow-[0_12px_26px_-8px_rgba(71,193,60,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#3AA832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
+                  className="mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-6 text-agro-body font-bold text-white shadow-[0_12px_26px_-8px_rgba(71,193,60,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#3AA832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
                 >
                   <Users className="h-4.5 w-4.5" aria-hidden="true" />
                   <span>Préparer mon profil membre</span>
@@ -576,7 +576,7 @@ export function HomePage() {
                           className="group flex items-center gap-3.5 rounded-3xl border border-[#DCE8DA] bg-[#F7F8F1] px-4 py-4 text-[#16261B] shadow-[0_14px_34px_-16px_rgba(2,61,37,0.52)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#75C943] hover:shadow-[0_20px_40px_-18px_rgba(2,61,37,0.62)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C84A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25] sm:gap-5 sm:px-6 sm:py-5"
                         >
                           {/* Badge numéro vert forêt */}
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#064B2E] text-[12.5px] font-extrabold tabular-nums text-white shadow-xs sm:h-9 sm:w-9 sm:text-[13px]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#064B2E] text-agro-meta font-bold tabular-nums text-white shadow-xs sm:h-9 sm:w-9">
                             {badgeNumber}
                           </span>
 
@@ -598,11 +598,11 @@ export function HomePage() {
                                 className="h-4.5 w-4.5 shrink-0 text-[#138A4B] sm:hidden"
                                 aria-hidden="true"
                               />
-                              <h3 className="text-[16.5px] font-extrabold leading-snug text-[#064B2E] sm:text-[18.5px]">
+                              <h3 className="text-agro-card font-bold leading-snug text-[#064B2E]">
                                 {pillar.title}
                               </h3>
                             </div>
-                            <p className="mt-1 text-[13.5px] leading-[1.58] text-[#45534B] sm:text-[14.5px]">
+                            <p className="mt-1 text-agro-ui leading-relaxed text-[#45534B] sm:text-agro-body">
                               {pillar.description}
                             </p>
                           </div>

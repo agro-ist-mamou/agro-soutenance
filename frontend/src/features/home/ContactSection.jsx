@@ -165,7 +165,7 @@ export function ContactSection({ id = 'contact' }) {
   }
 
   const inputBaseClass =
-    'h-12 w-full rounded-xl border bg-[#FFFDF8] px-4 text-[14.5px] text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#138A4B]/20';
+    'h-12 w-full rounded-xl border bg-[#FFFDF8] px-4 text-agro-body text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#138A4B]/20';
 
   return (
     <section
@@ -196,14 +196,14 @@ export function ContactSection({ id = 'contact' }) {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* Colonne gauche : coordonnées essentielles de la plateforme */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(6,75,46,0.5)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-3.5 py-1.5 text-agro-meta font-semibold text-white shadow-[0_8px_18px_-8px_rgba(6,75,46,0.5)]">
               <Send className="h-3.5 w-3.5 text-[#8CE63C]" aria-hidden="true" />
               <span>Contact</span>
             </span>
 
             <h2
               id="contact-title"
-              className="mt-4 text-[clamp(1.9rem,3.3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#064B2E]"
+              className="mt-4 text-agro-section font-bold text-[#064B2E]"
             >
               Échanger avec AGRO
             </h2>
@@ -213,7 +213,7 @@ export function ContactSection({ id = 'contact' }) {
               className="mt-3 block h-[3.5px] w-14 rounded-full bg-[#75C943]"
             />
 
-            <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#35463A]">
+            <p className="mt-4 max-w-[44ch] text-agro-body leading-relaxed text-[#35463A]">
               Une question sur nos services, une demande de partenariat ou un
               besoin d&apos;assistance ? Contactez-nous directement via le
               formulaire ou nos coordonnées ci-dessous.
@@ -232,13 +232,13 @@ export function ContactSection({ id = 'contact' }) {
                       <Icon className="h-5.5 w-5.5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[12.5px] font-semibold text-[#45534B]">
+                      <p className="text-agro-meta font-semibold text-[#45534B]">
                         {item.label}
                       </p>
-                      <p className="mt-0.5 wrap-break-word text-[15.5px] font-extrabold text-[#064B2E]">
+                      <p className="mt-0.5 wrap-break-word text-agro-body font-bold text-[#064B2E]">
                         {item.value}
                       </p>
-                      <p className="mt-0.5 text-[12.5px] text-[#4B5F51]">
+                      <p className="mt-0.5 text-agro-meta text-[#4B5F51]">
                         {item.hint}
                       </p>
                     </div>
@@ -291,10 +291,10 @@ export function ContactSection({ id = 'contact' }) {
                   <MessageSquareText className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-[21px] font-extrabold tracking-tight text-[#064B2E]">
+                  <h3 className="text-agro-heading font-bold tracking-tight text-[#064B2E]">
                     Envoyer un message
                   </h3>
-                  <p className="mt-0.5 text-[14px] leading-relaxed text-[#45534B]">
+                  <p className="mt-0.5 text-agro-ui leading-relaxed text-[#45534B]">
                     Remplissez les champs ci-dessous et notre équipe reviendra
                     vers vous.
                   </p>
@@ -312,10 +312,10 @@ export function ContactSection({ id = 'contact' }) {
                       aria-hidden="true"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[15.5px] font-semibold text-agro-900">
+                      <p className="text-agro-body font-semibold text-agro-900">
                         Message prêt à être envoyé
                       </p>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-[#435648]">
+                      <p className="mt-1 text-agro-ui leading-relaxed text-[#435648]">
                         L&apos;envoi direct depuis le site n&apos;est pas encore
                         activé. Vous pouvez copier votre message ci-dessous pour
                         nous l&apos;adresser par e-mail à{' '}
@@ -330,7 +330,7 @@ export function ContactSection({ id = 'contact' }) {
                     </div>
                   </div>
 
-                  <pre className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap wrap-break-word rounded-xl border border-[#E2EAE4] bg-[#F6F8F7] p-4 font-sans text-[13.5px] leading-relaxed text-slate-800">
+                  <pre className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap wrap-break-word rounded-xl border border-[#E2EAE4] bg-[#F6F8F7] p-4 font-sans text-agro-ui leading-relaxed text-slate-800">
                     {preparedMessage}
                   </pre>
 
@@ -338,7 +338,7 @@ export function ContactSection({ id = 'contact' }) {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-agro-700 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
+                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-agro-700 px-5 text-agro-ui font-semibold text-white transition-colors hover:bg-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
                     >
                       {copied ? (
                         <>
@@ -359,7 +359,7 @@ export function ContactSection({ id = 'contact' }) {
                         setPreparedMessage(null);
                         setCopied(false);
                       }}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-[#C6D8C7] bg-white px-5 text-[14px] font-semibold text-agro-900 transition-colors hover:bg-[#EAF4EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
+                      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-[#C6D8C7] bg-white px-5 text-agro-ui font-semibold text-agro-900 transition-colors hover:bg-[#EAF4EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23] focus-visible:ring-offset-2"
                     >
                       Modifier
                     </button>
@@ -367,7 +367,7 @@ export function ContactSection({ id = 'contact' }) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="ml-auto cursor-pointer rounded-sm text-[13.5px] font-semibold text-[#435648] underline decoration-[#C6D8C7] underline-offset-4 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23]"
+                      className="ml-auto cursor-pointer rounded-sm text-agro-ui font-semibold text-[#435648] underline decoration-[#C6D8C7] underline-offset-4 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6E23]"
                     >
                       Nouveau message
                     </button>
@@ -386,7 +386,7 @@ export function ContactSection({ id = 'contact' }) {
                         required
                         icon={User}
                         className="mb-1.5"
-                        labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                        labelClassName="inline-flex items-center gap-1.5 text-agro-ui font-bold text-[#064B2E]"
                       >
                         Nom
                       </FieldLabel>
@@ -416,7 +416,7 @@ export function ContactSection({ id = 'contact' }) {
                         <p
                           id="contact-nom-error"
                           role="alert"
-                          className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                          className="mt-1.5 flex items-center gap-1.5 text-agro-meta font-medium text-red-600"
                         >
                           <AlertCircle
                             className="h-3.5 w-3.5 shrink-0"
@@ -433,7 +433,7 @@ export function ContactSection({ id = 'contact' }) {
                         required
                         icon={Mail}
                         className="mb-1.5"
-                        labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                        labelClassName="inline-flex items-center gap-1.5 text-agro-ui font-bold text-[#064B2E]"
                       >
                         Email
                       </FieldLabel>
@@ -463,7 +463,7 @@ export function ContactSection({ id = 'contact' }) {
                         <p
                           id="contact-email-error"
                           role="alert"
-                          className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                          className="mt-1.5 flex items-center gap-1.5 text-agro-meta font-medium text-red-600"
                         >
                           <AlertCircle
                             className="h-3.5 w-3.5 shrink-0"
@@ -481,7 +481,7 @@ export function ContactSection({ id = 'contact' }) {
                       required
                       icon={Tag}
                       className="mb-1.5"
-                      labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                      labelClassName="inline-flex items-center gap-1.5 text-agro-ui font-bold text-[#064B2E]"
                     >
                       Sujet
                     </FieldLabel>
@@ -510,7 +510,7 @@ export function ContactSection({ id = 'contact' }) {
                       <p
                         id="contact-sujet-error"
                         role="alert"
-                        className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                        className="mt-1.5 flex items-center gap-1.5 text-agro-meta font-medium text-red-600"
                       >
                         <AlertCircle
                           className="h-3.5 w-3.5 shrink-0"
@@ -527,9 +527,9 @@ export function ContactSection({ id = 'contact' }) {
                       required
                       icon={MessageSquare}
                       className="mb-1.5"
-                      labelClassName="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#064B2E]"
+                      labelClassName="inline-flex items-center gap-1.5 text-agro-ui font-bold text-[#064B2E]"
                       rightSlot={
-                        <span className="text-[12px] tabular-nums text-[#536659]">
+                        <span className="text-agro-caption tabular-nums text-[#536659]">
                           {values.message.length} / {MAX_MESSAGE_LENGTH}
                         </span>
                       }
@@ -551,7 +551,7 @@ export function ContactSection({ id = 'contact' }) {
                       aria-describedby={
                         errors.message ? 'contact-message-error' : undefined
                       }
-                      className={`w-full resize-y rounded-xl border bg-[#FFFDF8] px-4 py-3 text-[14.5px] leading-relaxed text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
+                      className={`w-full resize-y rounded-xl border bg-[#FFFDF8] px-4 py-3 text-agro-body leading-relaxed text-[#16261B] placeholder:text-[#6B7A6F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D6E23]/20 ${
                         errors.message
                           ? 'border-red-500 focus:border-red-600'
                           : 'border-[#C6D8C7] hover:border-[#8DB190] focus:border-agro-700'
@@ -561,7 +561,7 @@ export function ContactSection({ id = 'contact' }) {
                       <p
                         id="contact-message-error"
                         role="alert"
-                        className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-600"
+                        className="mt-1.5 flex items-center gap-1.5 text-agro-meta font-medium text-red-600"
                       >
                         <AlertCircle
                           className="h-3.5 w-3.5 shrink-0"
@@ -575,7 +575,7 @@ export function ContactSection({ id = 'contact' }) {
                   <div className="flex flex-wrap items-center justify-end gap-4 pb-2 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-7 text-[15px] font-bold text-[#F7F8F1] shadow-[0_12px_24px_-10px_rgba(6,75,46,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFCF7] whitespace-nowrap"
+                      className="inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-[#064B2E] to-[#138A4B] px-7 text-agro-body font-bold text-[#F7F8F1] shadow-[0_12px_24px_-10px_rgba(6,75,46,0.6)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#023D25] hover:to-[#0F7640] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFCF7] whitespace-nowrap"
                     >
                       <Send className="h-4 w-4 text-[#8CE63C]" aria-hidden="true" />
                       <span>Envoyer le message</span>

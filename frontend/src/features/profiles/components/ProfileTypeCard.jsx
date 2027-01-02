@@ -87,17 +87,17 @@ export function ProfileTypeCard({
 
       {/* Corps centré : titre, description courte, bouton pilule */}
       <div className="flex flex-1 flex-col items-center px-3.5 pb-4 pt-2.5 text-center sm:px-4">
-        <h2 className="text-[18px] font-extrabold leading-tight tracking-tight text-[#064B1F]">
+        <h2 className="text-agro-card font-bold leading-tight tracking-tight text-[#064B1F]">
           {meta.label}
         </h2>
 
         {statusLabel ? (
-          <span className="mt-1 text-[11.5px] font-semibold text-[#0B7D1A]">
+          <span className="mt-1 text-agro-caption font-semibold text-[#0B7D1A]">
             {statusLabel}
           </span>
         ) : null}
 
-        <p className="mt-2 flex-1 text-[13px] leading-[1.42] text-[#28382D]">
+        <p className="mt-2 flex-1 text-agro-meta leading-normal text-[#28382D]">
           {meta.description}
         </p>
 
@@ -110,7 +110,7 @@ export function ProfileTypeCard({
               onSelect(meta.id);
             }
           }}
-          className={`mt-4 inline-flex h-9.5 w-full max-w-44 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-[13.5px] font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 ${
+          className={`mt-4 inline-flex h-9.5 w-full max-w-44 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-agro-ui font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 ${
             disabled
               ? 'cursor-not-allowed border-[#CBD5CD] bg-[#EDF2EE] text-[#5B6E61]'
               : selected

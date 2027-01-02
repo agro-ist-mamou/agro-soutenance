@@ -43,7 +43,7 @@ export function ProfileSelectionPage() {
           <Sprout className="h-5 w-5 text-[#8CE63C]" aria-hidden="true" />
           <span className="h-px w-12 bg-white/50" aria-hidden="true" />
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,61,37,0.75)] sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,61,37,0.75)] sm:text-4xl">
           Choisissez votre profil de travail
         </h1>
         <p className="mt-2 text-sm font-medium text-[#EFF7EE] drop-shadow-[0_1px_8px_rgba(2,61,37,0.75)] sm:text-base">
@@ -99,7 +99,7 @@ export function ProfileSelectionPage() {
                     className="h-full w-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-105"
                   />
                   {isActive ? (
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#1FA22E] px-2.5 py-1 text-agro-caption font-bold text-white shadow-sm">
                       <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                       Actif
                     </span>
@@ -107,14 +107,14 @@ export function ProfileSelectionPage() {
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="text-base font-extrabold text-[#0B4D26]">
+                    <h2 className="text-base font-bold text-[#0B4D26]">
                       {meta?.label ?? profile.type}
                     </h2>
                   </div>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-600">
                     {meta?.description}
                   </p>
-                  <p className="mt-1.5 text-[11.5px] font-medium text-slate-500">
+                  <p className="mt-1.5 text-agro-caption font-medium text-slate-500">
                     {profile.nomOrganisation
                       ? `Organisation : ${profile.nomOrganisation}`
                       : 'Sans organisation'}
@@ -178,7 +178,7 @@ export function ProfileSelectionPage() {
       {/* Section ajout d'un profil supplémentaire (types absents de user.profils) */}
       {availableProfileTypes.length > 0 && profiles.length > 0 ? (
         <section className="mt-10 border-t border-[#DCE8DF] pt-8">
-          <h2 className="text-lg font-extrabold text-[#0B4D26]">
+          <h2 className="text-lg font-bold text-[#0B4D26]">
             Ajouter un profil supplémentaire
           </h2>
           <p className="mt-1 text-xs text-slate-600">

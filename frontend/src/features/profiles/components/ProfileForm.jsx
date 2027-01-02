@@ -116,7 +116,7 @@ export function ProfileForm({
       {/* Section Organisation : uniquement pour COOPERATIVE, FOURNISSEUR, ONG */}
       {meta.requiresOrganisation ? (
         <section className="pb-6 border-b border-slate-100">
-          <h2 className="text-base font-extrabold text-[#0B4D26]">
+          <h2 className="text-base font-bold text-[#0B4D26]">
             Informations de l&apos;organisation
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -255,7 +255,7 @@ export function ProfileForm({
             </div>
           </div>
 
-          <p className="mt-2.5 text-[11.5px] text-slate-500">
+          <p className="mt-2.5 text-agro-caption text-slate-500">
             Les coordonnées GPS doivent être renseignées ensemble ou laissées
             vides (précision validée côté serveur).
           </p>
@@ -272,7 +272,7 @@ export function ProfileForm({
 
       {/* Section Détails de l'activité : tous facultatifs */}
       <section className={meta.requiresOrganisation ? 'pt-6' : ''}>
-        <h2 className="text-base font-extrabold text-[#0B4D26]">
+        <h2 className="text-base font-bold text-[#0B4D26]">
           Détails de votre activité
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
@@ -351,11 +351,11 @@ export function ProfileForm({
                     {errorMessage}
                   </p>
                 ) : field.kind === 'integer' ? (
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-agro-caption text-slate-500">
                     Nombre entier positif ou nul
                   </p>
                 ) : field.kind === 'decimal' ? (
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-agro-caption text-slate-500">
                     Nombre positif, 2 décimales maximum
                   </p>
                 ) : null}

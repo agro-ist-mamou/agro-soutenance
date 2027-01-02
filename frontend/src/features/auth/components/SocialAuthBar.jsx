@@ -83,7 +83,7 @@ export function SocialAuthBar({ compact = false }) {
     <div className={compact ? 'mt-3.5' : 'mt-4'}>
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-[#E2EAE4]" aria-hidden="true" />
-        <span className="text-[12.5px] font-semibold text-[#0B2D17] whitespace-nowrap">
+        <span className="text-agro-meta font-semibold text-[#0B2D17] whitespace-nowrap">
           Ou continuer avec
         </span>
         <span className="h-px flex-1 bg-[#E2EAE4]" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function SocialAuthBar({ compact = false }) {
           type="button"
           onClick={() => void handleGoogleContinue()}
           disabled={isChecking}
-          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] border border-[#CFD8D2] bg-white px-4 text-[14px] font-semibold text-[#0B2D17] transition-colors duration-150 hover:border-[#A8BFAF] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-1"
+          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] border border-[#CFD8D2] bg-white px-4 text-agro-ui font-semibold text-[#0B2D17] transition-colors duration-150 hover:border-[#A8BFAF] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-1"
         >
           {isChecking ? (
             <Loader2 className="h-4.5 w-4.5 animate-spin text-[#008A2A]" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function SocialAuthBar({ compact = false }) {
       {errorMessage ? (
         <div
           role="alert"
-          className="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900"
+          className="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-agro-caption leading-relaxed text-amber-900"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
           <p className="flex-1">{errorMessage}</p>

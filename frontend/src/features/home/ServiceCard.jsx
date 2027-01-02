@@ -69,13 +69,13 @@ export function ServiceCard({ service }) {
 
           <h3
             className={`mt-2 font-bold tracking-tight text-agro-900 ${
-              service.featured ? 'text-2xl lg:text-[26px] lg:leading-tight' : 'text-[19px] leading-snug'
+              service.featured ? 'text-2xl lg:text-2xl lg:leading-tight' : 'text-lg leading-snug'
             }`}
           >
             {service.title}
           </h3>
 
-          <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#3F5345]">
+          <p className="mt-2.5 text-agro-body leading-relaxed text-[#3F5345]">
             {service.description}
           </p>
         </div>

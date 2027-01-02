@@ -10,7 +10,7 @@ export function FieldLabel({
 }) {
   const baseLabelClass =
     labelClassName ||
-    'inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B2D17]';
+    'inline-flex items-center gap-1.5 text-agro-meta font-semibold text-[#0B2D17]';
 
   if (!optional && !rightSlot) {
     return (
@@ -62,7 +62,7 @@ export function FieldLabel({
       </label>
 
       {rightSlot ?? (
-        <span className="shrink-0 text-[11px] font-medium text-slate-500">
+        <span className="shrink-0 text-agro-caption font-medium text-slate-500">
           Facultatif
         </span>
       )}

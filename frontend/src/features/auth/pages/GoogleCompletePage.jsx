@@ -167,10 +167,10 @@ export function GoogleCompletePage() {
   return (
     <AuthLayout variant="register">
       <div className="mb-3 text-center">
-        <h1 className="text-[25px] sm:text-[30px] font-extrabold text-[#075B31] tracking-[-0.015em] leading-[1.12]">
+        <h1 className="text-agro-page font-bold text-[#075B31] tracking-tight leading-tight">
           Finaliser votre compte
         </h1>
-        <p className="mt-1 text-[14px] font-medium text-[#0B3219]">
+        <p className="mt-1 text-agro-ui font-medium text-[#0B3219]">
           Complétez vos informations pour terminer votre inscription avec Google
         </p>
       </div>
@@ -186,14 +186,14 @@ export function GoogleCompletePage() {
         <div className="mt-4 space-y-4">
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-amber-900"
+            className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-agro-ui leading-relaxed text-amber-900"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <span>{loadError}</span>
           </div>
           <Link
             to="/login"
-            className="flex h-11 w-full items-center justify-center rounded-[11px] bg-[#008A2A] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#007323]"
+            className="flex h-11 w-full items-center justify-center rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors hover:bg-[#007323]"
           >
             Retour à la connexion
           </Link>
@@ -203,7 +203,7 @@ export function GoogleCompletePage() {
           {globalError ? (
             <div
               role="alert"
-              className="mb-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2 text-[13px] text-red-700"
+              className="mb-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2 text-agro-meta text-red-700"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{globalError}</span>
@@ -227,7 +227,7 @@ export function GoogleCompletePage() {
                     type="email"
                     readOnly
                     value={pendingEmail}
-                    className="w-full min-w-0 cursor-default bg-transparent text-[14.5px] font-medium text-[#355240] focus:outline-none"
+                    className="w-full min-w-0 cursor-default bg-transparent text-agro-body font-medium text-[#355240] focus:outline-none"
                   />
                 </div>
               </div>
@@ -258,7 +258,7 @@ export function GoogleCompletePage() {
                     onBlur={() => handleBlur('prenom')}
                     placeholder="Prénom"
                     aria-invalid={Boolean(fieldErrors.prenom)}
-                    className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
                   />
                 </div>
                 {fieldErrors.prenom ? (
@@ -292,7 +292,7 @@ export function GoogleCompletePage() {
                     onBlur={() => handleBlur('nom')}
                     placeholder="Nom"
                     aria-invalid={Boolean(fieldErrors.nom)}
-                    className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
                   />
                 </div>
                 {fieldErrors.nom ? (
@@ -327,7 +327,7 @@ export function GoogleCompletePage() {
                   onBlur={() => handleBlur('localisation')}
                   placeholder="Ex. : Mamou, Guinée"
                   aria-invalid={Boolean(fieldErrors.localisation)}
-                  className="w-full min-w-0 bg-transparent text-[14.5px] font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-agro-body font-medium text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
                 />
               </div>
               {fieldErrors.localisation ? (
@@ -377,7 +377,7 @@ export function GoogleCompletePage() {
                     onChange={(event) => updateField('latitude', event.target.value)}
                     onBlur={() => handleBlur('latitude')}
                     placeholder="Ex. : 10.37"
-                    className="w-full min-w-0 bg-transparent text-[14px] tabular-nums text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-agro-ui tabular-nums text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
                   />
                 </div>
                 {fieldErrors.latitude ? (
@@ -409,7 +409,7 @@ export function GoogleCompletePage() {
                     onChange={(event) => updateField('longitude', event.target.value)}
                     onBlur={() => handleBlur('longitude')}
                     placeholder="Ex. : -12.09"
-                    className="w-full min-w-0 bg-transparent text-[14px] tabular-nums text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-agro-ui tabular-nums text-[#0B2D17] placeholder:text-[#6D7671] focus:outline-none"
                   />
                 </div>
                 {fieldErrors.longitude ? (
@@ -419,7 +419,7 @@ export function GoogleCompletePage() {
                 ) : null}
               </div>
             </div>
-            <p className="text-[11.5px] text-slate-500">
+            <p className="text-agro-caption text-slate-500">
               Les coordonnées GPS doivent être renseignées ensemble ou laissées vides.
             </p>
 
@@ -435,7 +435,7 @@ export function GoogleCompletePage() {
                   value={form.codeLangue}
                   disabled={isSubmitting}
                   onChange={(event) => updateField('codeLangue', event.target.value)}
-                  className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pr-6 text-[14.5px] font-medium text-[#4E5A53] focus:outline-none"
+                  className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pr-6 text-agro-body font-medium text-[#4E5A53] focus:outline-none"
                 >
                   <option value="fr">Français</option>
                 </select>
@@ -446,7 +446,7 @@ export function GoogleCompletePage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors hover:bg-[#007323] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+              className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors hover:bg-[#007323] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
             >
               {isSubmitting ? (
                 <>
@@ -462,7 +462,7 @@ export function GoogleCompletePage() {
             </button>
           </form>
 
-          <p className="mt-3 text-center text-[13.5px] font-semibold text-[#0B2D17]">
+          <p className="mt-3 text-center text-agro-ui font-semibold text-[#0B2D17]">
             <Link
               to="/login"
               className="rounded-sm font-bold text-[#008A2A] underline decoration-[1.5px] underline-offset-[3px] hover:text-[#075B31]"

@@ -215,14 +215,14 @@ export function ResetPasswordPage() {
   return (
     <AuthLayout variant="reset">
       <div className="text-center">
-        <h1 className="text-[26px] sm:text-[30px] font-extrabold tracking-[-0.015em] text-[#075B31] leading-[1.15]">
+        <h1 className="text-agro-page font-bold tracking-tight text-[#075B31] leading-tight">
           {step === 'verify'
             ? 'Vérifier votre code'
             : step === 'reset'
               ? 'Nouveau mot de passe'
               : 'Mot de passe mis à jour'}
         </h1>
-        <p className="mt-1.5 text-[14px] sm:text-[14.5px] leading-relaxed text-[#0B3219]">
+        <p className="mt-1.5 text-agro-ui sm:text-agro-body leading-relaxed text-[#0B3219]">
           {step === 'verify'
             ? 'Saisissez votre identifiant et le code de vérification à 6 chiffres reçu.'
             : step === 'reset'
@@ -235,7 +235,7 @@ export function ResetPasswordPage() {
         <div
           role={routeNotice.tone === 'success' ? 'status' : 'alert'}
           aria-live="polite"
-          className={`mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px] leading-relaxed ${
+          className={`mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-agro-ui leading-relaxed ${
             routeNotice.tone === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-[#14532D]'
               : 'border-amber-200 bg-amber-50 text-amber-900'
@@ -253,7 +253,7 @@ export function ResetPasswordPage() {
       {globalError ? (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-amber-900"
+          className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-agro-ui leading-relaxed text-amber-900"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
           <span>{globalError}</span>
@@ -266,7 +266,7 @@ export function ResetPasswordPage() {
             <FieldLabel
               htmlFor="reset-identifiant"
               required
-              labelClassName="text-[13.5px] font-semibold text-slate-800"
+              labelClassName="text-agro-ui font-semibold text-slate-800"
             >
               Adresse e-mail ou numéro de téléphone
             </FieldLabel>
@@ -300,14 +300,14 @@ export function ResetPasswordPage() {
                 aria-describedby={
                   fieldErrors.identifiant ? 'reset-identifiant-error' : undefined
                 }
-                className="w-full min-w-0 bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
             </div>
             {fieldErrors.identifiant ? (
               <p
                 id="reset-identifiant-error"
                 role="alert"
-                className="mt-1.5 text-[12.5px] font-medium text-red-600"
+                className="mt-1.5 text-agro-meta font-medium text-red-600"
               >
                 {fieldErrors.identifiant}
               </p>
@@ -318,7 +318,7 @@ export function ResetPasswordPage() {
             <FieldLabel
               htmlFor="reset-code"
               required
-              labelClassName="text-[13.5px] font-semibold text-slate-800"
+              labelClassName="text-agro-ui font-semibold text-slate-800"
             >
               Code de vérification (6 chiffres)
             </FieldLabel>
@@ -351,19 +351,19 @@ export function ResetPasswordPage() {
                 aria-describedby={
                   fieldErrors.code ? 'reset-code-error' : 'reset-code-hint'
                 }
-                className="w-full min-w-0 bg-transparent font-mono text-[16px] tracking-[0.28em] text-slate-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent font-sans tabular-nums text-base tracking-[0.28em] text-slate-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none"
               />
             </div>
             {fieldErrors.code ? (
               <p
                 id="reset-code-error"
                 role="alert"
-                className="mt-1.5 text-[12.5px] font-medium text-red-600"
+                className="mt-1.5 text-agro-meta font-medium text-red-600"
               >
                 {fieldErrors.code}
               </p>
             ) : (
-              <p id="reset-code-hint" className="mt-1.5 text-[12px] text-slate-500">
+              <p id="reset-code-hint" className="mt-1.5 text-agro-caption text-slate-500">
                 Code numérique valable 10 minutes.
               </p>
             )}
@@ -372,7 +372,7 @@ export function ResetPasswordPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+            className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
           >
             {isSubmitting ? (
               <>
@@ -393,7 +393,7 @@ export function ResetPasswordPage() {
             <FieldLabel
               htmlFor="reset-password"
               required
-              labelClassName="text-[13.5px] font-semibold text-slate-800"
+              labelClassName="text-agro-ui font-semibold text-slate-800"
             >
               Nouveau mot de passe
             </FieldLabel>
@@ -429,7 +429,7 @@ export function ResetPasswordPage() {
                     ? 'reset-password-error'
                     : 'reset-password-hint'
                 }
-                className="w-full min-w-0 bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="button"
@@ -453,14 +453,14 @@ export function ResetPasswordPage() {
               <p
                 id="reset-password-error"
                 role="alert"
-                className="mt-1.5 text-[12.5px] font-medium text-red-600"
+                className="mt-1.5 text-agro-meta font-medium text-red-600"
               >
                 {fieldErrors.nouveauMotDePasse}
               </p>
             ) : (
               <p
                 id="reset-password-hint"
-                className={`mt-1.5 text-[12px] ${
+                className={`mt-1.5 text-agro-caption ${
                   passwordOk ? 'font-medium text-[#15803D]' : 'text-slate-500'
                 }`}
               >
@@ -474,7 +474,7 @@ export function ResetPasswordPage() {
             <FieldLabel
               htmlFor="reset-password-confirm"
               required
-              labelClassName="text-[13.5px] font-semibold text-slate-800"
+              labelClassName="text-agro-ui font-semibold text-slate-800"
             >
               Confirmer le nouveau mot de passe
             </FieldLabel>
@@ -510,7 +510,7 @@ export function ResetPasswordPage() {
                     ? 'reset-confirm-error'
                     : undefined
                 }
-                className="w-full min-w-0 bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="button"
@@ -534,7 +534,7 @@ export function ResetPasswordPage() {
               <p
                 id="reset-confirm-error"
                 role="alert"
-                className="mt-1.5 text-[12.5px] font-medium text-red-600"
+                className="mt-1.5 text-agro-meta font-medium text-red-600"
               >
                 {fieldErrors.confirmationMotDePasse}
               </p>
@@ -544,7 +544,7 @@ export function ResetPasswordPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+            className="mt-2 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
           >
             {isSubmitting ? (
               <>
@@ -564,7 +564,7 @@ export function ResetPasswordPage() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-[#14532D]"
+            className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-agro-ui leading-relaxed text-[#14532D]"
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
             <span>
@@ -575,14 +575,14 @@ export function ResetPasswordPage() {
 
           <Link
             to="/login"
-            className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+            className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors duration-150 hover:bg-[#007323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
           >
             <span>Se connecter</span>
           </Link>
         </div>
       )}
 
-      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 text-[13.5px] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 text-agro-ui sm:flex-row sm:items-center sm:justify-between">
         <Link
           to="/forgot-password"
           className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"

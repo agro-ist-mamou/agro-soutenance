@@ -57,7 +57,7 @@ function ProfileStepper({ currentStep }) {
               ) : null}
 
               <span
-                className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full text-[16px] font-extrabold transition-colors ${
+                className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full text-base font-bold transition-colors ${
                   isActive || isCompleted
                     ? 'bg-[#0B7D1A] text-white shadow-[0_3px_10px_rgba(11,125,26,0.3)]'
                     : 'border-2 border-[#CBD5CE] bg-white text-[#24362A]'
@@ -71,7 +71,7 @@ function ProfileStepper({ currentStep }) {
               </span>
 
               <span
-                className={`mt-1.5 whitespace-nowrap text-[12.5px] sm:text-[14px] ${
+                className={`mt-1.5 whitespace-nowrap text-agro-meta sm:text-agro-ui ${
                   isActive || isCompleted
                     ? 'font-bold text-[#0B7D1A]'
                     : 'font-semibold text-[#1D2D22]'
@@ -252,7 +252,7 @@ export function ProfileCreatePage() {
     return (
       <ProfileChoiceShell>
         <div className="mx-auto max-w-2xl py-8 text-center">
-          <h1 className="text-2xl font-extrabold text-[#064B1F] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-[#064B1F] sm:text-3xl">
             Tous les profils métier sont déjà actifs
           </h1>
           <p className="mt-2.5 text-sm text-[#28382D] sm:text-base">
@@ -292,10 +292,10 @@ export function ProfileCreatePage() {
         <div>
           {/* Titre et sous-titre centrés fidèles à la maquette */}
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-balance text-[26px] font-extrabold leading-[1.16] tracking-tight text-[#064B1F] sm:text-[32px] lg:text-[36px]">
+            <h1 className="text-balance text-agro-page font-bold text-[#064B1F] sm:text-3xl lg:text-[36px]">
               Quel profil correspond à votre activité ?
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#1E2F23] sm:text-[15.5px]">
+            <p className="mt-1.5 text-agro-ui text-[#1E2F23] sm:text-agro-body">
               Choisissez un profil pour accéder à une expérience adaptée à vos besoins.
             </p>
             <span
@@ -341,7 +341,7 @@ export function ProfileCreatePage() {
           <div className="mt-5 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <Link
               to="/compte"
-              className="order-2 inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-7 text-[15px] font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-1 lg:min-w-42"
+              className="order-2 inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#0B7D1A] bg-white px-7 text-agro-body font-bold text-[#064B1F] transition-colors hover:bg-[#E7F4E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-1 lg:min-w-42"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               <span>Retour</span>
@@ -351,12 +351,12 @@ export function ProfileCreatePage() {
               to="/"
               className="order-3 flex flex-1 flex-col items-center justify-center rounded-full bg-[#CFE9CA] px-5 py-2.5 text-center transition-colors hover:bg-[#C0E2B9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-2 lg:mx-2 lg:max-w-135"
             >
-              <span className="inline-flex items-center gap-2 text-[15px] font-extrabold text-[#064B1F] sm:text-[16px]">
+              <span className="inline-flex items-center gap-2 text-agro-body font-bold text-[#064B1F] sm:text-base">
                 <History className="h-4.5 w-4.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
                 <span>Choisir mon profil plus tard</span>
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.6} aria-hidden="true" />
               </span>
-              <span className="mt-0.5 text-[12px] font-medium text-[#18331F] sm:text-[12.5px]">
+              <span className="mt-0.5 text-agro-caption font-medium text-[#18331F] sm:text-agro-meta">
                 Vous pourrez le faire à tout moment depuis votre espace personnel.
               </span>
             </Link>
@@ -365,7 +365,7 @@ export function ProfileCreatePage() {
               type="button"
               disabled={!selectedType || isSelectedTypeUnavailable}
               onClick={handleContinueToForm}
-              className="order-1 inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0B7D1A] px-8 text-[15px] font-bold text-white shadow-[0_6px_18px_-4px_rgba(11,125,26,0.45)] transition-colors hover:bg-[#086314] disabled:cursor-not-allowed disabled:bg-[#8DA592] disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-3 lg:min-w-44.5"
+              className="order-1 inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0B7D1A] px-8 text-agro-body font-bold text-white shadow-[0_6px_18px_-4px_rgba(11,125,26,0.45)] transition-colors hover:bg-[#086314] disabled:cursor-not-allowed disabled:bg-[#8DA592] disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7D1A] focus-visible:ring-offset-2 lg:order-3 lg:min-w-44.5"
             >
               <span>Continuer</span>
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
@@ -376,7 +376,7 @@ export function ProfileCreatePage() {
         <div className="pt-1">
           <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#064B1F] sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[#064B1F] sm:text-3xl">
                 Compléter votre profil {selectedMeta?.label}
               </h1>
               <p className="mt-1 text-sm text-[#28382D]">
@@ -404,7 +404,7 @@ export function ProfileCreatePage() {
                 />
               </div>
               <div className="p-5">
-                <h2 className="text-lg font-extrabold text-[#064B1F]">
+                <h2 className="text-lg font-bold text-[#064B1F]">
                   {selectedMeta?.label}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#28382D]">
@@ -419,7 +419,7 @@ export function ProfileCreatePage() {
                 </div>
 
                 <div className="mt-4 border-t border-[#E4EBE5] pt-3.5">
-                  <p className="mb-2 text-[11.5px] font-semibold text-[#4B6352]">
+                  <p className="mb-2 text-agro-caption font-semibold text-[#4B6352]">
                     Autres types disponibles :
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -431,7 +431,7 @@ export function ProfileCreatePage() {
                         type="button"
                         disabled={isSubmitting}
                         onClick={() => handleSelectType(meta.id)}
-                        className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
+                        className={`cursor-pointer rounded-full border px-2.5 py-1 text-agro-caption font-semibold transition-colors ${
                           selectedType === meta.id
                             ? 'border-[#0B7D1A] bg-[#0B7D1A] text-white'
                             : 'border-[#C6D8C7] bg-[#F2F7F2] text-[#064B1F] hover:bg-agro-100'
@@ -471,7 +471,7 @@ export function ProfileCreatePage() {
             <Check className="h-8 w-8" strokeWidth={2.8} aria-hidden="true" />
           </div>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#064B1F] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#064B1F] sm:text-3xl">
             Votre profil {createdMeta?.label ?? createdProfile?.type} est créé
           </h1>
           <p className="mt-2 text-sm text-[#28382D] sm:text-base">
@@ -501,7 +501,7 @@ export function ProfileCreatePage() {
                 className="h-28 w-36 shrink-0 rounded-xl bg-[#DDECE0] object-cover object-[50%_20%] sm:h-32 sm:w-44"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-base font-extrabold text-[#064B1F]">
+                <p className="text-base font-bold text-[#064B1F]">
                   {createdMeta?.label ?? createdProfile.type}
                 </p>
                 <p className="mt-0.5 text-xs text-[#2F4336]">

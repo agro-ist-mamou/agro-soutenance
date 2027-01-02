@@ -223,7 +223,7 @@ export function ProfileDetailPage() {
           <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="text-xl font-extrabold text-[#064B2E]">{loadError}</h1>
+          <h1 className="text-xl font-bold text-[#064B2E]">{loadError}</h1>
           <p className="mt-2 text-sm text-[#45534B]">
             Ce profil n&apos;existe pas ou ne vous appartient pas. Votre session
             reste active.
@@ -295,23 +295,23 @@ export function ProfileDetailPage() {
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-3 py-1 text-[11.5px] font-bold text-white shadow-xs">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#1FA22E] to-[#47C13C] px-3 py-1 text-agro-caption font-bold text-white shadow-xs">
                         <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                         <span>Statut : {profile.statut}</span>
                       </span>
 
                       {isActiveWorkingProfile ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-white/60 bg-[#F7F8F1]/95 px-3 py-1 text-[11.5px] font-bold text-[#064B2E] shadow-xs">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-white/60 bg-[#F7F8F1]/95 px-3 py-1 text-agro-caption font-bold text-[#064B2E] shadow-xs">
                           <UserCheck className="h-3 w-3 text-[#138A4B]" aria-hidden="true" />
                           <span>Profil de travail actif</span>
                         </span>
                       ) : null}
                     </div>
 
-                    <h1 className="mt-2.5 text-[clamp(1.75rem,3.4vw,2.55rem)] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,61,37,0.65)]">
+                    <h1 className="mt-2.5 text-agro-section font-bold leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,61,37,0.65)]">
                       Espace {meta.label}
                     </h1>
-                    <p className="mt-1 text-sm font-semibold text-white drop-shadow-[0_1px_8px_rgba(2,61,37,0.75)] sm:text-[15px]">
+                    <p className="mt-1 text-sm font-semibold text-white drop-shadow-[0_1px_8px_rgba(2,61,37,0.75)] sm:text-agro-body">
                       {meta.description}
                     </p>
                   </div>
@@ -330,7 +330,7 @@ export function ProfileDetailPage() {
               {/* Carte principale des informations de l'exploitation */}
               <section className="relative overflow-hidden rounded-[28px] border border-[#D4E4D1] bg-[#F7F8F1]/97 shadow-[0_22px_54px_-22px_rgba(2,61,37,0.3)] backdrop-blur-xs">
                 <div className="p-6 sm:p-8">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#DCF2D4] px-4 py-1.5 text-sm font-extrabold text-[#064B2E]">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#DCF2D4] px-4 py-1.5 text-sm font-bold text-[#064B2E]">
                     <UserCheck className="h-4 w-4 text-[#138A4B]" aria-hidden="true" />
                     <span>Informations générales</span>
                   </div>
@@ -345,7 +345,7 @@ export function ProfileDetailPage() {
                           Organisation
                         </dt>
                         <dd
-                          className={`mt-1 wrap-break-word text-[15px] leading-snug ${
+                          className={`mt-1 wrap-break-word text-agro-body leading-snug ${
                             profile.organisation
                               ? 'font-bold text-[#064B2E]'
                               : 'font-medium text-[#45534B]'
@@ -366,7 +366,7 @@ export function ProfileDetailPage() {
                         <dt className="text-xs font-semibold text-[#45534B]">
                           Date de création
                         </dt>
-                        <dd className="mt-1 text-[15px] font-bold tabular-nums text-[#064B2E]">
+                        <dd className="mt-1 text-agro-body font-bold tabular-nums text-[#064B2E]">
                           {profile.dateCreation}
                         </dd>
                       </div>
@@ -382,7 +382,7 @@ export function ProfileDetailPage() {
                             <dt className="text-xs font-semibold text-[#45534B]">
                               Localisation de l&apos;organisation
                             </dt>
-                            <dd className="mt-1 wrap-break-word text-[15px] font-bold text-[#064B2E]">
+                            <dd className="mt-1 wrap-break-word text-agro-body font-bold text-[#064B2E]">
                               {profile.organisation.localisation}
                             </dd>
                           </div>
@@ -397,7 +397,7 @@ export function ProfileDetailPage() {
                               Coordonnées GPS
                             </dt>
                             <dd
-                              className={`mt-1 text-[15px] tabular-nums ${
+                              className={`mt-1 text-agro-body tabular-nums ${
                                 profile.organisation.latitude !== null &&
                                 profile.organisation.longitude !== null
                                   ? 'font-bold text-[#064B2E]'
@@ -434,7 +434,7 @@ export function ProfileDetailPage() {
                               {field.label}
                             </dt>
                             <dd
-                              className={`mt-1 wrap-break-word text-[15px] leading-snug ${
+                              className={`mt-1 wrap-break-word text-agro-body leading-snug ${
                                 hasValue
                                   ? 'font-bold text-[#064B2E]'
                                   : 'font-medium italic text-[#6B7A6F]'
@@ -526,7 +526,7 @@ export function ProfileDetailPage() {
                     <Edit3 className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-[#064B2E] sm:text-2xl">
+                    <h1 className="text-xl font-bold tracking-tight text-[#064B2E] sm:text-2xl">
                       {isActiveWorkingProfile
                         ? 'Profil de travail actif'
                         : `Espace ${meta.label}`}

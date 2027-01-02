@@ -60,10 +60,10 @@ function PillarCard({ pillar }) {
 
       {/* Contenu purement informatif (aucun lien ni bouton d'action) */}
       <div className="relative z-10 flex flex-1 flex-col items-center px-4 pb-6 pt-2.5 text-center sm:px-5">
-        <h3 className="text-[16.5px] font-extrabold leading-snug text-[#064B2E]">
+        <h3 className="text-agro-card font-bold leading-snug text-[#064B2E]">
           {pillar.title}
         </h3>
-        <p className="mt-1.5 max-w-[26ch] text-[13.5px] font-medium leading-[1.48] text-[#45534B]">
+        <p className="mt-1.5 max-w-[26ch] text-agro-ui font-medium leading-normal text-[#45534B]">
           {pillar.description}
         </p>
       </div>

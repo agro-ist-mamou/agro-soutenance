@@ -40,11 +40,11 @@ export function AuthLayout({ children, variant = 'login' }) {
               aria-hidden="true"
               className="w-1 shrink-0 rounded-full bg-agro-lime"
             />
-            <p className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
+            <p className="text-agro-section font-bold text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
               L&apos;agriculture moderne, connectée et durable.
             </p>
           </div>
-          <p className="mt-4 max-w-[38ch] pl-5 text-[15.5px] font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]">
+          <p className="mt-4 max-w-[38ch] pl-5 text-agro-body font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]">
             Accédez à vos services agricoles, suivez vos activités et collaborez
             avec les acteurs du secteur.
           </p>

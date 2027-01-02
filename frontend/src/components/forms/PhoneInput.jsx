@@ -13,7 +13,7 @@ function CountryFlag({ iso, className }) {
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex items-center justify-center rounded-[3px] bg-slate-100 text-[9px] font-semibold text-slate-500 ${className}`}
+        className={`inline-flex items-center justify-center rounded-[3px] bg-slate-100 text-agro-caption font-semibold text-slate-500 ${className}`}
       >
         {iso}
       </span>
@@ -235,7 +235,7 @@ export function PhoneInput({
             aria-hidden="true"
           />
           <CountryFlag iso={activeCountry.iso} className={FLAG_CLASS} />
-          <span className="text-[14px] sm:text-[14.5px] font-medium leading-none text-slate-900 tabular-nums whitespace-nowrap">
+          <span className="text-agro-ui sm:text-agro-body font-medium leading-none text-slate-900 tabular-nums whitespace-nowrap">
             {activeCountry.dialCode}
           </span>
           <ChevronDown
@@ -260,7 +260,7 @@ export function PhoneInput({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="w-full min-w-0 bg-transparent px-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none tabular-nums"
+          className="w-full min-w-0 bg-transparent px-3 text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none tabular-nums"
         />
       </div>
 
@@ -290,7 +290,7 @@ export function PhoneInput({
                 aria-activedescendant={
                   activeOption ? `${id}-option-${activeOption.iso}` : undefined
                 }
-                className="w-full min-w-0 bg-transparent text-[14.5px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               {searchQuery ? (
                 <button
@@ -358,7 +358,7 @@ export function PhoneInput({
                     </span>
                     <span className="flex items-center gap-2 shrink-0">
                       <span
-                        className={`tabular-nums text-[13.5px] ${
+                        className={`tabular-nums text-agro-ui ${
                           isSelected
                             ? 'text-agro-900 font-semibold'
                             : 'text-slate-500 font-medium'
@@ -388,7 +388,7 @@ export function PhoneInput({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 text-[12.5px] font-medium leading-snug text-red-600"
+          className="mt-1.5 text-agro-meta font-medium leading-snug text-red-600"
         >
           {error}
         </p>

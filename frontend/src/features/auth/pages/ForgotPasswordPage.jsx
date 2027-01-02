@@ -101,10 +101,10 @@ export function ForgotPasswordPage() {
   return (
     <AuthLayout variant="forgot">
       <div className="text-center">
-        <h1 className="text-[26px] sm:text-[30px] font-extrabold tracking-[-0.015em] text-[#075B31] leading-[1.15]">
+        <h1 className="text-agro-page font-bold tracking-tight text-[#075B31] leading-tight">
           Mot de passe oublié ?
         </h1>
-        <p className="mt-1.5 text-[14px] sm:text-[14.5px] leading-relaxed text-[#0B3219]">
+        <p className="mt-1.5 text-agro-ui sm:text-agro-body leading-relaxed text-[#0B3219]">
           Saisissez votre adresse e-mail ou votre numéro de téléphone associé à
           votre compte AGRO pour recevoir un code de vérification.
         </p>
@@ -113,7 +113,7 @@ export function ForgotPasswordPage() {
       {globalError ? (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[13.5px] leading-relaxed text-amber-900"
+          className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-agro-ui leading-relaxed text-amber-900"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
           <span>{globalError}</span>
@@ -125,7 +125,7 @@ export function ForgotPasswordPage() {
           <FieldLabel
             htmlFor="forgot-identifiant"
             required
-            labelClassName="text-[13.5px] font-semibold text-slate-800"
+            labelClassName="text-agro-ui font-semibold text-slate-800"
           >
             Adresse e-mail ou numéro de téléphone
           </FieldLabel>
@@ -159,21 +159,21 @@ export function ForgotPasswordPage() {
                   ? 'forgot-identifiant-error'
                   : 'forgot-identifiant-hint'
               }
-              className="w-full min-w-0 bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-agro-body text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
           </div>
           {fieldErrors.identifiant ? (
             <p
               id="forgot-identifiant-error"
               role="alert"
-              className="mt-1.5 text-[12.5px] font-medium text-red-600"
+              className="mt-1.5 text-agro-meta font-medium text-red-600"
             >
               {fieldErrors.identifiant}
             </p>
           ) : (
             <p
               id="forgot-identifiant-hint"
-              className="mt-1.5 text-[12px] text-slate-500"
+              className="mt-1.5 text-agro-caption text-slate-500"
             >
               Renseignez l&apos;un ou l&apos;autre de vos identifiants.
             </p>
@@ -183,7 +183,7 @@ export function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[11px] bg-[#008A2A] px-5 text-agro-body font-bold text-white transition-colors duration-150 hover:bg-[#007323] active:bg-[#005E1C] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008A2A] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
@@ -199,7 +199,7 @@ export function ForgotPasswordPage() {
         </button>
       </form>
 
-      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 text-[13.5px] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-t border-[#E2EAE4] pt-5 text-agro-ui sm:flex-row sm:items-center sm:justify-between">
         <Link
           to="/login"
           className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-slate-700 hover:text-agro-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"

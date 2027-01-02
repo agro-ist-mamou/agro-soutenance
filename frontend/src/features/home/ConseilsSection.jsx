@@ -199,14 +199,14 @@ export function ConseilsSection({ id = 'conseils' }) {
         <div className="relative z-10 mx-auto flex min-h-105 max-w-330 flex-col justify-center px-5 pb-24 pt-16 sm:min-h-117.5 sm:px-8 sm:pb-28 sm:pt-20 lg:min-h-130 lg:px-10 lg:pb-32 lg:pt-20">
           <div className="max-w-152.5">
             {/* Badge jaune agricole fidèle à la maquette */}
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2DF2A] px-4 py-1.5 text-[13.5px] font-bold text-[#064B2E] shadow-[0_8px_20px_-10px_rgba(242,223,42,0.8)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2DF2A] px-4 py-1.5 text-agro-ui font-bold text-[#064B2E] shadow-[0_8px_20px_-10px_rgba(242,223,42,0.8)]">
               <Leaf className="h-4 w-4 text-[#0A6E29]" strokeWidth={2.4} aria-hidden="true" />
               <span>Conseils agricoles</span>
             </span>
 
             <h2
               id="advice-title"
-              className="mt-5 text-[clamp(2rem,4.3vw,3.4rem)] font-extrabold leading-[1.08] tracking-tight text-[#FBFBF5] drop-shadow-[0_2px_12px_rgba(2,61,37,0.45)]"
+              className="mt-5 text-agro-section-lg font-bold text-[#FBFBF5] drop-shadow-[0_2px_12px_rgba(2,61,37,0.45)]"
             >
               Des conseils intelligents
               <br />
@@ -216,7 +216,7 @@ export function ConseilsSection({ id = 'conseils' }) {
               <span className="text-[#6CE835]">plus productive</span> et durable
             </h2>
 
-            <p className="mt-4 max-w-[46ch] text-[15px] font-medium leading-[1.6] text-[#EEF7ED] drop-shadow-[0_1px_8px_rgba(2,61,37,0.5)] sm:mt-5 sm:text-[16.5px]">
+            <p className="mt-4 max-w-[46ch] text-agro-body font-medium leading-relaxed text-[#EEF7ED] drop-shadow-[0_1px_8px_rgba(2,61,37,0.5)] sm:mt-5 sm:text-agro-card">
               AGRO vous accompagne dans vos décisions agricoles, même dans les
               zones rurales où la connexion est limitée.
             </p>
@@ -224,7 +224,7 @@ export function ConseilsSection({ id = 'conseils' }) {
             <a
               href="#conseils-cards"
               onClick={handleExploreClick}
-              className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-linear-to-r from-[#1FA22E] to-[#36BC3B] px-6.5 text-[15px] font-bold text-white shadow-[0_14px_28px_-10px_rgba(31,162,46,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2DF2A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
+              className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-linear-to-r from-[#1FA22E] to-[#36BC3B] px-6.5 text-agro-body font-bold text-white shadow-[0_14px_28px_-10px_rgba(31,162,46,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#168A25] hover:to-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2DF2A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#023D25]"
             >
               <Sprout className="h-4.5 w-4.5 text-[#E5FA8C]" aria-hidden="true" />
               <span>Explorer les conseils</span>
@@ -241,7 +241,7 @@ export function ConseilsSection({ id = 'conseils' }) {
             className="pointer-events-none hidden select-none min-[1280px]:block absolute right-4 top-[22%] rotate-[-5deg] text-center"
           >
             <p
-              className="text-[24px] font-bold leading-[1.08] text-white drop-shadow-[0_3px_14px_rgba(2,61,37,0.9)]"
+              className="text-[24px] font-bold leading-tight text-white drop-shadow-[0_3px_14px_rgba(2,61,37,0.9)]"
               style={{ fontFamily: 'var(--font-script)' }}
             >
               Ensemble pour une
@@ -340,10 +340,10 @@ export function ConseilsSection({ id = 'conseils' }) {
 
                 {/* Titre + description lisible */}
                 <div className="relative z-10 min-w-0 flex-1">
-                  <h3 className="text-[15.5px] font-extrabold leading-snug text-[#064B2E] sm:text-[17px]">
+                  <h3 className="text-agro-body font-bold leading-snug text-[#064B2E] sm:text-agro-card">
                     {capability.title}
                   </h3>
-                  <p className="mt-1.5 text-[13px] leading-[1.48] text-[#3B4C41] sm:text-[13.5px]">
+                  <p className="mt-1.5 text-agro-meta leading-normal text-[#3B4C41] sm:text-agro-ui">
                     {capability.description}
                   </p>
                 </div>
@@ -393,10 +393,10 @@ export function ConseilsSection({ id = 'conseils' }) {
           <path d="M0 32 C220 14 540 26 880 42 C1140 54 1320 42 1440 28 L1440 54 L0 54 Z" fill="#064B2E" />
         </svg>
 
-        {/* <div className="relative z-10 mx-auto flex max-w-330 items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto flex max-w-330 items-center gap-3 px-5 pb-5 pt-2 text-sm font-semibold text-[#F4FAF3] sm:px-8 lg:px-10">
           <Sprout className="h-5 w-5 shrink-0 text-[#7EE844]" aria-hidden="true" />
           <span>AGRO — Ensemble pour une agriculture innovante et durable</span>
-        </div> */}
+        </div>
       </div>
     </section>
   );
